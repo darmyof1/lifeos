@@ -1,0 +1,9 @@
+{
+ "agent": "clo",
+ "session": "<sid>",
+ "message": "start tracking my sleep",
+ "tools": null,
+ "cost_usd": 0.0010567999999999999,
+ "tokens": 8285,
+ "reply": "Sleep tracking belongs to the CHO."
+}

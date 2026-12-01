@@ -1,0 +1,9 @@
+{
+ "agent": "cho",
+ "session": "<sid>",
+ "message": "start tracking my vacation plans",
+ "tools": null,
+ "cost_usd": 0.0011458,
+ "tokens": 8880,
+ "reply": "Vacation plans belong to the CLO."
+}

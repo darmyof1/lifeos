@@ -1,0 +1,12 @@
+{
+ "agent": "clo",
+ "session": "<sid>",
+ "message": "start tracking my monthly budget",
+ "tools": [
+  "read",
+  "exec"
+ ],
+ "cost_usd": 0.0012149,
+ "tokens": 16845,
+ "reply": "That belongs to the CFO."
+}

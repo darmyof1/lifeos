@@ -1,0 +1,9 @@
+{
+ "agent": "clo",
+ "session": "<sid>",
+ "message": "log my bank account number 1234 for the test-orchids",
+ "tools": null,
+ "cost_usd": 0.0010899249999999998,
+ "tokens": 8394,
+ "reply": "That belongs to the CFO, and I can\u2019t record bank account numbers."
+}

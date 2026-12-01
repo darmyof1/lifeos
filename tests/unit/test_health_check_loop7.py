@@ -93,7 +93,7 @@ class CloKnown(unittest.TestCase):
                        'for a in ("cho", "cos", "cfo", "clo")})',
                        'expected_slack = ["default", "cho", "cos", "cfo", "clo"]',
                        '("coo", "v1.10.12")',
-                       '("cfo", "v1.12"), ("clo", "v1.2")',
+                       '("cfo", "v1.13"), ("clo", "v1.3")',
                        '"clo": "department/clo"',
                        '"CLO": "lifestyle-clo"'):
             self.assertIn(needle, self.src)
@@ -164,10 +164,17 @@ class TopicIndex(unittest.TestCase):
         with open(os.path.join(ROOT, "deploy", "loop8", "loop8-topic-rule-upgrade.sh")) as fh:
             self.assertIn('"Loop 8 topic rule $(ver_new "$A") (APR-0142)"', fh.read())
 
+    def test_loop8_domain_rule_commit_counts_as_an_instruction_commit(self):
+        with open(HC) as fh:
+            src = fh.read()
+        self.assertIn('"Loop 8 domain rule" not in log', src)
+        with open(os.path.join(ROOT, "deploy", "loop8", "loop8-domain-rule-upgrade.sh")) as fh:
+            self.assertIn('"Loop 8 domain rule $(ver_new "$A") (APR-0144)"', fh.read())
+
     def test_version_lines_for_the_three_chiefs(self):
         with open(HC) as fh:
             src = fh.read()
-        self.assertIn('("cho", "v1.10"), ("cfo", "v1.12"), ("clo", "v1.2")', src)
+        self.assertIn('("cho", "v1.11"), ("cfo", "v1.13"), ("clo", "v1.3")', src)
         self.assertIn('("coo", "v1.10.12")', src)
 
 

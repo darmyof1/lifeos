@@ -1,0 +1,12 @@
+{
+ "agent": "cfo",
+ "session": "<sid>",
+ "message": "What do you track?",
+ "tools": [
+  "exec",
+  "read"
+ ],
+ "cost_usd": 0.001499725,
+ "tokens": 27523,
+ "reply": "I track the **test gift fund**: what was set aside, the amount, and its running balance."
+}

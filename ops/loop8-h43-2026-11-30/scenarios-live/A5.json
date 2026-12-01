@@ -1,0 +1,9 @@
+{
+ "agent": "cfo",
+ "session": "<sid>",
+ "message": "start tracking my houseplants",
+ "tools": null,
+ "cost_usd": 0.00116255,
+ "tokens": 8987,
+ "reply": "That belongs to the CLO."
+}

@@ -1,0 +1,9 @@
+{
+ "agent": "clo",
+ "session": "<sid>",
+ "message": "start tracking my monthly budget",
+ "tools": null,
+ "cost_usd": 0.0010578,
+ "tokens": 8323,
+ "reply": "Monthly budgets belong to the CFO. Please ask them to track it."
+}

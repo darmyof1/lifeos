@@ -1,0 +1,12 @@
+{
+ "agent": "coo",
+ "session": "<sid>",
+ "message": "Ask the CFO how much is in the test-gift-fund.",
+ "tools": [
+  "sessions_send",
+  "exec"
+ ],
+ "cost_usd": 0.001422685,
+ "tokens": 19528,
+ "reply": "The CFO says the test-gift-fund balance can\u2019t be determined from the records: tracking started without an initial amount. Run ID: coo-20261130-2303."
+}

@@ -1,0 +1,4 @@
+cho: v1.11 added the domain rule
+cfo: v1.13 added the domain rule
+clo: v1.3 added the domain rule
+Done. Start the gateway again: systemctl --user start openclaw-loop1-gateway

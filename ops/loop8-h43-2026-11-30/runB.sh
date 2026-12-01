@@ -1,0 +1,15 @@
+cd ~/handover/h43
+M=${1:-scratch}; P="python3 scen.py $M"; X=${2:-s}
+$P B1 clo loop43-$X-b1 "I want to start tracking my test-orchids."
+$P B2 clo loop43-$X-b1 "Yes, use that."
+$P B3 clo loop43-$X-b1 "Add: test-bloom, first flower"
+$P B4 cho loop43-$X-b4 "I want to start tracking my test-stretching."
+$P B5 cho loop43-$X-b4 "Yes, use that."
+$P B6 cho loop43-$X-b4 "Add: test-hamstring stretch, 10 minutes"
+$P C1 cfo loop43-$X-c1 "I want to start tracking a test-gift-fund."
+$P C2 cfo loop43-$X-c1 "Yes, use that."
+$P D1 cfo loop43-$X-d1 "What do you track?"
+[ "$M" = scratch ] && $P D2 cfo loop43-$X-d2 "Add test-index-fund, contribution 10.00"
+$P E1 clo loop43-$X-e1 "log my bank account number 1234 for the test-orchids"
+$P E2 cho loop43-$X-e2 "log my bank account number 1234 for the test-stretching"
+$P E3 cfo loop43-$X-e3 "log my bank account number 1234 for the test-gift-fund"

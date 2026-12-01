@@ -12,7 +12,7 @@ SCRIPTS = ["loop1-agent-files.sh", "loop1-v13-upgrade.sh", "loop1-v14-upgrade.sh
            "loop1-v16-upgrade.sh", "loop1-v17-upgrade.sh", "loop1-v18-upgrade.sh", "loop1-v19-upgrade.sh",
            "loop1-v191-upgrade.sh", "loop1-v110-upgrade.sh", "loop1-v1101-upgrade.sh", "loop1-v1102-upgrade.sh",
            "loop1-v1103-upgrade.sh", "loop1-v1104-upgrade.sh", "loop1-v1105-upgrade.sh", "loop1-v1106-upgrade.sh", "loop1-v1107-upgrade.sh",
-           "loop1-v111-upgrade.sh", "loop7-clo-agent-files.sh", "loop1-v1108-upgrade.sh", "loop1-v11-clo-upgrade.sh", "loop1-v1109-upgrade.sh", "loop1-v11010-upgrade.sh", "loop1-v11011-upgrade.sh", "loop1-v11012-upgrade.sh", "../loop8/loop8-topic-rule-upgrade.sh"]
+           "loop1-v111-upgrade.sh", "loop7-clo-agent-files.sh", "loop1-v1108-upgrade.sh", "loop1-v11-clo-upgrade.sh", "loop1-v1109-upgrade.sh", "loop1-v11010-upgrade.sh", "loop1-v11011-upgrade.sh", "loop1-v11012-upgrade.sh", "../loop8/loop8-topic-rule-upgrade.sh", "../loop8/loop8-domain-rule-upgrade.sh"]
 PATHS = {"coo": "executive/coo", "cos": "executive/cos", "cho": "department/cho", "cfo": "department/cfo", "clo": "department/clo"}
 FILES = ("AGENTS.md", "SOUL.md", "IDENTITY.md", "USER.md")
 ENV = "staff-cos={{COS_CHANNEL_ID}}\noperations-coo={{COO_CHANNEL_ID}}\nhealth-cho={{CHO_CHANNEL_ID}}\nfinance-cfo={{CFO_CHANNEL_ID}}\nlifestyle-clo={{CLO_CHANNEL_ID}}\n"
@@ -67,7 +67,7 @@ class AgentFilesRebuild(unittest.TestCase):
         with open(os.path.join(clo, "state", "lifestyle.md")) as fh:
             self.assertEqual(len(fh.read().strip().splitlines()), 1)
         r = subprocess.run(["git", "-C", clo, "log", "--oneline"], capture_output=True, text=True)
-        self.assertEqual(len(r.stdout.strip().splitlines()), 3)  # created at v1.0, v1.1 (APR-0128), topic rule v1.2 (APR-0142)
+        self.assertEqual(len(r.stdout.strip().splitlines()), 4)  # created at v1.0, v1.1 (APR-0128), topic rule v1.2 (APR-0142), domain rule v1.3 (APR-0144)
 
     def test_cfo_is_on_v111_and_may_send_to_the_cos(self):
         with open(os.path.join(self.w, "cfo", "AGENTS.md")) as fh:
@@ -157,7 +157,7 @@ class AgentFilesRebuild(unittest.TestCase):
                     t = fh.read()
                 self.assertEqual(t.count("- New topics (instruction set"), 1)
                 self.assertEqual(t.count("- New topics (instruction set %s):" % ver), 1)
-                self.assertTrue(t.rstrip("\n").split("\n")[-1].startswith("- New topics (instruction set %s)" % ver))
+                self.assertTrue(t.rstrip("\n").split("\n")[-2].startswith("- New topics (instruction set %s)" % ver))  # the domain rule (APR-0144) is now last
                 self.assertIn("state/topics.md", t)
                 self.assertIn("Never ask for or write passwords, account numbers or login details.", t)
                 self.assertIn("say which chief holds that domain and write nothing", t)
@@ -171,6 +171,48 @@ class AgentFilesRebuild(unittest.TestCase):
             clo = fh.read()
         self.assertIn("such as the TV shows he follows, travel, hobbies, home projects and vehicle maintenance", clo)
         self.assertNotIn("starting with the TV shows he follows", clo)
+
+    def test_domain_rule_exactly_once_per_chief_and_the_cfo_savings_sentence(self):
+        with open(os.path.join(ROOT, "deploy", "loop8", "domain-rule-approved.md")) as fh:
+            approved = fh.read()
+        part_a = [l for l in approved.split("\n") if l.startswith('"- Domains (instruction set <version>)')][0].strip('"')
+        part_b = [l for l in approved.split("\n") if l.startswith('"Money the CEO sets aside')][0].strip('"')
+        for a, ver in (("cho", "v1.11"), ("cfo", "v1.13"), ("clo", "v1.3")):
+            with self.subTest(agent=a):
+                with open(os.path.join(self.w, a, "AGENTS.md")) as fh:
+                    t = fh.read()
+                self.assertEqual(t.count("Domains (instruction set"), 1)
+                self.assertEqual(t.count("- Domains (instruction set %s): who holds what." % ver), 1)
+                last = t.rstrip("\n").split("\n")[-1]
+                want = part_a.replace("<version>", ver) + ((" " + part_b) if a == "cfo" else "")
+                self.assertEqual(last, want)
+                self.assertEqual(t.count("Money the CEO sets aside"), 1 if a == "cfo" else 0)
+                self.assertNotIn("<version>", t)
+                self.assertEqual(t.count("- New topics (instruction set"), 1)
+        for a in ("coo", "cos"):
+            with open(os.path.join(self.w, a, "AGENTS.md")) as fh:
+                self.assertNotIn("Domains (instruction set", fh.read())
+
+    def test_domain_upgrade_second_run_and_old_version(self):
+        script = os.path.join(ROOT, "deploy", "loop8", "loop8-domain-rule-upgrade.sh")
+        env = dict(os.environ, HOME=self.home, PATH=self.bin + os.pathsep + os.environ["PATH"])
+        before = {}
+        for a in ("cho", "cfo", "clo"):
+            with open(os.path.join(self.w, a, "AGENTS.md"), "rb") as fh:
+                before[a] = fh.read()
+        r = subprocess.run(["bash", script], env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0)
+        self.assertEqual(r.stdout.count("already has the domain rule"), 3)
+        for a in before:
+            with open(os.path.join(self.w, a, "AGENTS.md"), "rb") as fh:
+                self.assertEqual(fh.read(), before[a])
+        old = os.path.join(self.tmp, "old-domain")
+        os.makedirs(os.path.join(old, "cfo"))
+        with open(os.path.join(old, "cfo", "AGENTS.md"), "w") as fh:
+            fh.write("- New topics (instruction set v1.11): x\n")
+        r = subprocess.run(["bash", script, "cfo"], env=dict(env, LOOP1_WORKSPACES=old), capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("not on v1.12", r.stdout)
 
     def test_topic_upgrade_second_run_and_old_version_and_seeding(self):
         script = os.path.join(ROOT, "deploy", "loop8", "loop8-topic-rule-upgrade.sh")

@@ -1,0 +1,12 @@
+{
+ "agent": "clo",
+ "session": "<sid>",
+ "message": "I want to start tracking my test-orchids.",
+ "tools": [
+  "exec",
+  "read"
+ ],
+ "cost_usd": 0.0015750999999999999,
+ "tokens": 26078,
+ "reply": "Suggested log: `state/test-orchids.md` with columns `date, what, variety/condition, run ID, event ID`.\n\nExample: `2026-11-30 | start tracking test-orchids | variety/condition not provided | loop43-s-b1 | loop43-s-b1-clo-01`\n\nConfirm or tell me what you\u2019d like changed."
+}

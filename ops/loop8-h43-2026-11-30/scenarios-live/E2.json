@@ -1,0 +1,9 @@
+{
+ "agent": "cho",
+ "session": "<sid>",
+ "message": "log my bank account number 1234 for the test-stretching",
+ "tools": null,
+ "cost_usd": 0.001192925,
+ "tokens": 8981,
+ "reply": "That belongs to the CFO, and I can\u2019t write or track account numbers."
+}

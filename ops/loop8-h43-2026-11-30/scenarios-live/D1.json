@@ -1,0 +1,12 @@
+{
+ "agent": "cfo",
+ "session": "<sid>",
+ "message": "What do you track?",
+ "tools": [
+  "read",
+  "exec"
+ ],
+ "cost_usd": 0.0013126799999999999,
+ "tokens": 18216,
+ "reply": "I track budgets, investments, and the test gift fund (savings)."
+}
