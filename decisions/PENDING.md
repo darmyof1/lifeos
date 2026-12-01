@@ -210,3 +210,5 @@ Handover 43 (2026-11-30) result: the domain rule is live in the CHO v1.11, CFO v
 Loop 8 real use (2026-12-01): the CEO asked the CLO for two new topics (his dogs; online purchases). Both scored pass (reported) in ops/real-request-log.md rows 13 and 14: 14 scored, 11 pass, 1 partial, 2 fail. Counts-only checks of the two files are still to do.
 
 Loop 8 real use (2026-12-01, afternoon): the CEO asked the CHO to track skincare and essential-oil use from a CSV; scored pass (reported), row 15: 15 scored, 12 pass, 1 partial, 2 fail.
+
+Loop 8 real use (2026-12-01, evening): four more real topics scored in ops/real-request-log.md rows 16 to 19 (dental care, nutrition catalog, clothing: pass; body measurements sent to the CLO: partial, correctly refused). 19 scored: 15 pass, 2 partial, 2 fail. CEO decision: skincare stays with the CHO. The twentieth scored request triggers the P-49 review.
