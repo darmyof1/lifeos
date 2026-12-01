@@ -212,3 +212,5 @@ Loop 8 real use (2026-12-01): the CEO asked the CLO for two new topics (his dogs
 Loop 8 real use (2026-12-01, afternoon): the CEO asked the CHO to track skincare and essential-oil use from a CSV; scored pass (reported), row 15: 15 scored, 12 pass, 1 partial, 2 fail.
 
 Loop 8 real use (2026-12-01, evening): four more real topics scored in ops/real-request-log.md rows 16 to 19 (dental care, nutrition catalog, clothing: pass; body measurements sent to the CLO: partial, correctly refused). 19 scored: 15 pass, 2 partial, 2 fail. CEO decision: skincare stays with the CHO. The twentieth scored request triggers the P-49 review.
+
+Loop 8 (2026-12-01, night): row 20 scored (CHO workout tracker, pass reported): 20 scored, 16 pass, 2 partial, 2 fail. The single P-49 review is due and waits for the CEO. The CLO stall of the evening was checked read-only: no stuck run found; the stop command misfired on session choice (open item, no APR).
