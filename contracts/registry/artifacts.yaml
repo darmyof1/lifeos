@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_by": "fix-192.sh",
+  "generated_by": "fix-193.sh",
   "note": "Generated from the tracked tree. No entry is approved here. Approvals live in decisions/APPROVALS.md.",
   "artifacts": [
     {
@@ -7194,6 +7194,10 @@
     {
       "path": "research/open-questions.md",
       "status": "planned"
+    },
+    {
+      "path": "research/p49-review-2026-12-01.md",
+      "status": "draft"
     },
     {
       "path": "research/project-status-and-next-steps-2026-11-20.md",
