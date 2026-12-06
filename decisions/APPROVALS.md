@@ -1718,3 +1718,17 @@ Meaning:
 Closes: none
 Changeable: yes. A change is a new APR entry.
 Applies to: agent-files/department/cho, cfo and clo AGENTS.md; deploy/loop8/domain-rule-approved.md; deploy/after-loop7/handover-43-claude-code-vm.md; deploy/loop1/health-check.py
+
+## APR-0145 - P-49: keep the five agents for now and test the cross-agent path with eight real requests (option A)
+Status: approved
+Decided by: CEO
+Your answer: "option A is approved" (2026-12-06 00:26)
+Evidence: research/p49-review-2026-12-01.md; ops/real-request-log.md (21 scored); research/architecture-review-2026-11-14.md; APR-0140; APR-0141
+Meaning:
+- The five-agent design stays as it is. Nothing is built, installed or changed on the VM.
+- Over the next stretch of ordinary use you send eight real requests that cross agents (four compound, two status, two two-domain) to the COO's channel, and the planning chat scores them in the request log (rows 22 onward). The plan is deploy/loop8/p49-test-plan-approved.md.
+- The trigger is fixed in advance: three or more boundary failures in the eight lead to a drafted single-agent prototype (option B) for you to approve; zero or one lead to a drafted closing of P-49 as "keep five agents"; two are decided with you after reading them.
+- P-49 stays open until then. Option B and option C (switch now) are not approved.
+Closes: none
+Changeable: yes. A change is a new APR entry.
+Applies to: decisions/PENDING.md (P-49); deploy/loop8/p49-test-plan-approved.md; ops/real-request-log.md

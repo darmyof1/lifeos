@@ -216,3 +216,5 @@ Loop 8 real use (2026-12-01, evening): four more real topics scored in ops/real-
 Loop 8 (2026-12-01, night): row 20 scored (CHO workout tracker, pass reported): 20 scored, 16 pass, 2 partial, 2 fail. The single P-49 review is due and waits for the CEO. The CLO stall of the evening was checked read-only: no stuck run found; the stop command misfired on session choice (open item, no APR).
 
 P-49 review (2026-12-01): written at 20 scored requests, research/p49-review-2026-12-01.md. 20 scored: 16 pass, 2 partial, 2 fail (row 21 added: partial). Advice: keep five agents and run about eight cross-agent requests over the next week (compound, COO-routed status, two-domain), because the log barely tests the cross-agent path; build a single-agent prototype only if three or more fail for a boundary reason. Waits for the CEO's decision; nothing changed.
+
+P-49 (2026-12-06): option A approved (APR-0145): keep five agents; eight real cross-agent requests scored in the request log (rows 22 onward), plan in deploy/loop8/p49-test-plan-approved.md. P-49 stays open until the eight are scored; the trigger is in the plan.

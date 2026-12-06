@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_by": "fix-193.sh",
+  "generated_by": "fix-194.sh",
   "note": "Generated from the tracked tree. No entry is approved here. Approvals live in decisions/APPROVALS.md.",
   "artifacts": [
     {
@@ -1457,6 +1457,10 @@
     },
     {
       "path": "deploy/loop8/loop8-topic-rule-upgrade.sh",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/p49-test-plan-approved.md",
       "status": "draft"
     },
     {
