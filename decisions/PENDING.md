@@ -220,3 +220,5 @@ P-49 review (2026-12-01): written at 20 scored requests, research/p49-review-202
 P-49 (2026-12-06): option A approved (APR-0145): keep five agents; eight real cross-agent requests scored in the request log (rows 22 onward), plan in deploy/loop8/p49-test-plan-approved.md. P-49 stays open until the eight are scored; the trigger is in the plan.
 
 P-49 test (2026-12-06): first batch scored, rows 22 to 29 (4 of the 8 counted requests: 1 pass, 3 partial; 4 extras). Up to 3 boundary failures so far (status recall, a missing planned-purchase hand-off rule, a possibly lost vaccination line); the trigger needs all eight. 29 scored: 21 pass, 6 partial, 2 fail. No change made during the test.
+
+P-49 test (2026-12-06, 01:30): row 30 scored (a trip request across the CHO, CLO and CoS: partial, not a boundary failure). 5 of 8 counted requests done; boundary failures 2 confirmed, up to 3. 30 scored: 21 pass, 7 partial, 2 fail.
