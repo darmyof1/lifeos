@@ -1,0 +1,2 @@
+events 27 transparent 4 opaque 23 all-day 1
+events 8 transparent 4 opaque 4 all-day 1

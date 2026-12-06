@@ -1,0 +1,1 @@
+cfo/budget.md :: 2026-12-06 | Purchase: test-snack | reported amount: DOP 75 | run: coo-20261206-0555 | event: coo-20261206-0555-cfo-01

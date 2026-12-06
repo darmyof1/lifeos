@@ -1,0 +1,6 @@
+coo: already has the currency rule, skipped
+cos: already has the currency rule, skipped
+cho: already has the currency rule, skipped
+cfo: already has the currency rule, skipped
+clo: already has the currency rule, skipped
+Done. Start the gateway again: systemctl --user start openclaw-loop1-gateway

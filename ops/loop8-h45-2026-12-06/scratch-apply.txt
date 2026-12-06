@@ -1,0 +1,6 @@
+coo: v1.10.13 added the currency rule
+cos: v1.11.1 added the currency rule
+cho: v1.12 added the currency rule
+cfo: v1.14 added the currency rule
+clo: v1.4 added the currency rule
+Done. Start the gateway again: systemctl --user start openclaw-loop1-gateway

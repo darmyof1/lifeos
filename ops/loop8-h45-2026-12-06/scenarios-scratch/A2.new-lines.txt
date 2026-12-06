@@ -1,0 +1,4 @@
+coo/send-log-2026-12.md :: 2026-12-06 05:42 | send | cfo -> coo | none | ok
+cfo/test-gift-fund.md :: date, what, amount, running balance, run ID, event ID
+cfo/test-gift-fund.md :: 2026-12-06, spent on test-gift-fund, USD 40, TBD (starting balance not provided), 4b1e543a-b403-44f3-a36c-ff2fa769d67e, 4b1e543a-b403-44f3-a36c-ff2fa769d67e-cfo-01
+cfo/topics.md :: test-gift-fund, state/test-gift-fund.md, date; what; amount; running balance; run ID; event ID, 2026-12-06

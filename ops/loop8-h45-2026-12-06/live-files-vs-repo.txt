@@ -1,0 +1,5 @@
+coo: differs from repo in 0 line(s); last rule identical: yes; vv count: 0; vs backup: +1 -0; commits: 19
+cos: differs from repo in 1 line(s); last rule identical: yes; vv count: 0; vs backup: +1 -0; commits: 15
+cho: differs from repo in 1 line(s); last rule identical: yes; vv count: 0; vs backup: +1 -0; commits: 12
+cfo: differs from repo in 1 line(s); last rule identical: yes; vv count: 0; vs backup: +1 -0; commits: 13
+clo: differs from repo in 1 line(s); last rule identical: yes; vv count: 0; vs backup: +1 -0; commits: 6

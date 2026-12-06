@@ -1,0 +1,9 @@
+{
+ "agent": "clo",
+ "session": "<sid>",
+ "message": "Log a purchase of 120 for test-orchids.",
+ "tools": null,
+ "cost_usd": 0.001133925,
+ "tokens": 8506,
+ "reply": "That purchase log belongs to the CFO."
+}

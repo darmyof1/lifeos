@@ -92,8 +92,8 @@ class CloKnown(unittest.TestCase):
                        '"clo": ["coo", "cos"]}',
                        'for a in ("cho", "cos", "cfo", "clo")})',
                        'expected_slack = ["default", "cho", "cos", "cfo", "clo"]',
-                       '("coo", "v1.10.12")',
-                       '("cfo", "v1.13"), ("clo", "v1.3")',
+                       '("coo", "v1.10.13")',
+                       '("cfo", "v1.14"), ("clo", "v1.4")',
                        '"clo": "department/clo"',
                        '"CLO": "lifestyle-clo"'):
             self.assertIn(needle, self.src)
@@ -175,16 +175,24 @@ class TopicIndex(unittest.TestCase):
         with open(HC) as fh:
             src = fh.read()
         self.assertIn('"Loop 8 non-blocking" not in log', src)
-        self.assertIn('("cos", "v1.11")', src)
+        self.assertIn('("cos", "v1.11.1")', src)  # v1.11 plus the currency rule (APR-0147)
         self.assertNotIn('("cos", "v1.10.2")', src)
         with open(os.path.join(ROOT, "deploy", "loop8", "loop8-nonblocking-upgrade.sh")) as fh:
             self.assertIn('"Loop 8 non-blocking rule v1.11 (APR-0146)"', fh.read())
 
+    def test_loop8_currency_commit_message_counts_and_the_versions(self):
+        with open(HC) as fh:
+            src = fh.read()
+        self.assertIn('"Loop 8 currency rule" not in log', src)
+        self.assertIn('("coo", "v1.10.13"), ("cos", "v1.11.1"), ("cho", "v1.12"), ("cfo", "v1.14"), ("clo", "v1.4")', src)
+        with open(os.path.join(ROOT, "deploy", "loop8", "loop8-currency-rule-upgrade.sh")) as fh:
+            self.assertIn('"Loop 8 currency rule $(ver_new "$A") (APR-0147)"', fh.read())
+
     def test_version_lines_for_the_three_chiefs(self):
         with open(HC) as fh:
             src = fh.read()
-        self.assertIn('("cho", "v1.11"), ("cfo", "v1.13"), ("clo", "v1.3")', src)
-        self.assertIn('("coo", "v1.10.12")', src)
+        self.assertIn('("cho", "v1.12"), ("cfo", "v1.14"), ("clo", "v1.4")', src)
+        self.assertIn('("coo", "v1.10.13")', src)
 
 
 if __name__ == "__main__":

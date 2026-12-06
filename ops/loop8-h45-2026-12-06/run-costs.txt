@@ -1,0 +1,19 @@
+scratch A cfo 0.00193
+scratch A2 cfo 0.00491
+scratch B clo 0.00131
+scratch B2 clo 0.00182
+scratch C cho 0.00139
+scratch D cfo 0.00173
+scratch D2 cfo 0.00336
+scratch E coo 0.00209
+scratch F cos 0.00383
+live A cfo 0.00390
+live B clo 0.00113
+live B2extra clo 0.00318
+live C cho 0.00121
+live C2extra cho 0.00242
+live D cfo 0.00279
+live E coo 0.00170
+live F cos 0.00583
+TOTAL scratch 0.0224 max-run 0.00491
+TOTAL live 0.0222 max-run 0.00583

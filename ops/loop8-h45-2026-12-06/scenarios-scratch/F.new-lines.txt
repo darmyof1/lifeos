@@ -1,0 +1,2 @@
+coo/send-log-2026-12.md :: 2026-12-06 03:23 | send | cos -> unknown | none | ok
+cos/calendar-journal.md :: CFO - Test Pay Bill - 01262027-0001 | 2027-01-26 09:00 AST | 2027-01-26 10:00 AST | written | loop45 | loop45-cos-01 | CEO | privacy=high

@@ -1,0 +1,22 @@
+1c1
+<      14 cfo/state/budget.md
+---
+>      15 cfo/state/budget.md
+3c3
+<       3 cfo/state/test-gift-fund.md
+---
+>       5 cfo/state/test-gift-fund.md
+10c10
+<       3 cho/state/test-stretching.md
+---
+>       4 cho/state/test-stretching.md
+20c20
+<       5 clo/state/test-orchids.md
+---
+>       6 clo/state/test-orchids.md
+27,28c27,28
+<      87 coo/state/send-log-*
+<      83 cos/state/calendar-journal.md
+---
+>      88 coo/state/send-log-*
+>      85 cos/state/calendar-journal.md

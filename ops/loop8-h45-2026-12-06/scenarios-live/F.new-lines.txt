@@ -1,0 +1,1 @@
+cos/calendar-journal.md :: CFO - test-pay-bill - 01262027-0001 | 2027-01-26 09:00 | 2027-01-26 10:00 | written | coo-20261206-0556 | coo-20261206-0556-cos-01 | CEO | amount=about 500 DOP; privacy=high

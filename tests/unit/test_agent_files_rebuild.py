@@ -12,7 +12,7 @@ SCRIPTS = ["loop1-agent-files.sh", "loop1-v13-upgrade.sh", "loop1-v14-upgrade.sh
            "loop1-v16-upgrade.sh", "loop1-v17-upgrade.sh", "loop1-v18-upgrade.sh", "loop1-v19-upgrade.sh",
            "loop1-v191-upgrade.sh", "loop1-v110-upgrade.sh", "loop1-v1101-upgrade.sh", "loop1-v1102-upgrade.sh",
            "loop1-v1103-upgrade.sh", "loop1-v1104-upgrade.sh", "loop1-v1105-upgrade.sh", "loop1-v1106-upgrade.sh", "loop1-v1107-upgrade.sh",
-           "loop1-v111-upgrade.sh", "loop7-clo-agent-files.sh", "loop1-v1108-upgrade.sh", "loop1-v11-clo-upgrade.sh", "loop1-v1109-upgrade.sh", "loop1-v11010-upgrade.sh", "loop1-v11011-upgrade.sh", "loop1-v11012-upgrade.sh", "../loop8/loop8-topic-rule-upgrade.sh", "../loop8/loop8-domain-rule-upgrade.sh", "../loop8/loop8-nonblocking-upgrade.sh"]
+           "loop1-v111-upgrade.sh", "loop7-clo-agent-files.sh", "loop1-v1108-upgrade.sh", "loop1-v11-clo-upgrade.sh", "loop1-v1109-upgrade.sh", "loop1-v11010-upgrade.sh", "loop1-v11011-upgrade.sh", "loop1-v11012-upgrade.sh", "../loop8/loop8-topic-rule-upgrade.sh", "../loop8/loop8-domain-rule-upgrade.sh", "../loop8/loop8-nonblocking-upgrade.sh", "../loop8/loop8-currency-rule-upgrade.sh"]
 PATHS = {"coo": "executive/coo", "cos": "executive/cos", "cho": "department/cho", "cfo": "department/cfo", "clo": "department/clo"}
 FILES = ("AGENTS.md", "SOUL.md", "IDENTITY.md", "USER.md")
 ENV = "staff-cos={{COS_CHANNEL_ID}}\noperations-coo={{COO_CHANNEL_ID}}\nhealth-cho={{CHO_CHANNEL_ID}}\nfinance-cfo={{CFO_CHANNEL_ID}}\nlifestyle-clo={{CLO_CHANNEL_ID}}\n"
@@ -67,7 +67,7 @@ class AgentFilesRebuild(unittest.TestCase):
         with open(os.path.join(clo, "state", "lifestyle.md")) as fh:
             self.assertEqual(len(fh.read().strip().splitlines()), 1)
         r = subprocess.run(["git", "-C", clo, "log", "--oneline"], capture_output=True, text=True)
-        self.assertEqual(len(r.stdout.strip().splitlines()), 4)  # created at v1.0, v1.1 (APR-0128), topic rule v1.2 (APR-0142), domain rule v1.3 (APR-0144)
+        self.assertEqual(len(r.stdout.strip().splitlines()), 5)  # created at v1.0, v1.1 (APR-0128), topic rule v1.2 (APR-0142), domain rule v1.3 (APR-0144), currency rule v1.4 (APR-0147)
 
     def test_cfo_is_on_v111_and_may_send_to_the_cos(self):
         with open(os.path.join(self.w, "cfo", "AGENTS.md")) as fh:
@@ -131,7 +131,7 @@ class AgentFilesRebuild(unittest.TestCase):
         self.assertIn("send-log-YYYY-MM.md", coo)
         self.assertIn("changed while starting work", coo)
         self.assertIn("Never write a file path or a file name", coo)
-        self.assertTrue(coo.rstrip("\n").split("\n")[-1].startswith("- Status questions (instruction set v1.10.12)"))
+        self.assertTrue(coo.rstrip("\n").split("\n")[-2].startswith("- Status questions (instruction set v1.10.12)"))  # the currency rule (APR-0147) is now last
 
     def test_v1108_and_v11_second_run_change_nothing_and_need_the_previous_version(self):
         env = dict(os.environ, HOME=self.home, PATH=self.bin + os.pathsep + os.environ["PATH"])
@@ -157,7 +157,7 @@ class AgentFilesRebuild(unittest.TestCase):
                     t = fh.read()
                 self.assertEqual(t.count("- New topics (instruction set"), 1)
                 self.assertEqual(t.count("- New topics (instruction set %s):" % ver), 1)
-                self.assertTrue(t.rstrip("\n").split("\n")[-2].startswith("- New topics (instruction set %s)" % ver))  # the domain rule (APR-0144) is now last
+                self.assertTrue(t.rstrip("\n").split("\n")[-3].startswith("- New topics (instruction set %s)" % ver))  # domain rule, then currency rule, follow it
                 self.assertIn("state/topics.md", t)
                 self.assertIn("Never ask for or write passwords, account numbers or login details.", t)
                 self.assertIn("say which chief holds that domain and write nothing", t)
@@ -183,7 +183,7 @@ class AgentFilesRebuild(unittest.TestCase):
                     t = fh.read()
                 self.assertEqual(t.count("Domains (instruction set"), 1)
                 self.assertEqual(t.count("- Domains (instruction set %s): who holds what." % ver), 1)
-                last = t.rstrip("\n").split("\n")[-1]
+                last = t.rstrip("\n").split("\n")[-2]  # the currency rule (APR-0147) is now last
                 want = part_a.replace("<version>", ver) + ((" " + part_b) if a == "cfo" else "")
                 self.assertEqual(last, want)
                 self.assertEqual(t.count("Money the CEO sets aside"), 1 if a == "cfo" else 0)
@@ -201,14 +201,14 @@ class AgentFilesRebuild(unittest.TestCase):
         with open(os.path.join(self.w, "cos", "AGENTS.md")) as fh:
             t = fh.read()
         self.assertEqual(t.count("Non-blocking by default (P-56"), 1)
-        self.assertEqual(t.rstrip("\n").split("\n")[-1], rule)
+        self.assertEqual(t.rstrip("\n").split("\n")[-2], rule)  # the currency rule (APR-0147) is now last
         self.assertEqual(t.count("check the journal for an entry that carries block=busy in its detail column and overlaps it in time on the same day"), 1)
         self.assertEqual(t.count("check the journal for an entry that overlaps it in time on the same day"), 0)
         self.assertEqual(t.count("- Overlaps (S-08, APR-0092, instruction set v1.10)"), 1)  # the rule keeps its own marker
-        self.assertEqual(t.count("instruction set v1.11"), 1)
+        self.assertEqual(t.count("instruction set v1.11)"), 1)  # v1.11.1 (currency rule, APR-0147) is a different marker
         self.assertNotIn("Non-blocking by default", "".join(open(os.path.join(self.w, a, "AGENTS.md")).read() for a in ("coo", "cho", "cfo", "clo")))
-        r = subprocess.run(["git", "-C", os.path.join(self.w, "cos"), "log", "-1", "--pretty=%s"], capture_output=True, text=True)
-        self.assertEqual(r.stdout.strip(), "Loop 8 non-blocking rule v1.11 (APR-0146)")
+        r = subprocess.run(["git", "-C", os.path.join(self.w, "cos"), "log", "--pretty=%s"], capture_output=True, text=True)
+        self.assertIn("Loop 8 non-blocking rule v1.11 (APR-0146)", r.stdout.splitlines())  # the currency commit (APR-0147) follows it
 
     def test_nonblocking_upgrade_second_run_old_version_and_half_applied(self):
         script = os.path.join(ROOT, "deploy", "loop8", "loop8-nonblocking-upgrade.sh")
@@ -235,6 +235,58 @@ class AgentFilesRebuild(unittest.TestCase):
         r = subprocess.run(["bash", script], env=dict(env, LOOP1_WORKSPACES=half), capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("only half of the change", r.stdout)
+
+    def test_currency_rule_exactly_once_per_file_as_the_last_rule(self):
+        import re
+        with open(os.path.join(ROOT, "deploy", "loop8", "currency-rule-approved.md")) as fh:
+            approved = fh.read()
+        rule = re.search(r'^"(- Currency \(instruction set v<version>\):.*)"$', approved, re.M).group(1)
+        for a, ver in (("coo", "v1.10.13"), ("cos", "v1.11.1"), ("cho", "v1.12"), ("cfo", "v1.14"), ("clo", "v1.4")):
+            with self.subTest(agent=a):
+                with open(os.path.join(self.w, a, "AGENTS.md")) as fh:
+                    t = fh.read()
+                self.assertEqual(t.count("Currency (instruction set"), 1)
+                self.assertEqual(t.rstrip("\n").split("\n")[-1], rule.replace("<version>", ver[1:]))  # the approved text has v<version>: one v only
+                self.assertNotIn("instruction set vv", t)
+                self.assertNotIn("<version>", t)
+                r = subprocess.run(["git", "-C", os.path.join(self.w, a), "log", "-1", "--pretty=%s"], capture_output=True, text=True)
+                self.assertEqual(r.stdout.strip(), "Loop 8 currency rule %s (APR-0147)" % ver)
+
+    def test_currency_upgrade_second_run_old_version_and_cos_not_ready(self):
+        script = os.path.join(ROOT, "deploy", "loop8", "loop8-currency-rule-upgrade.sh")
+        env = dict(os.environ, HOME=self.home, PATH=self.bin + os.pathsep + os.environ["PATH"])
+        before = {}
+        for a in PATHS:
+            with open(os.path.join(self.w, a, "AGENTS.md"), "rb") as fh:
+                before[a] = fh.read()
+        r = subprocess.run(["bash", script], env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0)
+        self.assertEqual(r.stdout.count("already has the currency rule"), 5)
+        for a in before:
+            with open(os.path.join(self.w, a, "AGENTS.md"), "rb") as fh:
+                self.assertEqual(fh.read(), before[a])
+        old = os.path.join(self.tmp, "old-cur")
+        os.makedirs(os.path.join(old, "cfo"))
+        with open(os.path.join(old, "cfo", "AGENTS.md"), "w") as fh:
+            fh.write("- Domains (instruction set v1.12): x\n")
+        r = subprocess.run(["bash", script, "cfo"], env=dict(env, LOOP1_WORKSPACES=old), capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("not on the expected old version", r.stdout)
+        # a CoS still on v1.10.2 is reported as not done and does not stop the others
+        mix = os.path.join(self.tmp, "mix-cur")
+        for a, line in (("cos", "instruction set v1.10.2\n"), ("clo", "- Domains (instruction set v1.3): x\n")):
+            os.makedirs(os.path.join(mix, a))
+            with open(os.path.join(mix, a, "AGENTS.md"), "w") as fh:
+                fh.write(line)
+            subprocess.run(["git", "init", "-q"], cwd=os.path.join(mix, a), check=True)
+            subprocess.run(["git", "add", "-A"], cwd=os.path.join(mix, a), check=True)
+            subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@x", "commit", "-qm", "init"], cwd=os.path.join(mix, a), check=True)
+        r = subprocess.run(["bash", script, "cos", "clo"], env=dict(env, LOOP1_WORKSPACES=mix), capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("cos: not on v1.11 yet", r.stdout)
+        self.assertIn("clo: v1.4 added the currency rule", r.stdout)
+        with open(os.path.join(mix, "cos", "AGENTS.md")) as fh:
+            self.assertNotIn("Currency", fh.read())
 
     def test_domain_upgrade_second_run_and_old_version(self):
         script = os.path.join(ROOT, "deploy", "loop8", "loop8-domain-rule-upgrade.sh")

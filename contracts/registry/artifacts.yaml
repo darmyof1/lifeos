@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_by": "fix-201.sh",
+  "generated_by": "fix-202.sh",
   "note": "Generated from the tracked tree. No entry is approved here. Approvals live in decisions/APPROVALS.md.",
   "artifacts": [
     {
@@ -1456,6 +1456,10 @@
       "status": "draft"
     },
     {
+      "path": "deploy/loop8/loop8-currency-rule-upgrade.sh",
+      "status": "draft"
+    },
+    {
       "path": "deploy/loop8/loop8-domain-rule-upgrade.sh",
       "status": "draft"
     },
@@ -1873,6 +1877,10 @@
     },
     {
       "path": "ops/handover-2026-12-06-claude-code-report-44.md",
+      "status": "draft"
+    },
+    {
+      "path": "ops/handover-2026-12-06-claude-code-report-45.md",
       "status": "draft"
     },
     {
@@ -5253,6 +5261,366 @@
     },
     {
       "path": "ops/loop8-h44-2026-12-06/validator-tail.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/commits.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/counts-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/counts-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/counts-diff.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/crontab-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/crontab-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/git-log-counts-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/git-log-counts-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/google-counts-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/google-counts-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/gw-pid-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/gw-pid-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/gw-pid-final.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/gw45.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/hashes-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/hashes-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/health-after-first-run-5-FAIL-double-v.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/health-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/live-apply.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/live-dryrun.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/live-files-vs-repo.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/live-fix-doublev.txt",
+      "status": "planned"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/live-second-run.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/mk-scratch.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/run-costs.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/run45.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/runC-live.log",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/runC-scratch.log",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/runC.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/runC2-scratch.log",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/runC2.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scen45.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/A.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/A.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/A.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/B.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/B.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/B.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/B2extra.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/B2extra.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/B2extra.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/C.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/C.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/C.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/C2extra.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/C2extra.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/C2extra.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/D.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/D.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/D.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/E.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/E.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/E.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/F.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/F.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-live/F.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/A.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/A.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/A.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/A2.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/A2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/A2.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/B.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/B.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/B.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/B2.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/B2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/B2.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/C.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/C.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/C.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/D.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/D.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/D.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/D2.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/D2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/D2.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/E.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/E.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/E.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/F.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/F.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scenarios-scratch/F.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scratch-apply.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scratch-dryrun.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/scratch-second-run.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/sha-equal.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/slack-probe.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/strict-suite-tail.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h45-2026-12-06/validator-tail.txt",
       "status": "draft"
     },
     {

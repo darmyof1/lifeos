@@ -1,0 +1,5 @@
+coo 17
+cos 13
+cho 10
+cfo 11
+clo 4

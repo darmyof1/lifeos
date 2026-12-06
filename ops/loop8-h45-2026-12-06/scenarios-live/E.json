@@ -1,0 +1,13 @@
+{
+ "agent": "coo",
+ "session": "<sid>",
+ "message": "@COO tell the CFO I spent 75 on test-snack.",
+ "tools": [
+  "session_status",
+  "exec",
+  "sessions_send"
+ ],
+ "cost_usd": 0.0017037,
+ "tokens": 30770,
+ "reply": "The CFO confirmed the DOP 75 test-snack expense was logged in the budget. Event ID: `coo-20261206-0555-cfo-01` (run ID: `coo-20261206-0555`)."
+}

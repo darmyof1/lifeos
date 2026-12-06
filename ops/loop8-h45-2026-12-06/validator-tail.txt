@@ -1,0 +1,3 @@
+FAIL  tracked file not in registry: tests/unit/test_gcal_nonblocking.py
+
+2 blocking failure(s), 1 warning(s)

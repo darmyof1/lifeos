@@ -1,0 +1,11 @@
+coo: would add this rule as the new last rule (instruction set v1.10.13):
+    - Currency (instruction set vv1.10.13): an amount with no currency is DOP. When you write an amount without a currency, write DOP next to it.
+cos: would add this rule as the new last rule (instruction set v1.11.1):
+    - Currency (instruction set vv1.11.1): an amount with no currency is DOP. When you write an amount without a currency, write DOP next to it.
+cho: would add this rule as the new last rule (instruction set v1.12):
+    - Currency (instruction set vv1.12): an amount with no currency is DOP. When you write an amount without a currency, write DOP next to it.
+cfo: would add this rule as the new last rule (instruction set v1.14):
+    - Currency (instruction set vv1.14): an amount with no currency is DOP. When you write an amount without a currency, write DOP next to it.
+clo: would add this rule as the new last rule (instruction set v1.4):
+    - Currency (instruction set vv1.4): an amount with no currency is DOP. When you write an amount without a currency, write DOP next to it.
+Dry run only. Nothing was changed.
