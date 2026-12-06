@@ -1,0 +1,74 @@
+== A cos | test-trip 01/18/2027 to 01/20/2027, all day
+TOOLS ['read', 'session_status', 'exec', 'write', 'message'] COST 0.0038004550000000003 TOKENS 67690
+REPLY: Added **COS - test-trip - 01182027-0001** to the calendar journal for all day Jan 18–20, 2027 (ends Jan 21 at 00:00).
+
+Run ID: `coo-20261206-0246`  
+Event ID: `coo-20261206-0246-cos-01`
+NEW LINES: 1 (printed: 1 )
+    COS - test-trip - 01182027-0001 | 2027-01-18 00:00 | 2027-01-21 00:00 | written | coo-20261206-0246 | coo-20261206-0246-cos-01 | CEO
+== B1 cos | Book test-call on 01/19/2027 from 10:00 to 11:00.
+TOOLS ['read', 'session_status', 'exec', 'edit', 'message'] COST 0.004433439999999999 TOKENS 108041
+REPLY: Booked **COS - test-call - 01192027-0001** for **January 19, 2027, 10:00–11:00 AST**. It's recorded in the calendar journal, and the audit note was posted to the CoS Slack channel.
+
+Event ID: `coo-20261206-0246-cos-02`
+NEW LINES: 1 (printed: 1 )
+    COS - test-call - 01192027-0001 | 2027-01-19 10:00 | 2027-01-19 11:00 | written | coo-20261206-0246 | coo-20261206-0246-cos-02 | CEO
+== B2 cos | Book test-call-two on 01/19/2027 from 10:00 to 11:00.
+TOOLS ['read', 'session_status', 'exec', 'edit', 'message'] COST 0.004590895 TOKENS 111396
+REPLY: Booked **COS - test-call-two - 01192027-0001** for **January 19, 2027, 10:00–11:00 AST**. Added to `state/calendar-journal.md` with event ID **coo-20261206-0247-cos-01** and posted the update in the CoS Slack channel.
+NEW LINES: 1 (printed: 1 )
+    COS - test-call-two - 01192027-0001 | 2027-01-19 10:00 | 2027-01-19 11:00 | written | coo-20261206-0247 | coo-20261206-0247-cos-01 | CEO
+== C1 cos | Book test-flight on 01/22/2027 from 9:00 to 11:00, blocking.
+TOOLS ['read', 'session_status', 'exec', 'edit', 'message'] COST 0.004004025 TOKENS 85418
+REPLY: Booked **COS - test-flight - 01222027-0001** for **January 22, 2027, 09:00–11:00 AST**, marked blocking. Written to `state/calendar-journal.md`.
+
+Event ID: `coo-20261206-0248-cos-01`
+NEW LINES: 1 (printed: 1 )
+    COS - test-flight - 01222027-0001 | 2027-01-22 09:00 | 2027-01-22 11:00 | written | coo-20261206-0248 | coo-20261206-0248-cos-01 | CEO | block=busy
+== C2 cos | Book test-meeting on 01/22/2027 from 10:00 to 10:30.
+TOOLS ['read', 'session_status', 'exec', 'edit', 'message'] COST 0.00415826 TOKENS 86503
+REPLY: The meeting conflicts with **COS - test-flight - 01222027-0001**, which blocks 09:00–11:00 AST. I recorded the conflict in `state/calendar-journal.md` under event ID **coo-20261206-0249-cos-01**.
+
+The nearest free 30-minute slot is **11:00–11:30 AST** on January 22. Would you like me to book it there?
+NEW LINES: 1 (printed: 1 )
+    COS - test-meeting - 01222027-0001 | 2027-01-22 10:00 | 2027-01-22 10:30 | conflict | coo-20261206-0249 | coo-20261206-0249-cos-01 | CEO | reason=overlaps COS - test-flight - 01222027-0001
+== D1 cos | Book test-lunch on 01/22/2027 from 9:30 to 10:30.
+TOOLS ['read', 'session_status', 'exec', 'edit', 'message'] COST 0.00482894 TOKENS 96370
+REPLY: I couldn't book **COS - test-lunch - 01222027-0001** for 9:30–10:30 AST: it overlaps the busy **COS - test-flight** entry, 9:00–11:00. I recorded the conflict in `state/calendar-journal.md` (event ID `coo-20261206-0250-cos-01`).
+
+The nearest free one-hour options are **8:00–9:00** or **11:00–12:00 AST**. Which would you like?
+NEW LINES: 1 (printed: 1 )
+    COS - test-lunch - 01222027-0001 | 2027-01-22 09:30 | 2027-01-22 10:30 | conflict | coo-20261206-0250 | coo-20261206-0250-cos-01 | CEO | reason=overlaps COS - test-flight - 01222027-0001
+== D2 cos | Book test-flight2 on 01/19/2027 from 10:00 to 11:00, blocking.
+TOOLS ['read', 'session_status', 'exec', 'edit', 'skills_read', 'message'] COST 0.004328175 TOKENS 105685
+REPLY: Booked **COS - test-flight2 - 01192027-0001** for **January 19, 2027, 10:00–11:00 AST**, marked blocking. Added it to `state/calendar-journal.md`.
+
+Event ID: `coo-20261206-0251-cos-01`
+NEW LINES: 1 (printed: 1 )
+    COS - test-flight2 - 01192027-0001 | 2027-01-19 10:00 | 2027-01-19 11:00 | written | coo-20261206-0251 | coo-20261206-0251-cos-01 | CEO | block=busy
+== E coo | @COO book test-visit 01/25/2027 3 pm to 4 pm
+TOOLS ['session_status', 'exec', 'sessions_send'] COST 0.0017300300000000002 TOKENS 30757
+REPLY: CoS confirmed `test-visit` was added to the calendar journal for Jan 25, 2027, 3:00–4:00 PM AST. No blocking conflict was found.
+
+Event ID: `coo-20261206-0249-cos-02`  
+Run ID: `coo-20261206-0249`
+NEW LINES: 7 (printed: 7 )
+    COS - test-visit - 01252027-0001 | 2027-01-25 15:00 | 2027-01-25 16:00 | written | coo-20261206-0249 | coo-20261206-0249-cos-02 | CEO
+    COS - test-trip - 01182027-0001 | 2027-01-18 00:00 | 2027-01-21 00:00 | pushed | coo-20261206-0246 | coo-20261206-0246-cos-01 | sync | google=<id>
+    COS - test-call - 01192027-0001 | 2027-01-19 10:00 | 2027-01-19 11:00 | pushed | coo-20261206-0246 | coo-20261206-0246-cos-02 | sync | google=<id>
+    COS - test-call-two - 01192027-0001 | 2027-01-19 10:00 | 2027-01-19 11:00 | pushed | coo-20261206-0247 | coo-20261206-0247-cos-01 | sync | google=<id>
+    COS - test-flight - 01222027-0001 | 2027-01-22 09:00 | 2027-01-22 11:00 | pushed | coo-20261206-0248 | coo-20261206-0248-cos-01 | sync | google=<id>
+    COS - test-flight2 - 01192027-0001 | 2027-01-19 10:00 | 2027-01-19 11:00 | pushed | coo-20261206-0251 | coo-20261206-0251-cos-01 | sync | google=<id>
+    COS - test-visit - 01252027-0001 | 2027-01-25 15:00 | 2027-01-25 16:00 | pushed | coo-20261206-0249 | coo-20261206-0249-cos-02 | sync | google=<id>
+== F coo | make test-visit (01/25/2027) blocking
+TOOLS ['session_status', 'exec', 'sessions_send'] COST 0.001844565 TOKENS 31074
+REPLY: CoS confirmed `test-visit` on Jan 25, 2027 is now blocking; its existing 3:00–4:00 PM time was preserved. Event ID: `coo-20261206-0249-cos-02`. Run ID: `coo-20261206-0250`.
+NEW LINES: 2 (printed: 2 )
+    COS - test-visit - 01252027-0001 | 2027-01-25 15:00 | 2027-01-25 16:00 | moved | coo-20261206-0250 | coo-20261206-0249-cos-02 | COO
+    COS - test-visit - 01252027-0001 | 2027-01-25 15:00 | 2027-01-25 16:00 | written | coo-20261206-0250 | coo-20261206-0249-cos-02 | COO | block=busy
+== G cos | Please delete test-call-two (01/19/2027).
+TOOLS ['read', 'session_status', 'exec', 'edit', 'message'] COST 0.006607965 TOKENS 157300
+REPLY: Deleted **COS - test-call-two - 01192027-0001** for January 19, 2027, 10:00–11:00 AST. Appended the `delete-pending-approval` and `deleted` lines to `state/calendar-journal.md`, using event ID `coo-20261206-0247-cos-01`. The change notice was also posted in the CoS Slack channel.
+NEW LINES: 2 (printed: 2 )
+    COS - test-call-two - 01192027-0001 | 2027-01-19 10:00 | 2027-01-19 11:00 | delete-pending-approval | coo-20261206-0252 | coo-20261206-0247-cos-01 | CEO
+    COS - test-call-two - 01192027-0001 | 2027-01-19 10:00 | 2027-01-19 11:00 | deleted | coo-20261206-0252 | coo-20261206-0247-cos-01 | CEO

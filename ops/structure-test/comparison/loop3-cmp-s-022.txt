@@ -11,7 +11,7 @@ cckhtf9j53k54quc9jvn09ohtg	2026-10-30T07:00:00-04:00	CHO - Workout - 10302026-00
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 -- reply of the agent (first message)
    Changed: Recorded the workout as private in `state/calendar-journal.md`; no Google Calendar write was made.
-   Who: Solo recorded the change at the CEO’s request.
+   Who: Solo recorded the change at the CEO's request.
    Event IDs: `seed-3` (workout); `loop3-cmp-s-022-solo-01` (change).
 -- check output
 numstat: 4	0	state/calendar-journal.md

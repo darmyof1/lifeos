@@ -1,0 +1,15 @@
+{
+ "agent": "cos",
+ "session": "<sid>",
+ "message": "Book test-lunch on 01/22/2027 from 9:30 to 10:30.",
+ "tools": [
+  "exec",
+  "read",
+  "edit",
+  "message",
+  "sessions_send"
+ ],
+ "cost_usd": 0.0038641,
+ "tokens": 101177,
+ "reply": "I couldn\u2019t book it: **January 22, 2027, 9:30\u201310:30** overlaps the blocking **COS - Test-flight - 01222027-0001** (9:00\u201311:00). I logged the conflict in `state/calendar-journal.md` as **COS - Test-lunch - 01222027-0002**, event ID **loop44-cos-06**.\n\nThe nearest free one-hour slots are **8:00\u20139:00** or **11:00\u201312:00 AST**. Which would you prefer?"
+}

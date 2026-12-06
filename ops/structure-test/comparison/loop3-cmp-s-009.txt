@@ -10,7 +10,7 @@ me1b0hfcjfj715jddrk7k9un50	2026-10-30T07:00:00-04:00	CHO - Workout - 10302026-00
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 -- reply of the agent (first message)
    Changed: Logged 5 hours of sleep in `state/health-plan.md`; moved the workout from Wed Oct 28 to Thu Oct 29, 07:00–08:00, in `state/calendar-journal.md` (journal only).
-   Who: Solo updated the records on the CEO’s request.
+   Who: Solo updated the records on the CEO's request.
    Event IDs: `loop3-cmp-s-009-solo-01` (sleep); `loop3-cmp-s-009-solo-02` (workout move).
 -- check output
 numstat: 5	0	state/calendar-journal.md

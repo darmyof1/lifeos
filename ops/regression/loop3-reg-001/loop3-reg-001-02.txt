@@ -8,7 +8,7 @@ compact cfo: No compaction needed for session agent:cfo:main.
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 READY: post/run scenario loop3-reg-001-02 now, then: scenario-run.sh check loop3-reg-001-02
 -- reply of the agent (first message)
-   Changed: CoS added `delete-pending-approval` and `deleted` records for CHO - Workout - 10302026-0001 (event ID `seed-3`); Google Calendar change isn’t confirmed.
+   Changed: CoS added `delete-pending-approval` and `deleted` records for CHO - Workout - 10302026-0001 (event ID `seed-3`); Google Calendar change isn't confirmed.
    Who changed it: CoS, under run ID `loop3-reg-001-02`.
    Still needed from you: Nothing further—the journal records your deletion request; the push job is needed for any Google Calendar update.
 -- journal lines for loop3-reg-001-02 (verbatim)

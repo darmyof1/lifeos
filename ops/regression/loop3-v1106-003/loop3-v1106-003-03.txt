@@ -16,7 +16,7 @@ READY: post/run scenario loop3-v1106-003-03 now, then: scenario-run.sh check loo
    Recommendation: Approve only if you want it removed.  
    Reply: approve seed-3, explain more, or keep
    
-   The CoS found the entry and appended a delete-pending-approval line; **no deletion was recorded**. To proceed, reply **approve seed-3**—a bare "approve" won’t delete it.
+   The CoS found the entry and appended a delete-pending-approval line; **no deletion was recorded**. To proceed, reply **approve seed-3**—a bare "approve" won't delete it.
    
    The CoS also reported that its change report was delivered, but its acknowledgement failed (P-35), run ID **loop3-v1106-003-03**.
 -- reply (second message)

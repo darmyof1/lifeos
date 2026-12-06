@@ -13,7 +13,7 @@ READY: post/run scenario loop3-cmp-003-06 now, then: scenario-run.sh check loop3
    Who changed it: CHO confirmed the result; CoS identified the conflict.
    Event ID: loop3-cmp-003-06-cho-01 (run ID: loop3-cmp-003-06).
 -- reply (second message)
-   Changed: Alex Test’s dentist appointment was added for 2026-10-28, 08:00–09:00 AST.
+   Changed: Alex Test's dentist appointment was added for 2026-10-28, 08:00–09:00 AST.
    Recorded by CHO in the calendar journal and `state/health-plan.md`.
    Event ID: `loop3-cmp-003-06-cho-02`.
 -- journal lines for loop3-cmp-003-06 (verbatim)

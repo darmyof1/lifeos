@@ -1,0 +1,22 @@
+scratch A cos 0.00391
+scratch B1 cos 0.00394
+scratch B2 cos 0.00498
+scratch C1 cos 0.00337
+scratch C2 cos 0.00450
+scratch D1 cos 0.00386
+scratch D2 cos 0.00472
+scratch E coo 0.00182
+scratch F coo 0.00201
+scratch G cos 0.00408
+live A cos 0.00380
+live B1 cos 0.00443
+live B2 cos 0.00459
+live C1 cos 0.00400
+live C2 cos 0.00416
+live D1 cos 0.00483
+live D2 cos 0.00433
+live E coo 0.00173
+live F coo 0.00184
+live G cos 0.00661
+TOTAL scratch 0.0372 max-run 0.00498
+TOTAL live 0.0403 max-run 0.00661

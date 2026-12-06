@@ -10,7 +10,7 @@ cveslemltiinhpa0rtsbbj8oog	2026-10-28T07:00:00-04:00	CHO - Workout - 10282026-00
 b4if4rhvtif80htdea7l4phvj0	2026-10-30T07:00:00-04:00	CHO - Workout - 10302026-0001
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 -- reply of the agent (first message)
-   What: Solo logged a conflict for the dentist appointment; it wasn’t added at 07:30–08:30.
+   What: Solo logged a conflict for the dentist appointment; it wasn't added at 07:30–08:30.
    Used for: Record the clash with CHO - Workout - 10282026-0001; event ID loop3-cmp-s-042-solo-01.
    Why now: The workout occupies 07:00–08:00 on 2026-10-28.
    Risk if approved: The appointment would be scheduled for 08:00–09:00 instead.

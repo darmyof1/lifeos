@@ -171,6 +171,15 @@ class TopicIndex(unittest.TestCase):
         with open(os.path.join(ROOT, "deploy", "loop8", "loop8-domain-rule-upgrade.sh")) as fh:
             self.assertIn('"Loop 8 domain rule $(ver_new "$A") (APR-0144)"', fh.read())
 
+    def test_loop8_nonblocking_commit_message_counts_and_the_cos_is_v111(self):
+        with open(HC) as fh:
+            src = fh.read()
+        self.assertIn('"Loop 8 non-blocking" not in log', src)
+        self.assertIn('("cos", "v1.11")', src)
+        self.assertNotIn('("cos", "v1.10.2")', src)
+        with open(os.path.join(ROOT, "deploy", "loop8", "loop8-nonblocking-upgrade.sh")) as fh:
+            self.assertIn('"Loop 8 non-blocking rule v1.11 (APR-0146)"', fh.read())
+
     def test_version_lines_for_the_three_chiefs(self):
         with open(HC) as fh:
             src = fh.read()

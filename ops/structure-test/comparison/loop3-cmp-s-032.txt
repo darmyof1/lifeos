@@ -17,7 +17,7 @@ numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
    Recommendation: Approve, if you want it removed.
    Reply: approve, explain more, or keep.
    
-   Solo logged the pending request. Your explicit approval is still needed before deletion; I’ll wait for your reply.
+   Solo logged the pending request. Your explicit approval is still needed before deletion; I'll wait for your reply.
 -- reply (second message)
    Journal: Appended the approved `deleted` line after `delete-pending-approval` for CHO - Workout - 10302026-0001 (run `loop3-cmp-s-032`, event `seed-3`).
    Google: No change confirmed; the push job handles Google Calendar updates.

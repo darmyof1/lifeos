@@ -1,0 +1,6 @@
+COS - test-trip - 01182027-0001 -> kind all-day flag transparent start 2027-01-18 end 2027-01-21
+COS - test-call - 01192027-0001 -> kind timed flag transparent start 2027-01-19T10:00:00-04:00 end 2027-01-19T11:00:00-04:00
+COS - test-call-two - 01192027-0001 -> kind timed flag transparent start 2027-01-19T10:00:00-04:00 end 2027-01-19T11:00:00-04:00
+COS - test-flight - 01222027-0001 -> kind timed flag opaque start 2027-01-22T09:00:00-04:00 end 2027-01-22T11:00:00-04:00
+COS - test-flight2 - 01192027-0001 -> kind timed flag opaque start 2027-01-19T10:00:00-04:00 end 2027-01-19T11:00:00-04:00
+COS - test-visit - 01252027-0001 -> kind timed flag opaque start 2027-01-25T15:00:00-04:00 end 2027-01-25T16:00:00-04:00

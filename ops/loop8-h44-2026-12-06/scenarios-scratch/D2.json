@@ -1,0 +1,18 @@
+{
+ "agent": "cos",
+ "session": "<sid>",
+ "message": "Book test-flight2 on 01/19/2027 from 10:00 to 11:00, blocking.",
+ "tools": [
+  "read",
+  "session_status",
+  "exec",
+  "edit",
+  "message",
+  "conversations_list",
+  "sessions_list",
+  "sessions_send"
+ ],
+ "cost_usd": 0.004718435,
+ "tokens": 143795,
+ "reply": "Booked **COS - test-flight2 - 01192027-0003** for **January 19, 2027, 10:00\u201311:00**, marked blocking. Written to `state/calendar-journal.md`; event ID: **loop44-cos-07**.\n\nThe required Slack channel post couldn\u2019t be delivered because Slack was unavailable. I reported that to the COO."
+}

@@ -1,0 +1,15 @@
+{
+ "agent": "cos",
+ "session": "<sid>",
+ "message": "test-trip 01/18/2027 to 01/20/2027, all day",
+ "tools": [
+  "read",
+  "session_status",
+  "exec",
+  "write",
+  "message"
+ ],
+ "cost_usd": 0.0038004550000000003,
+ "tokens": 67690,
+ "reply": "Added **COS - test-trip - 01182027-0001** to the calendar journal for all day Jan 18\u201320, 2027 (ends Jan 21 at 00:00).\n\nRun ID: `coo-20261206-0246`  \nEvent ID: `coo-20261206-0246-cos-01`"
+}

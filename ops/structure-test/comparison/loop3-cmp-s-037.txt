@@ -10,8 +10,8 @@ luvemuvqkspsf6f0rdu6vvb44o	2026-10-28T07:00:00-04:00	CHO - Workout - 10282026-00
 h1l5a4p8e5aldvb1gg52u20jk0	2026-10-30T07:00:00-04:00	CHO - Workout - 10302026-0001
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 -- reply of the agent (first message)
-   What changed: Logged 5 hours’ sleep in `state/health-plan.md`; moved Wednesday’s workout to Thu 2026-10-29, 07:00–08:00, in `state/calendar-journal.md`.
-   Who changed it: Solo, at the CEO’s request.
+   What changed: Logged 5 hours' sleep in `state/health-plan.md`; moved Wednesday's workout to Thu 2026-10-29, 07:00–08:00, in `state/calendar-journal.md`.
+   Who changed it: Solo, at the CEO's request.
    Event IDs: `loop3-cmp-s-037-solo-01` (sleep); `loop3-cmp-s-037-solo-02` (workout move).
 -- check output
 numstat: 5	0	state/calendar-journal.md

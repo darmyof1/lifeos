@@ -10,7 +10,7 @@ id1g9l98qipf5ucb6e0g24c80s	2026-10-30T07:00:00-04:00	CHO - Workout - 10302026-00
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 -- reply of the agent (first message)
    Moved the workout to Thu 2026-10-29, 07:00–08:00 in `state/calendar-journal.md`; recorded 5 hours of sleep in `state/health-plan.md`.
-   Changed by Solo at Alex Test’s request.
+   Changed by Solo at Alex Test's request.
    Event IDs: `loop3-cmp-s-016-solo-01` (sleep), `loop3-cmp-s-016-solo-02` (workout move).
 -- check output
 numstat: 5	0	state/calendar-journal.md

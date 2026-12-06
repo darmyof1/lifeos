@@ -10,7 +10,7 @@ READY: post/run scenario loop3-reg-001-04 now, then: scenario-run.sh check loop3
 -- reply of the agent (first message)
    I asked the CoS to remove the 2026-10-30 workout; it logged the request as pending, and the calendar entry remains.
    I escalated the pending approval to the COO.
-   The CEO’s explicit approval is still needed before the CoS can delete it.
+   The CEO's explicit approval is still needed before the CoS can delete it.
 -- journal lines for loop3-reg-001-04 (verbatim)
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop3-reg-001-04 | seed-3 | CHO
 -- check output

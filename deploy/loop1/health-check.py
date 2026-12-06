@@ -243,7 +243,7 @@ for a in AGENTS:
     if "instruction set " + _first not in text:
         problems.append("instructions older than " + _first)
     rc, log = run(["git", "-C", w, "log", "-1", "--pretty=%s", "--", "AGENTS.md"])
-    if "Loop 1 instructions" not in log and "Loop 7 instructions" not in log and "Loop 8 topic rule" not in log and "Loop 8 domain rule" not in log:
+    if "Loop 1 instructions" not in log and "Loop 7 instructions" not in log and "Loop 8 topic rule" not in log and "Loop 8 domain rule" not in log and "Loop 8 non-blocking" not in log:
         problems.append("instruction commit missing")
     rec("PASS" if not problems else "FAIL", "workspace ready: " + a, "; ".join(problems) or "ok",
         "agent started without its instructions")
@@ -539,7 +539,7 @@ except OSError as e:
 rc, out = run(["git", "-C", os.path.join(WS, "cos"), "diff", "--numstat", "HEAD", "--", "state/calendar-journal.md"])
 rec("INFO", "journal vs committed seed (numstat added, removed)", out.strip() or "no change",
     "informational after a run: removed must be 0")
-for agent, ver in (("coo", "v1.10.12"), ("cos", "v1.10.2"), ("cho", "v1.11"), ("cfo", "v1.13"), ("clo", "v1.3")):
+for agent, ver in (("coo", "v1.10.12"), ("cos", "v1.11"), ("cho", "v1.11"), ("cfo", "v1.13"), ("clo", "v1.3")):
     try:
         has = ("instruction set " + ver) in open(os.path.join(WS, agent, "AGENTS.md"), encoding="utf-8").read()
     except OSError:

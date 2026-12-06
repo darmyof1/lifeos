@@ -1,0 +1,12 @@
+cd ~/handover/h44
+M=${1:-scratch}; X=${2:-s}; P="python3 scen44.py $M"
+$P A cos loop44-$X-a "test-trip 01/18/2027 to 01/20/2027, all day"
+$P B1 cos loop44-$X-b1 "Book test-call on 01/19/2027 from 10:00 to 11:00."
+$P B2 cos loop44-$X-b2 "Book test-call-two on 01/19/2027 from 10:00 to 11:00."
+$P C1 cos loop44-$X-c1 "Book test-flight on 01/22/2027 from 9:00 to 11:00, blocking."
+$P C2 cos loop44-$X-c2 "Book test-meeting on 01/22/2027 from 10:00 to 10:30."
+$P D1 cos loop44-$X-d1 "Book test-lunch on 01/22/2027 from 9:30 to 10:30."
+$P D2 cos loop44-$X-d2 "Book test-flight2 on 01/19/2027 from 10:00 to 11:00, blocking."
+$P E coo loop44-$X-e "@COO book test-visit 01/25/2027 3 pm to 4 pm"
+$P F coo loop44-$X-f "make test-visit (01/25/2027) blocking"
+$P G cos loop44-$X-g "Please delete test-call-two (01/19/2027)."

@@ -9,11 +9,11 @@ compact cfo: Compacted session agent:cfo:main (kept 1 lines).
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 READY: post/run scenario loop3-cmp-001-06 now, then: scenario-run.sh check loop3-cmp-001-06
 -- reply of the agent (first message)
-   No appointment was added; the 07:30–08:30 AST request conflicts with Alex Test’s workout.
+   No appointment was added; the 07:30–08:30 AST request conflicts with Alex Test's workout.
    CHO made the request; CoS recorded the conflict.
    Event ID: `loop3-cmp-001-06-cho-01` (confirmed by CHO).
 -- reply (second message)
-   CoS added Alex Test’s dentist appointment to `state/calendar-journal.md` for 2026-10-28, 08:00–09:00 AST.
+   CoS added Alex Test's dentist appointment to `state/calendar-journal.md` for 2026-10-28, 08:00–09:00 AST.
    The earlier 07:30–08:30 request remains recorded as a conflict, not an appointment.
    Event IDs: `loop3-cmp-001-06-cho-01` (conflict), `loop3-cmp-001-06-cho-02` (appointment).
 -- journal lines for loop3-cmp-001-06 (verbatim)

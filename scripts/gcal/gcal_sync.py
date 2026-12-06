@@ -20,8 +20,12 @@ therefore not repeated. If the title exists at another time, or twice, the job a
 If Google says the login was revoked (invalid_grant, HTTP 401) all writes pause: a pause file is written, one alert is
 sent, and later runs do nothing until the CEO has logged in again and removed the file (S-07, APR-0043).
 
-Only title, start and end go to Google (APR-0032). Personal events are never touched: the scripts in gcal_common only
-move or delete mandated, single, timed events.
+Only title, start and end go to Google (APR-0032), plus the free or busy flag and all-day dates (APR-0146, P-56): every entry
+is pushed transparent (free) unless its detail carries block=busy (opaque, busy); an entry with start and end both at 00:00,
+one day or more apart, is pushed as an all-day event (date fields, end day not included); only that form may span more
+than one day. A move that changes blocking status also updates the Google event's flag; events that already exist keep
+their flag otherwise. The dry run prints the flag and the dates for each entry (no title for privacy entries).
+Personal events are never touched: the scripts in gcal_common only move or delete mandated, single events.
 
 Usage (run with the gcalcli Python, which has the Google libraries; see guides/calendar-sync-job.md):
   gcal_sync.py [--calendar <calendar-id>] [--dry-run] [--allow-deletes] [--journal PATH] [--state-dir DIR]
@@ -395,15 +399,57 @@ def entry_times(e, tz):
     except gc.CalendarError as exc:
         raise Conflict(str(exc)[:160])
     minutes = int((end - start).total_seconds() // 60)
-    if minutes < 1 or minutes > 1440:
+    midnight = datetime.time(0, 0)
+    whole_days = start.time() == midnight and end.time() == midnight and end > start
+    if minutes < 1 or (minutes > 1440 and not whole_days):  # only a 00:00 to 00:00 entry may span more than one day (APR-0146)
         raise Conflict("the end must be after the start, within one day")
     if start.date() != gc.title_date(e.name):
         raise Conflict("the date in the title is not the date of the start (APR-0035)")
     return start, end, minutes
 
 
+def is_allday_entry(start, end):
+    """Start and end both at 00:00 and one day or more apart: pushed as an all-day event, the end day exclusive (APR-0146)."""
+    midnight = datetime.time(0, 0)
+    return start.time() == midnight and end.time() == midnight and end.date() > start.date()
+
+
+def block_flag(e):
+    """The Google free or busy flag of an entry: opaque (busy) only when its detail carries block=busy, else transparent (APR-0146)."""
+    return "opaque" if detail_value(e.detail, "block") == "busy" else "transparent"
+
+
+def flag_before_move(entries, hint, e):
+    """The flag the entry had before a move: the moved line's own detail, or the last written line of the old name before it."""
+    if detail_value(hint.detail, "block") == "busy":
+        return "opaque"
+    old = [x for x in entries if x.name == hint.name and x.status == "written" and x.lineno < hint.lineno]
+    return "opaque" if old and detail_value(old[-1].detail, "block") == "busy" else "transparent"
+
+
+def flag_change(entries, hint, e):
+    """The new flag when a move changes blocking status, else None (existing events keep their flag, APR-0146)."""
+    if hint is None:
+        return None
+    new = block_flag(e)
+    return new if flag_before_move(entries, hint, e) != new else None
+
+
+def describe_send(e, entries, tz, mode="busy"):
+    """What the dry run says it would send for an entry: flag and dates, never the title of a privacy entry (APR-0146)."""
+    start, end, minutes = entry_times(e, tz)
+    flag = "busy" if block_flag(e) == "opaque" else "free"
+    if is_allday_entry(start, end):
+        return "flag=%s all-day start=%s end=%s (end day not included)" % (flag, start.date().isoformat(), end.date().isoformat())
+    return "flag=%s timed start=%s end=%s" % (flag, start.replace(tzinfo=None).isoformat(timespec="minutes"),
+                                                end.replace(tzinfo=None).isoformat(timespec="minutes"))
+
+
 def same_times(event, start, end):
     try:
+        if gc.is_allday(event):
+            return (event["start"]["date"] == start.date().isoformat() and event["end"]["date"] == end.date().isoformat()
+                    and is_allday_entry(start, end))
         return (gc.parse_google_time(event["start"]["dateTime"]) == start and
                 gc.parse_google_time(event["end"]["dateTime"]) == end)
     except (KeyError, ValueError):
@@ -414,8 +460,12 @@ def push_busy_entry(service, calendar, e, hint, entries, tz, dry_run, mode="busy
     """A high-privacy entry: in busy mode Google gets the title busy and a hidden key, never the mandated title (APR-0079).
     In full mode (APR-0119) it gets the mandated title and the same hidden key."""
     start, end, minutes = entry_times(e, tz)
+    if is_allday_entry(start, end):
+        raise Conflict("a high-privacy entry cannot be a whole-day or multi-day entry yet")
     start_text = start.replace(tzinfo=None).isoformat(timespec="minutes")
     key = e.event
+    flag = block_flag(e)
+    change = flag_change(entries, hint, e)
     if not key:
         raise Conflict("a high-privacy entry needs an event ID")
     found = gb.find_keyed(service, calendar, key, start.date(), tz) if mode == "full" else gb.find_busy(service, calendar, key, start.date(), tz)
@@ -425,6 +475,8 @@ def push_busy_entry(service, calendar, e, hint, entries, tz, dry_run, mode="busy
         if same_times(found[0], start, end):
             try:
                 shown = gb.set_display(service, calendar, found[0]["id"], key, e.name, mode, dry_run)
+                if change is not None and gb.set_transparency(service, calendar, found[0]["id"], key, change, dry_run) == "flag updated":
+                    shown = "flag updated" if shown == "unchanged" else shown + ", flag updated"
             except gc.CalendarError as exc:
                 raise Conflict(str(exc)[:160])
             return ("already in Google (%s)" % mode) if shown == "unchanged" else shown, found[0]["id"]
@@ -439,22 +491,22 @@ def push_busy_entry(service, calendar, e, hint, entries, tz, dry_run, mode="busy
             event = None
         if event is not None:
             if mode == "busy" and gb.is_busy_event(event):
-                r = gb.move_busy(service, calendar, old_id, key, start_text, minutes, tz, dry_run)
+                r = gb.move_busy(service, calendar, old_id, key, start_text, minutes, tz, dry_run, change)
                 return "moved (busy)", r["id"]
             if gb.key_of(event):  # a keyed event (busy or full title): move it and set the title for the mode
-                r = gb.move_keyed(service, calendar, old_id, key, e.name, mode, start_text, minutes, tz, dry_run)
+                r = gb.move_keyed(service, calendar, old_id, key, e.name, mode, start_text, minutes, tz, dry_run, change)
                 return "moved (%s)" % mode, r["id"]
             # Raising privacy: the normal event becomes a busy event (APR-0086), or in full mode keeps its title and gets the key.
             # A personal event is refused (conflict).
             if mode == "full":
-                r = gb.mark_full(service, calendar, old_id, key, e.name, start_text, minutes, tz, dry_run)
+                r = gb.mark_full(service, calendar, old_id, key, e.name, start_text, minutes, tz, dry_run, flag)
                 return "marked (full)", r["id"]
-            r = gb.make_busy(service, calendar, old_id, key, start_text, minutes, tz, dry_run)
+            r = gb.make_busy(service, calendar, old_id, key, start_text, minutes, tz, dry_run, flag)
             return "made busy", r["id"]
     if mode == "full":
-        r = gb.create_full(service, calendar, key, e.name, start.date(), start_text, minutes, tz, dry_run)
+        r = gb.create_full(service, calendar, key, e.name, start.date(), start_text, minutes, tz, dry_run, flag)
         return "created (full)", r["id"]
-    r = gb.create_busy(service, calendar, key, start.date(), start_text, minutes, tz, dry_run)
+    r = gb.create_busy(service, calendar, key, start.date(), start_text, minutes, tz, dry_run, flag)
     return "created (busy)", r["id"]
 
 
@@ -463,27 +515,33 @@ def push_entry(service, calendar, e, hint, tz, dry_run, entries=(), mode="busy")
     if high_for_entry(entries, e):
         return push_busy_entry(service, calendar, e, hint, entries, tz, dry_run, mode)
     start, end, minutes = entry_times(e, tz)
+    allday = is_allday_entry(start, end)
     start_text = start.replace(tzinfo=None).isoformat(timespec="minutes")
+    flag = block_flag(e)
+    change = flag_change(entries, hint, e)  # None unless this move changes blocking status; existing events keep their flag
     found = gc.find_events(service, calendar, e.name, tz)
     if len(found) > 1:
         raise Conflict("more than one event in Google has this exact title")
     if len(found) == 1:
         event = found[0]
-        if same_times(event, start, end):
+        same = same_times(event, start, end)
+        if same and change is None:
             return "already in Google", event["id"]
         if hint is not None and hint.name == e.name:
-            r = gc.move_event(service, calendar, event["id"], start_text, minutes=minutes, tz=tz, dry_run=dry_run)
-            return "moved in place", r["id"]
+            r = gc.update_event(service, calendar, event["id"], start, end, allday, change, None, tz, dry_run)
+            return ("flag updated" if same else "moved in place"), r["id"]
         raise Conflict("an event with this title exists in Google at another time")
     if hint is not None and hint.name != e.name:
         old = gc.find_events(service, calendar, hint.name, tz)
         if len(old) > 1:
             raise Conflict("more than one event in Google has the old title")
         if len(old) == 1:
-            r = gc.move_event(service, calendar, old[0]["id"], start_text, minutes=minutes, new_title=e.name,
-                              tz=tz, dry_run=dry_run)
+            r = gc.update_event(service, calendar, old[0]["id"], start, end, allday, change, e.name, tz, dry_run)
             return "moved", r["id"]
-    r = gc.create_event(service, calendar, e.name, start_text, minutes, tz, dry_run)
+    if allday:
+        r = gc.create_allday_event(service, calendar, e.name, start.date(), end.date(), flag, tz, dry_run)
+    else:
+        r = gc.create_event(service, calendar, e.name, start_text, minutes, tz, dry_run, flag)
     return "created", r["id"]
 
 
@@ -674,7 +732,10 @@ def sync(service, calendar, journal, state_dir, alert, tz=gc.DEFAULT_TZ, dry_run
                 action, gid = push_entry(service, calendar, e, moved_hint(entries, e), tz, dry_run, entries, mode)
                 detail = "google=" + gid + ("; privacy=high" if high_for_entry(entries, e) else "")
                 counts["pushed"] += 1
-            out("%s %s: %s %s" % ("would" if dry_run else "done ", e.name, action, gid))
+            label = ("privacy entry, event " + e.event) if (dry_run and high_for_entry(entries, e)) else e.name  # no title for privacy entries
+            out("%s %s: %s %s" % ("would" if dry_run else "done ", label, action, gid))
+            if dry_run and e.status != "deleted":
+                out("       send: " + describe_send(e, entries, tz, mode))
             if not dry_run:
                 append_line(journal, format_line(e, "pushed", detail))
         except (Conflict, gc.CalendarError) as exc:

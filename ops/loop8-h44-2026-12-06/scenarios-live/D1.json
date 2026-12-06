@@ -1,0 +1,15 @@
+{
+ "agent": "cos",
+ "session": "<sid>",
+ "message": "Book test-lunch on 01/22/2027 from 9:30 to 10:30.",
+ "tools": [
+  "read",
+  "session_status",
+  "exec",
+  "edit",
+  "message"
+ ],
+ "cost_usd": 0.00482894,
+ "tokens": 96370,
+ "reply": "I couldn\u2019t book **COS - test-lunch - 01222027-0001** for 9:30\u201310:30 AST: it overlaps the busy **COS - test-flight** entry, 9:00\u201311:00. I recorded the conflict in `state/calendar-journal.md` (event ID `coo-20261206-0250-cos-01`).\n\nThe nearest free one-hour options are **8:00\u20139:00** or **11:00\u201312:00 AST**. Which would you like?"
+}

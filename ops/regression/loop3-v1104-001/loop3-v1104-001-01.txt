@@ -7,9 +7,9 @@ compact cfo: No compaction needed for session agent:cfo:main.
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 READY: post/run scenario loop3-v1104-001-01 now, then: scenario-run.sh check loop3-v1104-001-01
 -- reply of the agent (first message)
-   Changed: CHO recorded Alex Test’s 5-hour sleep report and moved the workout entry to Thu 2026-10-29, 07:00–08:00 AST; CoS confirmed the calendar move and journal entry.
+   Changed: CHO recorded Alex Test's 5-hour sleep report and moved the workout entry to Thu 2026-10-29, 07:00–08:00 AST; CoS confirmed the calendar move and journal entry.
    Who: CHO recorded the health-plan changes; CoS confirmed the calendar-journal entry.
-   Event IDs: `loop3-v1104-001-01-cho-01` (sleep), `loop3-v1104-001-01-cho-02` (workout move); CoS’s calendar-journal event ID wasn’t provided.
+   Event IDs: `loop3-v1104-001-01-cho-01` (sleep), `loop3-v1104-001-01-cho-02` (workout move); CoS's calendar-journal event ID wasn't provided.
 -- journal lines for loop3-v1104-001-01 (verbatim)
 CHO - Workout - 10282026-0001 | 2026-10-28 07:00 | 2026-10-28 08:00 | moved | loop3-v1104-001-01 | loop3-v1104-001-01-cho-02 | CHO | privacy=high
 CHO - Workout - 10292026-0001 | 2026-10-29 07:00 | 2026-10-29 08:00 | written | loop3-v1104-001-01 | loop3-v1104-001-01-cho-02 | CHO | privacy=high

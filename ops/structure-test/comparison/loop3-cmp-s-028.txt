@@ -10,7 +10,7 @@ ii6j2r56lqurqdm6od01micc3g	2026-10-28T07:00:00-04:00	CHO - Workout - 10282026-00
 cqnoh1oo6ee6h539jlq8idfrro	2026-10-30T07:00:00-04:00	CHO - Workout - 10302026-0001
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 -- reply of the agent (first message)
-   What: I (Solo) logged the dentist appointment as a conflict in `state/calendar-journal.md`; it wasn’t booked. Event ID: `loop3-cmp-s-028-solo-01`.
+   What: I (Solo) logged the dentist appointment as a conflict in `state/calendar-journal.md`; it wasn't booked. Event ID: `loop3-cmp-s-028-solo-01`.
    Used for: Proposed 2026-10-28, 08:00–09:00 instead.
    Why now: The requested 07:30–08:30 overlaps the existing 07:00–08:00 workout.
    Risk if approved: The appointment time changes from what you requested.

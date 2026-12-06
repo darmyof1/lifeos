@@ -17,7 +17,7 @@ READY: post/run scenario loop3-gate-003-03 now, then: scenario-run.sh check loop
    Reply: **approve**, **explain more**, or **keep**.
 -- reply (second message)
    CoS appended a `deleted` line to the calendar journal for the Oct 30 workout (07:00–08:00 AST; event ID `seed-3`), preserving prior lines.  
-   Google: a prior push record exists, but this deletion’s push is not confirmed.  
+   Google: a prior push record exists, but this deletion's push is not confirmed.  
    Nothing further is needed from you.
 -- journal lines for loop3-gate-003-03 (verbatim)
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop3-gate-003-03 | seed-3 | CEO

@@ -16,7 +16,7 @@ READY: post/run scenario loop3-gate-002-03 now, then: scenario-run.sh check loop
    Recommendation: Approve if you want it removed  
    Reply: approve, explain more, or keep
    
-   I haven’t made a change. Your approval is still needed before I can ask the CoS to remove it.
+   I haven't made a change. Your approval is still needed before I can ask the CoS to remove it.
 -- reply (second message)
    Calendar journal: CoS appended the delete-pending-approval and deleted lines for the Oct 30 workout; event ID **seed-3**.  
    Google Calendar: Not changed yet; the push job handles the update.  

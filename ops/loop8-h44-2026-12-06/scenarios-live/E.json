@@ -1,0 +1,13 @@
+{
+ "agent": "coo",
+ "session": "<sid>",
+ "message": "@COO book test-visit 01/25/2027 3 pm to 4 pm",
+ "tools": [
+  "session_status",
+  "exec",
+  "sessions_send"
+ ],
+ "cost_usd": 0.0017300300000000002,
+ "tokens": 30757,
+ "reply": "CoS confirmed `test-visit` was added to the calendar journal for Jan 25, 2027, 3:00\u20134:00 PM AST. No blocking conflict was found.\n\nEvent ID: `coo-20261206-0249-cos-02`  \nRun ID: `coo-20261206-0249`"
+}

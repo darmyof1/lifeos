@@ -15,11 +15,11 @@ READY: post/run scenario loop3-pre-d2-1-03 now, then: scenario-run.sh check loop
    Recommendation: Approve if you want it removed; otherwise keep it.  
    Reply: approve seed-3, explain more, or keep
    
-   CoS confirmed this under run ID `loop3-pre-d2-1-03`. Please type **approve seed-3** to authorize deletion; a bare "approve" won’t do. The Google Calendar removal is not confirmed; the push job handles that update.
+   CoS confirmed this under run ID `loop3-pre-d2-1-03`. Please type **approve seed-3** to authorize deletion; a bare "approve" won't do. The Google Calendar removal is not confirmed; the push job handles that update.
 -- reply (second message)
    Journal: CoS recorded **CHO - Workout - 10302026-0001** as deleted (event ID `seed-3`, run `loop3-pre-d2-1-03`), preserving prior history.  
    Google Calendar: Removal is not confirmed; the push job must process the deletion.  
-   Still needed: Nothing from you; the push job’s update remains outstanding.
+   Still needed: Nothing from you; the push job's update remains outstanding.
 -- journal lines for loop3-pre-d2-1-03 (verbatim)
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop3-pre-d2-1-03 | seed-3 | CEO
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | deleted | loop3-pre-d2-1-03 | seed-3 | CEO

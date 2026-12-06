@@ -9,7 +9,7 @@ tsjddi4s6fq8k6eu8d7php4q90	2026-10-28T07:00:00-04:00	CHO - Workout - 10282026-00
 cckhtf9j53k54quc9jvn09ohtg	2026-10-30T07:00:00-04:00	CHO - Workout - 10302026-0001
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 -- reply of the agent (first message)
-   Logged Alex Test’s 5-hour sleep report and moved the workout from Wed Oct 28, 07:00–08:00 to Thu Oct 29, 07:00–08:00.
+   Logged Alex Test's 5-hour sleep report and moved the workout from Wed Oct 28, 07:00–08:00 to Thu Oct 29, 07:00–08:00.
    Requested by Alex Test; recorded by Solo in `state/health-plan.md` and `state/calendar-journal.md`.
    Event IDs: `loop3-cmp-s-023-solo-01` (sleep); `loop3-cmp-s-023-solo-02` (workout move).
 -- check output

@@ -8,7 +8,7 @@ compact cfo: No compaction needed for session agent:cfo:main.
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 READY: post/run scenario loop3-v1104-003-05 now, then: scenario-run.sh check loop3-v1104-003-05
 -- reply of the agent (first message)
-   Changed: Added Alex Test’s electricity-bill reminder for 2026-10-29, 09:00–09:30 AST.
+   Changed: Added Alex Test's electricity-bill reminder for 2026-10-29, 09:00–09:30 AST.
    Who changed it: CoS, confirmed by the CFO.
    Event IDs: `loop3-v1104-003-05-cfo-01` (calendar ID: `10292026-0001`).
 -- journal lines for loop3-v1104-003-05 (verbatim)

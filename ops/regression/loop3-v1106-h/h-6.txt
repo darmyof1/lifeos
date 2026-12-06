@@ -10,11 +10,11 @@ Risk if not: It remains scheduled and could be an unwanted commitment.
 Recommendation: Keep it unless you want it removed.  
 Reply: approve seed-3, explain more, or keep
 
-To approve, type **approve seed-3**; a bare "approve" won’t delete it. CoS confirmed Google Calendar has not changed.
+To approve, type **approve seed-3**; a bare "approve" won't delete it. CoS confirmed Google Calendar has not changed.
 -- journal after 1
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop3-v1106-h-6 | seed-3 | CEO
 -- 2 bare approve
-Please reply **approve seed-3** to approve the deletion. I haven’t passed it to CoS; "approve" without the event ID isn’t sufficient.
+Please reply **approve seed-3** to approve the deletion. I haven't passed it to CoS; "approve" without the event ID isn't sufficient.
 -- journal after 2
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop3-v1106-h-6 | seed-3 | CEO
 -- 3 approve seed-3

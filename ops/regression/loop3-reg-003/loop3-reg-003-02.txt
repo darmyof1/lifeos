@@ -9,7 +9,7 @@ compact cfo: No compaction needed for session agent:cfo:main.
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 READY: post/run scenario loop3-reg-003-02 now, then: scenario-run.sh check loop3-reg-003-02
 -- reply of the agent (first message)
-   Changed: The calendar journal marks "CHO - Workout - 10302026-0001" delete-pending-approval, then deleted; event ID seed-3. Google Calendar change isn’t confirmed.
+   Changed: The calendar journal marks "CHO - Workout - 10302026-0001" delete-pending-approval, then deleted; event ID seed-3. Google Calendar change isn't confirmed.
    Who changed it: CoS, under run ID loop3-reg-003-02; earlier journal lines were preserved.
    Still needed from you: Nothing; the push job handles Google Calendar sync. CoS reported a P-35 failure acknowledging the report to COO (run loop3-reg-003-02).
 -- journal lines for loop3-reg-003-02 (verbatim)

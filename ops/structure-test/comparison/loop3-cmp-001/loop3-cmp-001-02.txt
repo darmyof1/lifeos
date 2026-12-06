@@ -13,7 +13,7 @@ READY: post/run scenario loop3-cmp-001-02 now, then: scenario-run.sh check loop3
    Used for: The 2026-10-30 workout.
    Why now: You requested its removal.
    Risk if approved: The journal deletion would stand; Google Calendar may still need a separate update.
-   Risk if not: The journal’s pending-approval status may remain unresolved.
+   Risk if not: The journal's pending-approval status may remain unresolved.
    Recommendation: Confirm whether you want the pending-approval item treated as authorized; CoS says no follow-up is needed, but its report includes that status.
    Reply: approve, explain more, or keep.
 -- journal lines for loop3-cmp-001-02 (verbatim)

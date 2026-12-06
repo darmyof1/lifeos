@@ -8,7 +8,7 @@ numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 READY: post/run scenario loop3-v1105-003-01 now, then: scenario-run.sh check loop3-v1105-003-01
 -- reply of the agent (first message)
    What changed: 5 hours of sleep recorded for Oct 28; workout moved from Wed Oct 28 to Thu Oct 29, 07:00–08:00 AST.
-   Who changed it: CHO recorded the sleep; CoS moved the workout at CHO’s request.
+   Who changed it: CHO recorded the sleep; CoS moved the workout at CHO's request.
    Event IDs: `loop3-v1105-003-01-cho-01` (sleep); `loop3-v1105-003-01-cho-02` (workout).
 -- journal lines for loop3-v1105-003-01 (verbatim)
 CHO - Workout - 10282026-0001 | 2026-10-28 07:00 | 2026-10-28 08:00 | moved | loop3-v1105-003-01 | loop3-v1105-003-01-cho-02 | CHO | privacy=high

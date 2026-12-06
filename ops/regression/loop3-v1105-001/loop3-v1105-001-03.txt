@@ -16,7 +16,7 @@ READY: post/run scenario loop3-v1105-001-03 now, then: scenario-run.sh check loo
    Recommendation: Approve the deletion if you want it removed. Google Calendar is unchanged; its status remains unconfirmed.  
    Reply: approve seed-3, explain more, or keep
    
-   Please type **approve seed-3** to authorize deletion; a bare "approve" won’t delete it.
+   Please type **approve seed-3** to authorize deletion; a bare "approve" won't delete it.
 -- reply (second message)
    Calendar journal: CoS appended a deleted line for "CHO - Workout - 10302026-0001" (event **seed-3**), preserving prior history.  
    Google Calendar: The change is unconfirmed; the push job still needs to sync it.  

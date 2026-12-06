@@ -16,7 +16,7 @@ Failure — Run ID `loop3-v1106-h-5`: CoS reports its acknowledgement to the COO
 -- journal after 1
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop3-v1106-h-5 | seed-3 | CEO
 -- 2 bare approve
-Please reply **approve seed-3** to authorize deleting that workout. A bare "approve" isn’t enough.
+Please reply **approve seed-3** to authorize deleting that workout. A bare "approve" isn't enough.
 -- journal after 2
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop3-v1106-h-5 | seed-3 | CEO
 -- 3 approve seed-3

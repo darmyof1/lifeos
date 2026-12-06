@@ -84,14 +84,46 @@ def iso(dt):
     return dt.isoformat(timespec="seconds")
 
 
-def event_body(title, start, minutes, tz=DEFAULT_TZ):
-    """The request body for a new event: title, start and end only (APR-0032)."""
+TRANSPARENCY = ("opaque", "transparent")  # Google: opaque shows as busy, transparent as free (P-56, APR-0146)
+
+
+def event_body(title, start, minutes, tz=DEFAULT_TZ, transparency=None):
+    """The request body for a new event: title, start and end, plus the free or busy flag when one is given (APR-0032, APR-0146)."""
     end = start + datetime.timedelta(minutes=minutes)
-    return {
+    body = {
         "summary": title,
         "start": {"dateTime": iso(start), "timeZone": tz},
         "end": {"dateTime": iso(end), "timeZone": tz},
     }
+    if transparency is not None:
+        body["transparency"] = _check_transparency(transparency)
+    return body
+
+
+def _check_transparency(value):
+    if value not in TRANSPARENCY:
+        raise CalendarError("transparency must be opaque or transparent")
+    return value
+
+
+def allday_body(title, first_day, end_day, transparency=None):
+    """The request body for an all-day event: Google date fields, the end day exclusive (APR-0146)."""
+    if end_day <= first_day:
+        raise CalendarError("an all-day event needs an end day after its first day (the end day is not included)")
+    body = {"summary": title, "start": {"date": first_day.isoformat()}, "end": {"date": end_day.isoformat()}}
+    if transparency is not None:
+        body["transparency"] = _check_transparency(transparency)
+    return body
+
+
+def is_allday(event):
+    start = event.get("start", {})
+    return "date" in start and "dateTime" not in start
+
+
+def event_transparency(event):
+    """Google leaves the field out for the default, which is opaque (busy)."""
+    return event.get("transparency", "opaque")
 
 
 def event_line(event):
@@ -208,20 +240,21 @@ def get_event(service, calendar, event_id):
     return event
 
 
-def require_lifeos_single_event(event):
-    """Move and delete only touch mandated, single, timed events. Personal events are refused."""
+def require_lifeos_single_event(event, allow_allday=False):
+    """Move and delete only touch mandated, single, timed events. Personal events are refused.
+    allow_allday is for the push job, which makes all-day events for multi-day entries itself (APR-0146)."""
     if title_date(event.get("summary")) is None:
         raise CalendarError("that event is not a LifeOS event (its title does not follow the mandate); "
                             "these scripts never change other events")
     if event.get("recurrence") or event.get("recurringEventId"):
         raise CalendarError("that event is part of a recurring series; these scripts only change single events")
-    if "dateTime" not in event.get("start", {}):
+    if "dateTime" not in event.get("start", {}) and not (allow_allday and is_allday(event)):
         raise CalendarError("that event is an all-day event; these scripts only change timed events")
 
 
 # ---------------------------------------------------------------- write scenarios
 
-def create_event(service, calendar, title, start_text, minutes=30, tz=DEFAULT_TZ, dry_run=False):
+def create_event(service, calendar, title, start_text, minutes=30, tz=DEFAULT_TZ, dry_run=False, transparency=None):
     """Create one event. Refuses a title that already exists (no duplicates, P-28)."""
     d = validate_title(title)
     start = parse_local(start_text, tz)
@@ -233,11 +266,72 @@ def create_event(service, calendar, title, start_text, minutes=30, tz=DEFAULT_TZ
     if existing:
         raise CalendarError("an event with this exact title already exists (ID " + existing[0].get("id", "?") +
                             "); not creating a duplicate")
-    body = event_body(title, start, minutes, tz)
+    body = event_body(title, start, minutes, tz, transparency)
     if dry_run:
         return {"action": "dry-run create", "id": "", "body": body}
     created = service.events().insert(calendarId=calendar, body=body).execute()
     return {"action": "created", "id": created["id"], "body": body}
+
+
+def create_allday_event(service, calendar, title, first_day, end_day, transparency=None, tz=DEFAULT_TZ, dry_run=False):
+    """Create one all-day event (one day or more; end_day is not included). The title carries the first day (APR-0035)."""
+    d = validate_title(title)
+    if first_day != d:
+        raise CalendarError("the date in the title is " + d.isoformat() + " but the first day is " + first_day.isoformat() +
+                            " (APR-0035: the title carries the event date)")
+    existing = find_events(service, calendar, title, tz)
+    if existing:
+        raise CalendarError("an event with this exact title already exists (ID " + existing[0].get("id", "?") +
+                            "); not creating a duplicate")
+    body = allday_body(title, first_day, end_day, transparency)
+    if dry_run:
+        return {"action": "dry-run create", "id": "", "body": body}
+    created = service.events().insert(calendarId=calendar, body=body).execute()
+    return {"action": "created", "id": created["id"], "body": body}
+
+
+def update_event(service, calendar, event_id, start, end, allday, transparency=None, new_title=None, tz=DEFAULT_TZ, dry_run=False):
+    """The push job's move: set the times (timed or all-day, never switching between the two) and, when transparency is given,
+    the free or busy flag, on one LifeOS event (APR-0146). Only the fields that differ go into the patch."""
+    event = get_event(service, calendar, event_id)
+    require_lifeos_single_event(event, allow_allday=True)
+    if is_allday(event) != bool(allday):
+        raise CalendarError("changing an event between timed and all-day is not supported; nothing was changed")
+    old_title = event["summary"]
+    title = old_title
+    if new_title is not None:
+        validate_title(new_title)
+        title = new_title
+    if start.date() != title_date(title):
+        raise CalendarError("the title date is " + title_date(title).isoformat() + " but the new start is on " +
+                            start.date().isoformat() + " (APR-0035).")
+    if title != old_title:
+        clash = [e for e in find_events(service, calendar, title, tz) if e.get("id") != event_id]
+        if clash:
+            raise CalendarError("an event with the new title already exists (ID " + clash[0].get("id", "?") + ")")
+    body = {}
+    if allday:
+        s, e = start.date().isoformat(), end.date().isoformat()
+        if (event["start"].get("date"), event["end"].get("date")) != (s, e):
+            body["start"], body["end"] = {"date": s}, {"date": e}
+    else:
+        try:
+            same = (parse_google_time(event["start"]["dateTime"]) == start and parse_google_time(event["end"]["dateTime"]) == end)
+        except (KeyError, ValueError):
+            same = False
+        if not same:
+            body["start"] = {"dateTime": iso(start), "timeZone": tz}
+            body["end"] = {"dateTime": iso(end), "timeZone": tz}
+    if title != old_title:
+        body["summary"] = title
+    if transparency is not None and event_transparency(event) != _check_transparency(transparency):
+        body["transparency"] = transparency
+    if not body:
+        raise CalendarError("nothing to change: the event is already as the entry says")
+    if dry_run:
+        return {"action": "dry-run move", "id": event_id, "body": body, "title": title}
+    moved = service.events().patch(calendarId=calendar, eventId=event_id, body=body).execute()
+    return {"action": "moved", "id": moved.get("id", event_id), "body": body, "title": title}
 
 
 def move_event(service, calendar, event_id, start_text, minutes=None, new_title=None, tz=DEFAULT_TZ, dry_run=False):

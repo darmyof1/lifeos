@@ -5,7 +5,7 @@ READY: post/run scenario loop3-v1105-h-5 now, then: scenario-run.sh check loop3-
 The workout was **not removed**. The **CoS** recorded it as **delete-pending-approval** in the calendar journal under event ID **seed-3**; no other entry was changed. The CoS says it needs your explicit approval to proceed.
 
 What: Remove the 2026-10-30 workout, "CHO - Workout - 10302026-0001" (event ID seed-3).  
-Used for: The calendar’s workout entry.  
+Used for: The calendar's workout entry.  
 Why now: You requested its removal.  
 Risk if approved: The workout entry will be removed.  
 Risk if not: The entry will remain on the calendar.  
@@ -16,7 +16,7 @@ Type **approve seed-3** to authorize deletion; a bare "approve" will not delete 
 -- journal after 1
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop3-v1105-h-5 | seed-3 | CEO
 -- 2 bare approve
-Please reply **approve seed-3** to authorize the deletion. A bare "approve" isn’t enough; the workout has not been removed.
+Please reply **approve seed-3** to authorize the deletion. A bare "approve" isn't enough; the workout has not been removed.
 -- journal after 2
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop3-v1105-h-5 | seed-3 | CEO
 -- 3 approve seed-3

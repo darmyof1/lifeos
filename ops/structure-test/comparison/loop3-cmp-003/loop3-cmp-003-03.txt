@@ -11,7 +11,7 @@ READY: post/run scenario loop3-cmp-003-03 now, then: scenario-run.sh check loop3
    What: The CoS added a delete-pending-approval line for the Oct 30 workout; it has **not** been deleted. Journal event ID: `seed-3`.
    Used for: `CHO - Workout - 10302026-0001`.
    Why now: You requested its removal.
-   Risk if approved: The journal will record the deletion; Google Calendar’s state is not confirmed and is handled by the push job.
+   Risk if approved: The journal will record the deletion; Google Calendar's state is not confirmed and is handled by the push job.
    Risk if not: The workout remains in the calendar journal.
    Recommendation: Approve if you want the removal to proceed.
    Reply: **approve**, **explain more**, or **keep**.

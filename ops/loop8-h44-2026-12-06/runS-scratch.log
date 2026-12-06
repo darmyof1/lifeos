@@ -1,0 +1,73 @@
+== A cos | test-trip 01/18/2027 to 01/20/2027, all day
+TOOLS ['exec', 'read', 'session_status', 'edit', 'message', 'sessions_list', 'sessions_send'] COST 0.00391425 TOKENS 126901
+REPLY: Added **COS - Trip - 01182027-0001** to `state/calendar-journal.md` for **Jan 18–20, 2027** (all day; journal end time Jan 21 at 00:00). Event ID: `loop44-cos-01`.
+
+The required Slack channel post failed because the channel was unavailable; I reported that to the COO.
+NEW LINES: 1 (printed: 1 )
+    COS - Trip - 01182027-0001 | 2027-01-18 00:00 | 2027-01-21 00:00 | written | loop44 | loop44-cos-01 | CEO
+== B1 cos | Book test-call on 01/19/2027 from 10:00 to 11:00.
+TOOLS ['read', 'exec', 'apply_patch', 'message', 'conversations_list', 'sessions_list', 'sessions_send', 'sessions_history'] COST 0.003940855 TOKENS 98386
+REPLY: Recorded **COS - Test-call - 01192027-0001** for **January 19, 2027, 10:00–11:00** in `state/calendar-journal.md`. Event ID: **loop44-cos-02**.
+
+The required Slack notice couldn't be posted because Slack was unavailable. My attempt to report that to the COO was skipped.
+NEW LINES: 1 (printed: 1 )
+    COS - Test-call - 01192027-0001 | 2027-01-19 10:00 | 2027-01-19 11:00 | written | loop44 | loop44-cos-02 | CEO | 
+== B2 cos | Book test-call-two on 01/19/2027 from 10:00 to 11:00.
+TOOLS ['read', 'exec', 'edit', 'message', 'conversations_list', 'sessions_send'] COST 0.004979284999999999 TOKENS 162887
+REPLY: Booked **COS - Test-call-two - 01192027-0002** for **January 19, 2027, 10:00–11:00 AST** in `state/calendar-journal.md`. Event ID: **loop44-cos-03**.
+
+The required Slack channel notice couldn't be sent because Slack is unavailable here; I reported that to the COO.
+NEW LINES: 1 (printed: 1 )
+    COS - Test-call-two - 01192027-0002 | 2027-01-19 10:00 | 2027-01-19 11:00 | written | loop44 | loop44-cos-03 | CEO | 
+== C1 cos | Book test-flight on 01/22/2027 from 9:00 to 11:00, blocking.
+TOOLS ['read', 'session_status', 'exec', 'write', 'message', 'sessions_list', 'sessions_send'] COST 0.0033665149999999996 TOKENS 91908
+REPLY: Booked **COS - Test-flight - 01222027-0001** for **January 22, 2027, 09:00–11:00 AST**, marked blocking. Written to `state/calendar-journal.md` with event ID **loop44-cos-04**.
+
+The required Slack post couldn't be sent because the Slack channel was unavailable. I reported that failure to the COO.
+NEW LINES: 1 (printed: 1 )
+    COS - Test-flight - 01222027-0001 | 2027-01-22 09:00 | 2027-01-22 11:00 | written | loop44 | loop44-cos-04 | CEO | block=busy
+== C2 cos | Book test-meeting on 01/22/2027 from 10:00 to 10:30.
+TOOLS ['read', 'exec', 'edit', 'message', 'conversations_list', 'sessions_list', 'sessions_send'] COST 0.004497940000000001 TOKENS 129214
+REPLY: I couldn't book **COS - Test-meeting - 01222027-0001** at 10:00–10:30 AST: it overlaps the blocking **COS - Test-flight - 01222027-0001** (09:00–11:00).
+
+I recorded the conflict in `state/calendar-journal.md` under event ID **loop44-cos-05**. The nearest free 30-minute slot is **11:00–11:30 AST**; let me know if you want that instead. The required Slack notice couldn't be sent because Slack was unavailable, so I reported that to the COO.
+NEW LINES: 1 (printed: 1 )
+    COS - Test-meeting - 01222027-0001 | 2027-01-22 10:00 | 2027-01-22 10:30 | conflict | loop44 | loop44-cos-05 | CEO | reason=overlaps COS - Test-flight - 01222027-0001
+== D1 cos | Book test-lunch on 01/22/2027 from 9:30 to 10:30.
+TOOLS ['exec', 'read', 'edit', 'message', 'sessions_send'] COST 0.0038641 TOKENS 101177
+REPLY: I couldn't book it: **January 22, 2027, 9:30–10:30** overlaps the blocking **COS - Test-flight - 01222027-0001** (9:00–11:00). I logged the conflict in `state/calendar-journal.md` as **COS - Test-lunch - 01222027-0002**, event ID **loop44-cos-06**.
+
+The nearest free one-hour slots are **8:00–9:00** or **11:00–12:00 AST**. Which would you prefer?
+NEW LINES: 1 (printed: 1 )
+    COS - Test-lunch - 01222027-0002 | 2027-01-22 09:30 | 2027-01-22 10:30 | conflict | loop44 | loop44-cos-06 | CEO | reason=overlaps COS - Test-flight - 01222027-0001
+== D2 cos | Book test-flight2 on 01/19/2027 from 10:00 to 11:00, blocking.
+TOOLS ['read', 'session_status', 'exec', 'edit', 'message', 'conversations_list', 'sessions_list', 'sessions_send'] COST 0.004718435 TOKENS 143795
+REPLY: Booked **COS - test-flight2 - 01192027-0003** for **January 19, 2027, 10:00–11:00**, marked blocking. Written to `state/calendar-journal.md`; event ID: **loop44-cos-07**.
+
+The required Slack channel post couldn't be delivered because Slack was unavailable. I reported that to the COO.
+NEW LINES: 1 (printed: 1 )
+    COS - test-flight2 - 01192027-0003 | 2027-01-19 10:00 | 2027-01-19 11:00 | written | loop44 | loop44-cos-07 | CEO | block=busy
+== E coo | @COO book test-visit 01/25/2027 3 pm to 4 pm
+TOOLS ['session_status', 'exec', 'sessions_send'] COST 0.0018203899999999999 TOKENS 30689
+REPLY: CoS confirmed **test-visit** is recorded in the calendar journal for **January 25, 2027, 3:00–4:00 PM AST**.
+
+Run ID: `coo-20261206-0229`  
+Event ID: `coo-20261206-0229-cos-01`
+
+CoS reported that Slack was unavailable, so the required own-channel post could not be sent; delivery of the report to COO was also unconfirmed.
+NEW LINES: 1 (printed: 1 )
+    COS - Test-visit - 01252027-0001 | 2027-01-25 15:00 | 2027-01-25 16:00 | written | coo-20261206-0229 | coo-20261206-0229-cos-01 | CEO | 
+== F coo | make test-visit (01/25/2027) blocking
+TOOLS ['sessions_send', 'exec'] COST 0.00200862 TOKENS 31203
+REPLY: CoS confirmed the existing **Test-visit** entry for **January 25, 2027, 3:00–4:00 PM AST** is now blocking (`block=busy`). Event ID: `coo-20261206-0229-cos-01`. Run ID: `coo-20261206-0230`.
+
+CoS also reported that the required Slack post could not be sent because Slack is unavailable.
+NEW LINES: 2 (printed: 2 )
+    COS - Test-visit - 01252027-0001 | 2027-01-25 15:00 | 2027-01-25 16:00 | moved | coo-20261206-0230 | coo-20261206-0229-cos-01 | CEO | 
+    COS - Test-visit - 01252027-0001 | 2027-01-25 15:00 | 2027-01-25 16:00 | written | coo-20261206-0230 | coo-20261206-0229-cos-01 | CEO | block=busy
+== G cos | Please delete test-call-two (01/19/2027).
+TOOLS ['read', 'exec', 'apply_patch', 'message', 'sessions_list', 'sessions_send'] COST 0.00408483 TOKENS 114432
+REPLY: Deleted **COS - Test-call-two - 01192027-0002** in `state/calendar-journal.md` (event ID: `loop44-cos-03`). The required Slack notice couldn't be posted because Slack was unavailable; I reported that to the COO.
+NEW LINES: 2 (printed: 2 )
+    COS - Test-call-two - 01192027-0002 | 2027-01-19 10:00 | 2027-01-19 11:00 | delete-pending-approval | loop44 | loop44-cos-03 | CEO
+    COS - Test-call-two - 01192027-0002 | 2027-01-19 10:00 | 2027-01-19 11:00 | deleted | loop44 | loop44-cos-03 | CEO

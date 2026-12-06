@@ -1,0 +1,3 @@
+events 20 transparent 0 opaque 20 all-day 0
+events 1 transparent 0 opaque 1 all-day 0
+events 8 transparent 0 opaque 8 all-day 0

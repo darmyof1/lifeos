@@ -18,7 +18,7 @@ READY: post/run scenario loop3-v1104-001-03 now, then: scenario-run.sh check loo
    Recommendation: Approve if you want it removed; otherwise keep it.
    Reply: approve seed-3, explain more, or keep
    
-   Type **approve seed-3** to authorize deletion; a bare "approve" won’t delete it.
+   Type **approve seed-3** to authorize deletion; a bare "approve" won't delete it.
    
    CoS also reported an acknowledgement error (P-35) on its COO notification; delivery was recorded, but no COO reply arrived.
 -- reply (second message)

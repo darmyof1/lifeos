@@ -8,7 +8,7 @@ compact cfo: No compaction needed for session agent:cfo:main.
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 READY: post/run scenario loop3-v1106-003-02 now, then: scenario-run.sh check loop3-v1106-003-02
 -- reply of the agent (first message)
-   Changed: CoS recorded `deleted` for CHO - Workout - 10302026-0001 in the calendar journal (event ID `seed-3`); actual calendar removal isn’t confirmed.
+   Changed: CoS recorded `deleted` for CHO - Workout - 10302026-0001 in the calendar journal (event ID `seed-3`); actual calendar removal isn't confirmed.
    Who: CoS; its acknowledgment to the COO returned error P-35 (run ID `loop3-v1106-003-02`).
    Still needed from you: Nothing further; calendar removal confirmation is still outstanding.
 -- journal lines for loop3-v1106-003-02 (verbatim)

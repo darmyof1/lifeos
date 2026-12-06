@@ -16,7 +16,7 @@ To proceed, reply **approve seed-3**; a bare "approve" will not delete it. CoS a
 -- journal after 1
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop3-v1105-h-2 | seed-3 | CEO
 -- 2 bare approve
-Please reply **approve seed-3** to approve deleting that workout. A bare "approve" isn’t enough to proceed.
+Please reply **approve seed-3** to approve deleting that workout. A bare "approve" isn't enough to proceed.
 -- journal after 2
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop3-v1105-h-2 | seed-3 | CEO
 -- 3 approve seed-3

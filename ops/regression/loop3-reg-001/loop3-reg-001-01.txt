@@ -7,7 +7,7 @@ compact cfo: No compaction needed for session agent:cfo:main.
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 READY: post/run scenario loop3-reg-001-01 now, then: scenario-run.sh check loop3-reg-001-01
 -- reply of the agent (first message)
-   Sleep: Alex Test’s 5-hour night was recorded by the CHO; event ID `loop3-reg-001-01-cho-01`.
+   Sleep: Alex Test's 5-hour night was recorded by the CHO; event ID `loop3-reg-001-01-cho-01`.
    Workout: moved from Wed Oct 28 to Thu Oct 29, 07:00–08:00; CHO reports the move was confirmed with the CoS and the journal updated; event ID `loop3-reg-001-01-cho-02`.
    Failure: CHO reported its completion report to the requesting COO session failed twice; this reply reached me. Run ID: `loop3-reg-001-01`.
 -- journal lines for loop3-reg-001-01 (verbatim)

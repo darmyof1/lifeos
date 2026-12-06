@@ -11,7 +11,7 @@ me1b0hfcjfj715jddrk7k9un50	2026-10-30T07:00:00-04:00	CHO - Workout - 10302026-00
 numstat after seed (expect 3 0): 
 -- reply of the agent (first message)
    Changed: Marked **CHO - Workout - 10302026-0001** private (`privacy=high`) in `state/calendar-journal.md`; Google Calendar was not changed.
-   Who: Solo, at the CEO’s request.
+   Who: Solo, at the CEO's request.
    Event IDs: `seed-3` (workout); `loop3-cmp-s-008-solo-01` (privacy update).
 -- check output
 numstat: 1	0	state/calendar-journal.md

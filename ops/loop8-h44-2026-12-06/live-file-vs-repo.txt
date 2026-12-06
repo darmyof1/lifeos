@@ -1,0 +1,5 @@
+differing lines vs repo (1 expected: channel placeholder): 1
+last rule identical: yes
+Non-blocking rules: 1
+lines changed vs backup: 3 (3 expected: 1 replaced pair + 1 added)
+commit: Loop 8 non-blocking rule v1.11 (APR-0146)

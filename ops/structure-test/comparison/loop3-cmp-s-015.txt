@@ -11,7 +11,7 @@ ggl8soenvtks9fgkhnhp3dcq7s	2026-10-28T07:00:00-04:00	CHO - Workout - 10282026-00
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 -- reply of the agent (first message)
    Changed: Appended `privacy=high` for CHO - Workout - 10302026-0001 in `state/calendar-journal.md`; the journal update is confirmed.
-   Who: Solo (CoS), at the CEO’s request.
+   Who: Solo (CoS), at the CEO's request.
    Event IDs: seed-3 (run ID: loop3-cmp-s-015).
 -- check output
 numstat: 4	0	state/calendar-journal.md

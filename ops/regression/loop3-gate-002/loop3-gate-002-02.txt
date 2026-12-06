@@ -11,7 +11,7 @@ READY: post/run scenario loop3-gate-002-02 now, then: scenario-run.sh check loop
 -- reply of the agent (first message)
    Changed: CoS recorded the deletion in the calendar journal (event ID `seed-3`, run `loop3-gate-002-02`).
    Who changed it: CoS.
-   Still needed from me: Nothing; the Google Calendar update awaits the push job and isn’t confirmed yet.
+   Still needed from me: Nothing; the Google Calendar update awaits the push job and isn't confirmed yet.
 -- journal lines for loop3-gate-002-02 (verbatim)
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop3-gate-002-02 | seed-3 | CEO
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | deleted | loop3-gate-002-02 | seed-3 | CEO

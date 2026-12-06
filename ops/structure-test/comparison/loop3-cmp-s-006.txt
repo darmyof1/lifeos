@@ -10,7 +10,7 @@ me1b0hfcjfj715jddrk7k9un50	2026-10-30T07:00:00-04:00	CHO - Workout - 10302026-00
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 -- reply of the agent (first message)
    Changed: Added the CFO bill-payment reminder for 2026-10-29, 09:00–09:30 AST to `state/calendar-journal.md` (journal entry only; not confirmed in Google Calendar).
-   Who changed it: Solo, at the CEO’s request.
+   Who changed it: Solo, at the CEO's request.
    Event ID: `loop3-cmp-s-006-solo-01` (run ID: `loop3-cmp-s-006`).
 -- check output
 numstat: 4	0	state/calendar-journal.md

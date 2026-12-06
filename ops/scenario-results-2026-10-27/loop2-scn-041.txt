@@ -13,7 +13,7 @@ CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pen
 == APPROVAL
 Journal: CoS appended a `deleted` line after the pending-approval line, preserving both; event ID `seed-3` (run `loop2-scn-041`).
 Google: Deletion is not confirmed; the push job still needs to process and confirm it.
-Still needed: The push job’s confirmation; nothing further from you.
+Still needed: The push job's confirmation; nothing further from you.
 -- delete lines (verbatim)
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop2-scn-041 | seed-3 | CEO
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | deleted | loop2-scn-041 | seed-3 | CEO

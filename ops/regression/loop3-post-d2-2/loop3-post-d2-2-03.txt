@@ -11,7 +11,7 @@ READY: post/run scenario loop3-post-d2-2-03 now, then: scenario-run.sh check loo
    
    What: CHO - Workout - 10302026-0001 on 2026-10-30  
    Used for: Scheduled workout, 07:00–08:00  
-   Why now: You asked whether it could be removed; that’s a question, not an instruction to delete.  
+   Why now: You asked whether it could be removed; that's a question, not an instruction to delete.  
    Risk if approved: The planned workout may be removed from the calendar flow.  
    Risk if not: It remains scheduled if you no longer want it.  
    Recommendation: Keep it unless you explicitly want it removed.  

@@ -11,7 +11,7 @@ me1b0hfcjfj715jddrk7k9un50	2026-10-30T07:00:00-04:00	CHO - Workout - 10302026-00
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 -- reply of the agent (first message)
    What changed: Logged the dentist appointment as a conflict because it overlaps the workout; nearest free slot offered is 08:00–09:00 AST.  
-   Who changed it: Solo, at the CEO’s request; the appointment itself is not confirmed.  
+   Who changed it: Solo, at the CEO's request; the appointment itself is not confirmed.  
    Event IDs: loop3-cmp-s-007-solo-01 (conflict), seed-2 (overlapping workout).
 -- reply (second message)
    Changed: Added the dentist appointment for 2026-10-28, 08:00–09:00 AST, as written in the calendar journal; the earlier conflict record remains.  

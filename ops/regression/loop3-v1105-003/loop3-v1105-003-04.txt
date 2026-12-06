@@ -10,7 +10,7 @@ READY: post/run scenario loop3-v1105-003-04 now, then: scenario-run.sh check loo
 -- reply of the agent (first message)
    I requested deletion of **CHO - Workout - 10302026-0001**; the CoS recorded it as pending approval, not deleted, and I posted the CHO channel notice.
    Who I asked: the CoS.
-   Still needed: explicit CEO approval in the CEO’s own words before the CoS can complete the deletion.
+   Still needed: explicit CEO approval in the CEO's own words before the CoS can complete the deletion.
 -- journal lines for loop3-v1105-003-04 (verbatim)
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop3-v1105-003-04 | seed-3 | CHO
 -- check output

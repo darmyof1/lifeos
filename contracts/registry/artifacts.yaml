@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_by": "fix-200.sh",
+  "generated_by": "fix-201.sh",
   "note": "Generated from the tracked tree. No entry is approved here. Approvals live in decisions/APPROVALS.md.",
   "artifacts": [
     {
@@ -1460,6 +1460,10 @@
       "status": "draft"
     },
     {
+      "path": "deploy/loop8/loop8-nonblocking-upgrade.sh",
+      "status": "draft"
+    },
+    {
       "path": "deploy/loop8/loop8-scope-approved.md",
       "status": "draft"
     },
@@ -1865,6 +1869,10 @@
     },
     {
       "path": "ops/handover-2026-11-30-claude-code-report-43.md",
+      "status": "draft"
+    },
+    {
+      "path": "ops/handover-2026-12-06-claude-code-report-44.md",
       "status": "draft"
     },
     {
@@ -4833,6 +4841,418 @@
     },
     {
       "path": "ops/loop8-h43-2026-11-30/validator-tail.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/cos-git-log-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/counts-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/counts-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/crontab-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/crontab-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/google-counts-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/google-counts-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/gread.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/gw-pid-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/gw-pid-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/gw-pid-final.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/gw44.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/hashes-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/hashes-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/health-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/journal-counts-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/journal-counts-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/journal-numstat.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/live-apply.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/live-dryrun.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/live-file-vs-repo.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/live-second-run.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/mk-scratch.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/push-job-log-excerpt.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/readback-1.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/readback-final.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/readback.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/run-costs.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/run44.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/runS-live.log",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/runS-scratch.log",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/runS.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scen44.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/A.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/A.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/A.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/B1.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/B1.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/B1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/B2.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/B2.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/B2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/C1.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/C1.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/C1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/C2.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/C2.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/C2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/D1.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/D1.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/D1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/D2.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/D2.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/D2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/E.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/E.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/E.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/F.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/F.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/F.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/G.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/G.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-live/G.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/A.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/A.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/A.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/B1.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/B1.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/B1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/B2.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/B2.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/B2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/C1.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/C1.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/C1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/C2.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/C2.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/C2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/D1.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/D1.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/D1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/D2.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/D2.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/D2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/E.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/E.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/E.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/F.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/F.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/F.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/G.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/G.journal-new.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scenarios-scratch/G.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scratch-apply.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scratch-dryrun.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scratch-journal-final.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scratch-push-dryrun.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scratch-second-run.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/scratch_push.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/sha-equal.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/slack-probe.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/strict-suite-tail.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h44-2026-12-06/validator-tail.txt",
       "status": "draft"
     },
     {
@@ -7929,6 +8349,10 @@
     },
     {
       "path": "tests/unit/test_gate_shadow_report.py",
+      "status": "draft"
+    },
+    {
+      "path": "tests/unit/test_gcal_nonblocking.py",
       "status": "draft"
     },
     {

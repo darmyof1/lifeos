@@ -1,0 +1,16 @@
+{
+ "agent": "cos",
+ "session": "<sid>",
+ "message": "Book test-flight2 on 01/19/2027 from 10:00 to 11:00, blocking.",
+ "tools": [
+  "read",
+  "session_status",
+  "exec",
+  "edit",
+  "skills_read",
+  "message"
+ ],
+ "cost_usd": 0.004328175,
+ "tokens": 105685,
+ "reply": "Booked **COS - test-flight2 - 01192027-0001** for **January 19, 2027, 10:00\u201311:00 AST**, marked blocking. Added it to `state/calendar-journal.md`.\n\nEvent ID: `coo-20261206-0251-cos-01`"
+}

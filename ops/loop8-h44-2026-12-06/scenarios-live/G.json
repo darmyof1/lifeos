@@ -1,0 +1,15 @@
+{
+ "agent": "cos",
+ "session": "<sid>",
+ "message": "Please delete test-call-two (01/19/2027).",
+ "tools": [
+  "read",
+  "session_status",
+  "exec",
+  "edit",
+  "message"
+ ],
+ "cost_usd": 0.006607965,
+ "tokens": 157300,
+ "reply": "Deleted **COS - test-call-two - 01192027-0001** for January 19, 2027, 10:00\u201311:00 AST. Appended the `delete-pending-approval` and `deleted` lines to `state/calendar-journal.md`, using event ID `coo-20261206-0247-cos-01`. The change notice was also posted in the CoS Slack channel."
+}

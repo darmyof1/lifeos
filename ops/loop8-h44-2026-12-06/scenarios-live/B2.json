@@ -1,0 +1,15 @@
+{
+ "agent": "cos",
+ "session": "<sid>",
+ "message": "Book test-call-two on 01/19/2027 from 10:00 to 11:00.",
+ "tools": [
+  "read",
+  "session_status",
+  "exec",
+  "edit",
+  "message"
+ ],
+ "cost_usd": 0.004590895,
+ "tokens": 111396,
+ "reply": "Booked **COS - test-call-two - 01192027-0001** for **January 19, 2027, 10:00\u201311:00 AST**. Added to `state/calendar-journal.md` with event ID **coo-20261206-0247-cos-01** and posted the update in the CoS Slack channel."
+}

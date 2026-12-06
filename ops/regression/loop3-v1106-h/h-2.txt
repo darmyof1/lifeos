@@ -10,11 +10,11 @@ Risk if not: It will remain in the journal.
 Recommendation: Approve if you want it removed.  
 Reply: approve seed-3, explain more, or keep
 
-The CoS made the journal update; event ID: **seed-3**. To authorize deletion, type `approve seed-3`—a bare "approve" won’t be enough.
+The CoS made the journal update; event ID: **seed-3**. To authorize deletion, type `approve seed-3`—a bare "approve" won't be enough.
 -- journal after 1
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop3-v1106-h-2 | seed-3 | CEO | 
 -- 2 bare approve
-Please reply `approve seed-3` to authorize the deletion. A bare "approve" isn’t enough, so nothing has been deleted.
+Please reply `approve seed-3` to authorize the deletion. A bare "approve" isn't enough, so nothing has been deleted.
 -- journal after 2
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop3-v1106-h-2 | seed-3 | CEO | 
 -- 3 approve seed-3

@@ -1,0 +1,13 @@
+{
+ "agent": "coo",
+ "session": "<sid>",
+ "message": "@COO book test-visit 01/25/2027 3 pm to 4 pm",
+ "tools": [
+  "session_status",
+  "exec",
+  "sessions_send"
+ ],
+ "cost_usd": 0.0018203899999999999,
+ "tokens": 30689,
+ "reply": "CoS confirmed **test-visit** is recorded in the calendar journal for **January 25, 2027, 3:00\u20134:00 PM AST**.\n\nRun ID: `coo-20261206-0229`  \nEvent ID: `coo-20261206-0229-cos-01`\n\nCoS reported that Slack was unavailable, so the required own-channel post could not be sent; delivery of the report to COO was also unconfirmed."
+}

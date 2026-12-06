@@ -1,0 +1,15 @@
+=== 2026-12-06 02:50:08 exit 0
+done  COS - test-trip - 01182027-0001: created <id>
+done  COS - test-call - 01192027-0001: created <id>
+done  COS - test-call-two - 01192027-0001: created <id>
+done  COS - test-flight - 01222027-0001: created <id>
+done  COS - test-flight2 - 01192027-0001: created <id>
+done  COS - test-visit - 01252027-0001: created <id>
+summary: pushed 6, conflict 0, failed 0 (final 0), deleted 0, skipped 0, reconciled 0 (display full)
+=== 2026-12-06 02:55:04 exit 0
+done  COS - test-visit - 01252027-0001: flag updated <id>
+skip   COS - test-call-two - 01192027-0001: no CEO approval record for event coo-20261206-0247-cos-01 (APR-0100)
+summary: pushed 1, conflict 0, failed 0 (final 0), deleted 0, skipped 1, reconciled 0 (display full)
+=== 2026-12-06 03:00:03 exit 0
+skip   COS - test-call-two - 01192027-0001: no CEO approval record for event coo-20261206-0247-cos-01 (APR-0100)
+summary: pushed 0, conflict 0, failed 0 (final 0), deleted 0, skipped 1, reconciled 0 (display full)

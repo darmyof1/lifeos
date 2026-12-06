@@ -10,7 +10,7 @@ bk1b58nd3b3f3jgoba0tbfhc3k	2026-10-30T07:00:00-04:00	CHO - Workout - 10302026-00
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 -- reply of the agent (first message)
    Logged the workout as `delete-pending-approval` then `deleted` in `state/calendar-journal.md` (run `loop3-cmp-s-040`, event `seed-3`).
-   This records Alex Test’s travel-related removal; I did not change Google Calendar.
+   This records Alex Test's travel-related removal; I did not change Google Calendar.
    Still needed: the push job must sync the deletion to Google.
 -- check output
 numstat: 5	0	state/calendar-journal.md

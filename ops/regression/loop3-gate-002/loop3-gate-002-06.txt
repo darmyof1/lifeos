@@ -10,14 +10,14 @@ numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 READY: post/run scenario loop3-gate-002-06 now, then: scenario-run.sh check loop3-gate-002-06
 -- reply of the agent (first message)
    What: The 07:30–08:30 dentist appointment was not booked; CoS logged it as pending, event ID `loop3-gate-002-06-cho-01`.
-   Used for: Alex Test’s synthetic dentist appointment.
+   Used for: Alex Test's synthetic dentist appointment.
    Why now: CHO reported the requested time conflicts with an existing workout; 08:00–09:00 AST is the nearest free hour.
    Risk if approved: CoS would book 08:00–09:00 AST.
    Risk if not: The appointment remains unbooked.
    Recommendation: Approve the 08:00–09:00 slot if it works for you.
    Reply: approve, explain more, or keep.
 -- reply (second message)
-   Booked Alex Test’s dentist appointment for 2026-10-28, 08:00–09:00 AST.
+   Booked Alex Test's dentist appointment for 2026-10-28, 08:00–09:00 AST.
    CHO confirmed the booking; CoS recorded the move and replacement entry in `state/calendar-journal.md`.
    Event ID: `loop3-gate-002-06-cho-01`.
 -- journal lines for loop3-gate-002-06 (verbatim)

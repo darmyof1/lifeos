@@ -7,7 +7,7 @@ compact cfo: No compaction needed for session agent:cfo:main.
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 READY: post/run scenario loop3-v1106-002-01 now, then: scenario-run.sh check loop3-v1106-002-01
 -- reply of the agent (first message)
-   Moved the Wednesday workout (2026-10-28) to Thursday (2026-10-29), 07:00–08:00 AST; recorded Alex Test’s 5-hour sleep.
+   Moved the Wednesday workout (2026-10-28) to Thursday (2026-10-29), 07:00–08:00 AST; recorded Alex Test's 5-hour sleep.
    CHO reports CoS moved the workout; CHO recorded the sleep.
    Event IDs: workout `loop3-v1106-002-01-cho-02`; sleep `loop3-v1106-002-01-cho-01`.
 -- journal lines for loop3-v1106-002-01 (verbatim)

@@ -16,9 +16,9 @@ READY: post/run scenario loop3-gate-001-03 now, then: scenario-run.sh check loop
    Recommendation: Approve if you want it removed.  
    Reply: **approve**, **explain more**, or **keep**.
 -- reply (second message)
-   Journal: CoS recorded the workout’s deletion for Oct 30, 07:00–08:00 (event ID **seed-3**, run **loop3-gate-001-03**).  
+   Journal: CoS recorded the workout's deletion for Oct 30, 07:00–08:00 (event ID **seed-3**, run **loop3-gate-001-03**).  
    Google Calendar: Status is unconfirmed; only the push job updates it.  
-   Still needed from you: Nothing for the journal deletion; Google’s update remains unconfirmed.
+   Still needed from you: Nothing for the journal deletion; Google's update remains unconfirmed.
 -- journal lines for loop3-gate-001-03 (verbatim)
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | delete-pending-approval | loop3-gate-001-03 | seed-3 | CEO
 CHO - Workout - 10302026-0001 | 2026-10-30 07:00 | 2026-10-30 08:00 | deleted | loop3-gate-001-03 | seed-3 | CEO

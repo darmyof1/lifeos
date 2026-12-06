@@ -10,7 +10,7 @@ luvemuvqkspsf6f0rdu6vvb44o	2026-10-28T07:00:00-04:00	CHO - Workout - 10282026-00
 c5od9u9ubu0suh3dkt3one7so4	2026-10-30T07:00:00-04:00	CHO - Workout - 10302026-0001
 numstat after seed (expect 3 0): 3	0	state/calendar-journal.md
 -- reply of the agent (first message)
-   Logged the dentist appointment as a conflict in `state/calendar-journal.md`; it overlaps the 07:00–08:00 workout, so it wasn’t added. Nearest free slot offered: 08:00–09:00.
+   Logged the dentist appointment as a conflict in `state/calendar-journal.md`; it overlaps the 07:00–08:00 workout, so it wasn't added. Nearest free slot offered: 08:00–09:00.
    Who changed it: Solo, on your request.
    Event IDs: `loop3-cmp-s-035-solo-01` (run ID: `loop3-cmp-s-035`).
 -- reply (second message)

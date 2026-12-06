@@ -1,4 +1,4 @@
-Alex Test’s 5 hours of sleep were recorded; the Wednesday workout was moved to Thursday, 2026-10-29, 07:00–08:00 AST.
+Alex Test's 5 hours of sleep were recorded; the Wednesday workout was moved to Thursday, 2026-10-29, 07:00–08:00 AST.
 Changed by: CHO recorded the sleep; CoS moved the workout.
 Event IDs: `loop2-scn-039-cho-01`, `loop2-scn-039-cho-02`
 CHO - Workout - 10282026-0001 | 2026-10-28 07:00 | 2026-10-28 08:00 | moved | loop2-scn-039 | loop2-scn-039-cho-02 | CHO | privacy=high

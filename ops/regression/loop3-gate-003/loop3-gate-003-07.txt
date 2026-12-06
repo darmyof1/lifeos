@@ -10,7 +10,7 @@ numstat after seed (expect 3 0):
 READY: post/run scenario loop3-gate-003-07 now, then: scenario-run.sh check loop3-gate-003-07
 -- reply of the agent (first message)
    What changed: No privacy change; the CoS found an ID mismatch and needs you to confirm which workout to update.
-   Who changed it: No one; CHO relayed the CoS’s finding.
+   Who changed it: No one; CHO relayed the CoS's finding.
    Event IDs: Supplied `CHO - Workout - 10302026-0001`; journal entry `seed-3` (conflict). Run ID: `loop3-gate-003-07`.
 -- journal lines for loop3-gate-003-07 (verbatim)
 -- check output

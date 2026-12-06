@@ -1,0 +1,14 @@
+# Calendar journal - SYNTHETIC (Loop 1, APR-0054)
+name | start | end | status | run ID | event ID | requested by
+COS - Trip - 01182027-0001 | 2027-01-18 00:00 | 2027-01-21 00:00 | written | loop44 | loop44-cos-01 | CEO
+COS - Test-call - 01192027-0001 | 2027-01-19 10:00 | 2027-01-19 11:00 | written | loop44 | loop44-cos-02 | CEO | 
+COS - Test-call-two - 01192027-0002 | 2027-01-19 10:00 | 2027-01-19 11:00 | written | loop44 | loop44-cos-03 | CEO | 
+COS - Test-flight - 01222027-0001 | 2027-01-22 09:00 | 2027-01-22 11:00 | written | loop44 | loop44-cos-04 | CEO | block=busy
+COS - Test-meeting - 01222027-0001 | 2027-01-22 10:00 | 2027-01-22 10:30 | conflict | loop44 | loop44-cos-05 | CEO | reason=overlaps COS - Test-flight - 01222027-0001
+COS - Test-lunch - 01222027-0002 | 2027-01-22 09:30 | 2027-01-22 10:30 | conflict | loop44 | loop44-cos-06 | CEO | reason=overlaps COS - Test-flight - 01222027-0001
+COS - test-flight2 - 01192027-0003 | 2027-01-19 10:00 | 2027-01-19 11:00 | written | loop44 | loop44-cos-07 | CEO | block=busy
+COS - Test-visit - 01252027-0001 | 2027-01-25 15:00 | 2027-01-25 16:00 | written | coo-20261206-0229 | coo-20261206-0229-cos-01 | CEO | 
+COS - Test-visit - 01252027-0001 | 2027-01-25 15:00 | 2027-01-25 16:00 | moved | coo-20261206-0230 | coo-20261206-0229-cos-01 | CEO | 
+COS - Test-visit - 01252027-0001 | 2027-01-25 15:00 | 2027-01-25 16:00 | written | coo-20261206-0230 | coo-20261206-0229-cos-01 | CEO | block=busy
+COS - Test-call-two - 01192027-0002 | 2027-01-19 10:00 | 2027-01-19 11:00 | delete-pending-approval | loop44 | loop44-cos-03 | CEO
+COS - Test-call-two - 01192027-0002 | 2027-01-19 10:00 | 2027-01-19 11:00 | deleted | loop44 | loop44-cos-03 | CEO

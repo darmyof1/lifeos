@@ -1,0 +1,17 @@
+{
+ "agent": "cos",
+ "session": "<sid>",
+ "message": "test-trip 01/18/2027 to 01/20/2027, all day",
+ "tools": [
+  "exec",
+  "read",
+  "session_status",
+  "edit",
+  "message",
+  "sessions_list",
+  "sessions_send"
+ ],
+ "cost_usd": 0.00391425,
+ "tokens": 126901,
+ "reply": "Added **COS - Trip - 01182027-0001** to `state/calendar-journal.md` for **Jan 18\u201320, 2027** (all day; journal end time Jan 21 at 00:00). Event ID: `loop44-cos-01`.\n\nThe required Slack channel post failed because the channel was unavailable; I reported that to the COO."
+}

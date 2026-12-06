@@ -1,0 +1,12 @@
+would COS - Trip - 01182027-0001: created 
+       send: flag=free all-day start=2027-01-18 end=2027-01-21 (end day not included)
+would COS - Test-call - 01192027-0001: created 
+       send: flag=free timed start=2027-01-19T10:00 end=2027-01-19T11:00
+would COS - Test-flight - 01222027-0001: created 
+       send: flag=busy timed start=2027-01-22T09:00 end=2027-01-22T11:00
+would COS - test-flight2 - 01192027-0003: created 
+       send: flag=busy timed start=2027-01-19T10:00 end=2027-01-19T11:00
+would COS - Test-visit - 01252027-0001: created 
+       send: flag=busy timed start=2027-01-25T15:00 end=2027-01-25T16:00
+skip   COS - Test-call-two - 01192027-0002: deleted in the journal, but --allow-deletes is not set (APR-0044)
+exit 0 {'pushed': 5, 'conflict': 0, 'failed': 0, 'final': 0, 'deleted': 0, 'skipped': 1, 'reconciled': 0} | writes to the fake calendar: 0

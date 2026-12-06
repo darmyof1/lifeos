@@ -85,7 +85,8 @@ class PushTests(Base):
         inserts = [c for c in self.svc.calls if c[0] == "insert"]
         self.assertEqual(len(inserts), 1)
         body = inserts[0][1]["body"]
-        self.assertEqual(sorted(body), ["end", "start", "summary"])
+        self.assertEqual(sorted(body), ["end", "start", "summary", "transparency"])  # APR-0146: free unless block=busy
+        self.assertEqual(body["transparency"], "transparent")
         self.assertEqual(body["end"]["dateTime"], "2026-10-28T08:00:00-04:00")
         (line,) = self.new_lines(before)
         self.assertEqual(line, " | ".join([N1, "2026-10-28 07:00", "2026-10-28 08:00", "pushed", "r1", "r1-cho-01", "sync", "google=new1"]))
@@ -622,7 +623,7 @@ class HighPrivacyTests(Base):
         (call,) = [c for c in self.svc.calls if c[0] == "insert"]
         body = call[1]["body"]
         self.assertEqual(body["summary"], "busy")
-        self.assertEqual(body["transparency"], "opaque")
+        self.assertEqual(body["transparency"], "transparent")  # the flag follows block=busy, not the privacy mark (APR-0146)
         self.assertEqual(body["extendedProperties"], {"private": {"lifeos_event": "r1-cho-01"}})
         self.assertEqual(sorted(body), ["end", "extendedProperties", "start", "summary", "transparency"])
         self.assertNotIn("Workout", repr(self.svc.calls))  # the mandated title never goes to Google
@@ -711,7 +712,7 @@ class HighPrivacyTests(Base):
         self.assertEqual((counts["conflict"], counts["pushed"]), (0, 1))
         ev = self.svc.store["p1"]
         self.assertEqual(ev["summary"], "busy")
-        self.assertEqual(ev["transparency"], "opaque")
+        self.assertEqual(ev["transparency"], "transparent")
         self.assertEqual(ev["extendedProperties"], {"private": {"lifeos_event": "r2-cho-02"}})
         self.assertTrue(ev["start"]["dateTime"].startswith("2026-10-29T07:00"), ev["start"])
         self.assertEqual((ev["description"], ev["location"]), ("", ""))
