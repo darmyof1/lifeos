@@ -218,3 +218,5 @@ Loop 8 (2026-12-01, night): row 20 scored (CHO workout tracker, pass reported): 
 P-49 review (2026-12-01): written at 20 scored requests, research/p49-review-2026-12-01.md. 20 scored: 16 pass, 2 partial, 2 fail (row 21 added: partial). Advice: keep five agents and run about eight cross-agent requests over the next week (compound, COO-routed status, two-domain), because the log barely tests the cross-agent path; build a single-agent prototype only if three or more fail for a boundary reason. Waits for the CEO's decision; nothing changed.
 
 P-49 (2026-12-06): option A approved (APR-0145): keep five agents; eight real cross-agent requests scored in the request log (rows 22 onward), plan in deploy/loop8/p49-test-plan-approved.md. P-49 stays open until the eight are scored; the trigger is in the plan.
+
+P-49 test (2026-12-06): first batch scored, rows 22 to 29 (4 of the 8 counted requests: 1 pass, 3 partial; 4 extras). Up to 3 boundary failures so far (status recall, a missing planned-purchase hand-off rule, a possibly lost vaccination line); the trigger needs all eight. 29 scored: 21 pass, 6 partial, 2 fail. No change made during the test.
