@@ -1746,3 +1746,17 @@ Meaning:
 Closes: none
 Changeable: yes. A change is a new APR entry.
 Applies to: agent-files/executive/cos/AGENTS.md; scripts/gcal/; deploy/loop8/p56-nonblocking-approved.md; deploy/after-loop7/handover-44-claude-code-vm.md; deploy/loop1/health-check.py; decisions/PENDING.md (P-56)
+
+## APR-0147 - A currency rule for all five agents: no currency means DOP (handover 45)
+Status: approved
+Decided by: CEO
+Your answer: "A approved as written" (2026-12-06 02:16)
+Evidence: deploy/loop8/currency-rule-approved.md; the CLO and CFO replies of 2026-12-06 02:12 (the rule was kept only in a Slack thread); ops/real-request-log.md row 28
+Meaning:
+- One new last rule in the COO, CoS, CHO, CFO and CLO instruction files: an amount with no currency is DOP, and an amount written without a currency gets DOP written next to it. An amount that states a currency keeps it.
+- Versions: COO v1.10.12 to v1.10.13, CHO v1.11 to v1.12, CFO v1.13 to v1.14, CLO v1.3 to v1.4, CoS v1.11 to v1.11.1 (after handover 44; if the CoS is still on v1.10.2 it is done later).
+- Live changes handover 45 may make: the five instruction files (gateway stopped, backups, one restart) and the installed health-check.py. Synthetic tests only; no config, plugin, crontab, push job or calendar change. Old lines are never edited; entries stored without a currency stay as they are until the CEO says what they were. The repo stays public (APR-0114).
+- Not decided here: the general standing-preferences file for the agents (later option); P-55 (the real profile in USER.md) stays open.
+Closes: none
+Changeable: yes. A change is a new APR entry.
+Applies to: agent-files/executive/coo and cos, agent-files/department/cho, cfo and clo AGENTS.md; deploy/loop8/currency-rule-approved.md; deploy/after-loop7/handover-45-claude-code-vm.md; deploy/loop1/health-check.py
