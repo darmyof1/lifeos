@@ -1732,3 +1732,17 @@ Meaning:
 Closes: none
 Changeable: yes. A change is a new APR entry.
 Applies to: decisions/PENDING.md (P-49); deploy/loop8/p49-test-plan-approved.md; ops/real-request-log.md
+
+## APR-0146 - P-56: calendar entries are non-blocking by default; "blocking" when the CEO says so (handover 44)
+Status: approved
+Decided by: CEO
+Your answer: "approved but i want all events to be non blocking now, and an event that i want to be blocking i should say it explicitly" (2026-12-06 02:09)
+Evidence: deploy/loop8/p56-nonblocking-approved.md (replaces the draft deploy/loop8/p56-nonblocking-draft.md); ops/real-request-log.md rows 30 and 34; APR-0092; APR-0032
+Meaning:
+- Every calendar entry is non-blocking by default. Only an entry the CEO's own words call blocking or busy blocks its time; an entry added later that overlaps it gets a conflict and the nearest free slot, as today. Whole-day and multi-day entries are allowed.
+- The CoS instructions change from v1.10.2 to v1.11 (one sentence of the Overlaps rule and one new rule). The push job writes the free or busy flag (free by default, busy for block=busy) and all-day dates; this widens APR-0032 (only title, start and end went to Google) by those two things.
+- Live changes handover 44 may make: the CoS instruction file (gateway stopped, backup, one restart), the push job scripts and the installed health-check.py. TEST calendar only, synthetic test entries only, no delete, no change to existing journal lines or Google events. The real calendar stays unauthorized. The repo stays public (APR-0114).
+- Not decided here: whether existing events in Google (all busy today) are set to free (a separate choice); the reverse question for flights and visits; whether health and finance entries stay blocking. Today they follow the default (non-blocking).
+Closes: none
+Changeable: yes. A change is a new APR entry.
+Applies to: agent-files/executive/cos/AGENTS.md; scripts/gcal/; deploy/loop8/p56-nonblocking-approved.md; deploy/after-loop7/handover-44-claude-code-vm.md; deploy/loop1/health-check.py; decisions/PENDING.md (P-56)
