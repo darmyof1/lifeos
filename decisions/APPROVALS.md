@@ -1760,3 +1760,29 @@ Meaning:
 Closes: none
 Changeable: yes. A change is a new APR entry.
 Applies to: agent-files/executive/coo and cos, agent-files/department/cho, cfo and clo AGENTS.md; deploy/loop8/currency-rule-approved.md; deploy/after-loop7/handover-45-claude-code-vm.md; deploy/loop1/health-check.py
+
+## APR-0148 - Purchases reach the CFO (P-57, handover 46)
+Status: approved
+Decided by: CEO
+Your answer: "approved as written" (2026-12-06 16:38), which takes the recommended answer to each of the three choices: the CFO records planned purchases as planned lines (not counted as spending), the CHO is included, every purchase with an amount is reported.
+Evidence: deploy/loop8/p57-purchase-rule-approved.md (exact wording); ops/real-request-log.md rows 24, 29, 38, 39
+Meaning:
+- One new last rule in the CLO, CHO, COO and CFO instruction files: a chief records a purchase in its own file and sends the COO one PURCHASE message; the COO forwards one to the CFO per event ID and adds one line to its answer; the CFO appends one line to state/budget.md. Planned lines are not spending. Old lines are never edited.
+- Versions: CLO v1.4 to v1.5, CHO v1.12 to v1.13, COO v1.10.13 to v1.10.14, CFO v1.14 to v1.15. The CoS does not change (v1.11.1).
+- Live changes handover 46 may make: the four instruction files (gateway stopped, backups, one restart) and the installed health-check.py. Synthetic tests only (names test-); no config, allow-list, plugin, crontab, push job or calendar change. Old purchases are not sent to the CFO afterwards. The repo stays public (APR-0114).
+Closes: none
+Changeable: yes. A change is a new APR entry.
+Applies to: agent-files/department/clo, cho and cfo and agent-files/executive/coo AGENTS.md; deploy/loop8/p57-purchase-rule-approved.md; deploy/after-loop7/handover-46-claude-code-vm.md; deploy/loop1/health-check.py
+
+## APR-0149 - Existing calendar events become non-blocking (handover 47)
+Status: approved
+Decided by: CEO
+Your answer: "update the current calendar events and make them non blocking" (2026-12-06 16:38)
+Evidence: deploy/after-loop7/handover-47-claude-code-vm.md; APR-0146 (new entries are non-blocking by default; existing events kept their flag); ops/real-request-log.md rows 30 and 34
+Meaning:
+- Every event already in the TEST calendar whose journal entry does not carry block=busy gets the Google flag free (transparent). Only the flag changes: never a title, time, description or date; no event is created or deleted; an event without the push job's hidden key is only counted. An entry that carries block=busy stays busy.
+- Live change handover 47 may make: the pull (new job code), one run of the new reconcile command against the TEST calendar with the sync cron line paused and put back. No agent, gateway, config or instruction change.
+- Not decided here: the delete of the six January 2027 test events (needs its own CEO approval, APR-0100); a vacation or trip request still has to be sent to the CoS again, because nothing re-sends an earlier refused request.
+Closes: the open question "update the existing Google events to free" of APR-0146
+Changeable: yes. A change is a new APR entry.
+Applies to: scripts/gcal/gcal_sync.py and its tests; deploy/after-loop7/handover-47-claude-code-vm.md

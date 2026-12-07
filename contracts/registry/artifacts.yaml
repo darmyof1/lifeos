@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_by": "fix-203.sh",
+  "generated_by": "fix-204.sh",
   "note": "Generated from the tracked tree. No entry is approved here. Approvals live in decisions/APPROVALS.md.",
   "artifacts": [
     {
@@ -908,6 +908,14 @@
       "status": "draft"
     },
     {
+      "path": "deploy/after-loop7/handover-46-claude-code-vm.md",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/after-loop7/handover-47-claude-code-vm.md",
+      "status": "draft"
+    },
+    {
       "path": "deploy/after-loop7/health-coo-warn-approved.md",
       "status": "draft"
     },
@@ -1489,6 +1497,10 @@
     },
     {
       "path": "deploy/loop8/p56-nonblocking-draft.md",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/p57-purchase-rule-approved.md",
       "status": "draft"
     },
     {

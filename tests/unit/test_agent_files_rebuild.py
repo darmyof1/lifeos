@@ -206,7 +206,11 @@ class AgentFilesRebuild(unittest.TestCase):
         self.assertEqual(t.count("check the journal for an entry that overlaps it in time on the same day"), 0)
         self.assertEqual(t.count("- Overlaps (S-08, APR-0092, instruction set v1.10)"), 1)  # the rule keeps its own marker
         self.assertEqual(t.count("instruction set v1.11)"), 1)  # v1.11.1 (currency rule, APR-0147) is a different marker
-        self.assertNotIn("Non-blocking by default", "".join(open(os.path.join(self.w, a, "AGENTS.md")).read() for a in ("coo", "cho", "cfo", "clo")))
+        others = []
+        for a in ("coo", "cho", "cfo", "clo"):
+            with open(os.path.join(self.w, a, "AGENTS.md")) as fh:
+                others.append(fh.read())
+        self.assertNotIn("Non-blocking by default", "".join(others))
         r = subprocess.run(["git", "-C", os.path.join(self.w, "cos"), "log", "--pretty=%s"], capture_output=True, text=True)
         self.assertIn("Loop 8 non-blocking rule v1.11 (APR-0146)", r.stdout.splitlines())  # the currency commit (APR-0147) follows it
 
