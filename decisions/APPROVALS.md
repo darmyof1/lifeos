@@ -1786,3 +1786,15 @@ Meaning:
 Closes: the open question "update the existing Google events to free" of APR-0146
 Changeable: yes. A change is a new APR entry.
 Applies to: scripts/gcal/gcal_sync.py and its tests; deploy/after-loop7/handover-47-claude-code-vm.md
+
+## APR-0150 - Amends APR-0148: the COO sends PURCHASE once per event ID and status (handover 46)
+Status: approved
+Decided by: CEO
+Your answer: "yes" (2026-12-07 21:11) to the proposed change after Claude Code's scratch run of handover 46 (scenario C failed)
+Evidence: deploy/loop8/p57-purchase-rule-approved.md (amended); handover 46 scratch run, scenario C
+Meaning:
+- In the COO purchase rule, "Send it once per event ID." becomes "Send it once per event ID and status; a paid message that carries the event ID of a planned purchase is new and is sent." Planned and paid for the same event ID are two hand-offs, each sent once; a repeat of the same status is still dropped.
+- Nothing else in APR-0148 changes (CLO, CHO and CFO wording, versions, limits). Nothing was installed before this amendment; handover 46 installs the amended wording.
+Closes: none
+Changeable: yes. A change is a new APR entry.
+Applies to: deploy/loop8/p57-purchase-rule-approved.md; agent-files/executive/coo AGENTS.md (via handover 46)
