@@ -247,3 +247,5 @@ P-57 drafted (2026-12-06), deploy/loop8/p57-purchase-rule-draft.md: a purchase w
 APR-0148 and APR-0149 (2026-12-06): P-57 approved as written (planned lines recorded, CHO included, every amount reported); handover 46 prepared (four instruction files, synthetic tests, one restart). The existing TEST calendar events become non-blocking: handover 47 prepared (one reconcile run, flag only). The repo copy of the strict suite no longer prints four ResourceWarning lines (test_agent_files_rebuild.py closes its files). Run 46 and 47 in either order; they touch different things. The CEO re-sends the vacation request to the CoS himself after this.
 
 APR-0150 (2026-12-07): the COO purchase rule amended (once per event ID and status) after the handover 46 scratch run; handover 46 continues with the amended wording, scenario C is retested.
+
+APR-0151 (2026-12-08): the CLO and CHO purchase rule names the COO session key (agent:coo:main) after the handover 46 scratch run; CHO retest required before live. Open: the CFO writes the persona name in the owner column of purchase lines (cosmetic, look at after P-57 is live).

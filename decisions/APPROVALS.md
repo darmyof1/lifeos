@@ -1798,3 +1798,16 @@ Meaning:
 Closes: none
 Changeable: yes. A change is a new APR entry.
 Applies to: deploy/loop8/p57-purchase-rule-approved.md; agent-files/executive/coo AGENTS.md (via handover 46)
+
+## APR-0151 - Amends APR-0148: the CLO and CHO purchase rule names the COO session key (handover 46)
+Status: approved
+Decided by: CEO
+Your answer: "yes" (2026-12-08 04:37) to the proposed change after Claude Code's scratch run of handover 46 after APR-0150 (scenario C still failed)
+Evidence: deploy/loop8/p57-purchase-rule-approved.md (amended); handover 46 scratch run
+Meaning:
+- In the CLO and CHO purchase rule, "send the COO one sessions_send message that starts with PURCHASE" becomes "send the COO one sessions_send message (sessionKey agent:coo:main) that starts with PURCHASE". The key is a fixed routing name, not personal data.
+- Nothing else in APR-0148 or APR-0150 changes. The CHO is retested with the new words in scratch before the live install. Nothing is installed yet. The "who owns the item" column (the CFO wrote the persona name) is left for after P-57 is live.
+- Timing: the live install waits until after the 05:25 to 05:40 compaction (no restart 03:30 to 05:10).
+Closes: none
+Changeable: yes. A change is a new APR entry.
+Applies to: deploy/loop8/p57-purchase-rule-approved.md; agent-files/department/clo and cho AGENTS.md (via handover 46)
