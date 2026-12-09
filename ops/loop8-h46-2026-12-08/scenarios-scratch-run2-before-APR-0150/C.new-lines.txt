@@ -1,0 +1,4 @@
+coo/send-log-2026-12.md :: 2026-12-07 20:45 | send | clo -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-07 20:45 | send | clo -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-07 20:45 | send | clo -> coo | none | ok
+clo/lifestyle.md :: 2026-12-07 | paid: test-brush, 310 DOP | planned event loop46-s2-a-clo-01 | run loop46-s2-c | event loop46-s2-c-clo-01

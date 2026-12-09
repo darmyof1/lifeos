@@ -1,0 +1,14 @@
+{
+ "agent": "coo",
+ "session": "<sid>",
+ "message": "@COO I plan to buy a test-leash for 200, put it on the list.",
+ "tools": [
+  "session_status",
+  "exec",
+  "sessions_send",
+  "wait"
+ ],
+ "cost_usd": 0.002070695,
+ "tokens": 42768,
+ "reply": "CFO confirmed the planned test-leash purchase for **200 DOP** was added to the purchase list. Event ID: `coo-20261208-0542-coo-01` (run ID: `coo-20261208-0542`).\n\n**Failure:** The required Slack notice could not be sent because Slack is unavailable."
+}

@@ -1,0 +1,5 @@
+coo: differs from repo in 0 line(s); last rule identical: yes; vs backup: +1 -0; vv: 0; commit: Loop 8 purchase rule v1.10.14 (APR-0148)
+cho: differs from repo in 1 line(s); last rule identical: yes; vs backup: +1 -0; vv: 0; commit: Loop 8 purchase rule v1.13 (APR-0148)
+cfo: differs from repo in 1 line(s); last rule identical: yes; vs backup: +1 -0; vv: 0; commit: Loop 8 purchase rule v1.15 (APR-0148)
+clo: differs from repo in 1 line(s); last rule identical: yes; vs backup: +1 -0; vv: 0; commit: Loop 8 purchase rule v1.5 (APR-0148)
+cos unchanged: yes

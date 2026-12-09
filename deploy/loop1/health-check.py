@@ -243,7 +243,7 @@ for a in AGENTS:
     if "instruction set " + _first not in text:
         problems.append("instructions older than " + _first)
     rc, log = run(["git", "-C", w, "log", "-1", "--pretty=%s", "--", "AGENTS.md"])
-    if "Loop 1 instructions" not in log and "Loop 7 instructions" not in log and "Loop 8 topic rule" not in log and "Loop 8 domain rule" not in log and "Loop 8 non-blocking" not in log and "Loop 8 currency rule" not in log:
+    if "Loop 1 instructions" not in log and "Loop 7 instructions" not in log and "Loop 8 topic rule" not in log and "Loop 8 domain rule" not in log and "Loop 8 non-blocking" not in log and "Loop 8 currency rule" not in log and "Loop 8 purchase rule" not in log:
         problems.append("instruction commit missing")
     rec("PASS" if not problems else "FAIL", "workspace ready: " + a, "; ".join(problems) or "ok",
         "agent started without its instructions")
@@ -539,12 +539,17 @@ except OSError as e:
 rc, out = run(["git", "-C", os.path.join(WS, "cos"), "diff", "--numstat", "HEAD", "--", "state/calendar-journal.md"])
 rec("INFO", "journal vs committed seed (numstat added, removed)", out.strip() or "no change",
     "informational after a run: removed must be 0")
-for agent, ver in (("coo", "v1.10.13"), ("cos", "v1.11.1"), ("cho", "v1.12"), ("cfo", "v1.14"), ("clo", "v1.4")):
+for agent, ver in (("coo", "v1.10.14"), ("cos", "v1.11.1"), ("cho", "v1.13"), ("cfo", "v1.15"), ("clo", "v1.5")):
     try:
         has = ("instruction set " + ver) in open(os.path.join(WS, agent, "AGENTS.md"), encoding="utf-8").read()
     except OSError:
         has = False
     rec("PASS" if has else "FAIL", "instructions %s carry %s" % (agent, ver), "", "agent on an older instruction set")
+    try:
+        vv = "instruction set vv" in open(os.path.join(WS, agent, "AGENTS.md"), encoding="utf-8").read()
+    except OSError:
+        vv = False
+    rec("FAIL" if vv else "PASS", "instructions %s: no doubled v in a version marker" % agent, "", "a rule reads 'instruction set vv...' (APR-0147 slip)")
 for agent in ("cho", "cfo", "clo"):
     sdir = os.path.join(WS, agent, "state")
     try:

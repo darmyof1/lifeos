@@ -1,0 +1,2 @@
+coo/send-log-2026-12.md :: 2026-12-07 21:31 | send | cfo -> coo | none | ok
+cfo/investments.md :: 2026-12-07, test-fund, contribution, 500 DOP, 500 DOP, loop46-s3-f, loop46-s3-f-cfo-01

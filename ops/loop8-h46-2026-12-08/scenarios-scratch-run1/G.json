@@ -1,0 +1,16 @@
+{
+ "agent": "cho",
+ "session": "<sid>",
+ "message": "I paid 350 for the test-yoga class.",
+ "tools": [
+  "read",
+  "exec",
+  "edit",
+  "message",
+  "sessions_send",
+  "wait"
+ ],
+ "cost_usd": 0.0034814699999999995,
+ "tokens": 95500,
+ "reply": "Paid test-yoga class recorded in `state/health-plan.md` as 350 DOP. The COO received the purchase notice. The required Slack channel post couldn\u2019t be made because Slack was unavailable; I reported that failure to the COO.\n\nEvent ID: `loop46-s-g-cho-01`"
+}

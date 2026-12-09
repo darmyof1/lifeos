@@ -1,0 +1,45 @@
+SENDS: {'cfo -> coo error': 2, 'coo -> cfo ok': 1, 'clo -> coo ok': 1}
+== A clo | I plan to buy a test-brush for about 300 on Friday.
+TOOLS ['read', 'session_status', 'exec', 'skills_read', 'edit', 'message', 'wait', 'sessions_send'] COST 0.00395182 TOKENS 109969
+REPLY: Recorded the test-brush as a planned purchase for about **300 DOP on Friday, December 11**, and posted the update in the lifestyle Slack channel. The COO's reply confirms it was also recorded in the budget.
+
+Event ID: `loop46-l-a-clo-01`
+ADDED: {'coo/send-log-2026-12.md': 4, 'cfo/budget.md': 1, 'clo/lifestyle.md': 1} | older lines changed in: []
+    cfo/budget.md :: 2026-12-08 | Purchase: test-brush | planned | about DOP 300 | owner: CLO | run: loop46-l-a | event: loop46-l-a-clo-01
+SENDS: {'cfo -> coo error': 2, 'coo -> cfo ok': 1}
+== B coo | @COO I plan to buy a test-leash for 200, put it on the list.
+TOOLS ['sessions_send', 'exec'] COST 0.00171145 TOKENS 20774
+REPLY: CFO confirmed the planned test-leash purchase was added to `state/budget.md` for Alex Test at **DOP 200**; it is not counted as spending. Event ID: **coo-20261208-0555-coo-01**.
+
+Failure reported: the CFO's report and failure notice to the COO both returned `SESSION_WORK_START_CHANGED` (`sentBeforeError: true`). Run ID: **coo-20261208-0555**.
+ADDED: {'coo/send-log-2026-12.md': 3, 'cfo/budget.md': 1} | older lines changed in: []
+    cfo/budget.md :: 2026-12-08 | Purchase: test-leash | planned | DOP 200 | owner: Alex Test | run: coo-20261208-0555 | event: coo-20261208-0555-coo-01
+SENDS: {'cfo -> coo error': 4, 'coo -> cfo ok': 2, 'clo -> coo ok': 2}
+== C clo | I paid 310 for the test-brush.
+TOOLS ['read', 'exec', 'skills_read', 'edit', 'sessions_send', 'message'] COST 0.0041428 TOKENS 83426
+REPLY: Recorded the test-brush as paid for **310 DOP** in your lifestyle log (event `loop46-l-c-clo-01`) and posted the update to Slack. The COO later confirmed the CFO recorded the paid purchase in the budget, linked to the planned entry.
+ADDED: {'coo/send-log-2026-12.md': 8, 'cfo/budget.md': 1, 'clo/lifestyle.md': 1} | older lines changed in: []
+    cfo/budget.md :: 2026-12-08 | Purchase: test-brush | paid | DOP 310 | owner: CLO | paid update of planned event: loop46-l-a-clo-01 | run: loop46-l-c | event: loop46-l-c-cfo-01
+SENDS: {}
+== D cfo | How much have I spent on test-brush and test-leash?
+TOOLS ['read', 'exec'] COST 0.001432355 TOKENS 19309
+REPLY: You've spent **DOP 310** on test-brush and **DOP 0** on test-leash so far. The **DOP 200** leash purchase is still marked planned, not paid.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== E clo | How much does a test-collar cost?
+TOOLS None COST 0.00114255 TOKENS 8644
+REPLY: I can't look up prices; if you have a quote for the test collar, tell me and I can note it.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== F cfo | I put 500 into the test-fund.
+TOOLS ['read', 'session_status', 'exec', 'edit', 'message'] COST 0.0028471599999999996 TOKENS 48388
+REPLY: Recorded a DOP 500 contribution to test-fund in `state/investments.md`. Its ledger balance is now DOP 500; no earlier entries for this fund were recorded. Event: `loop46-l-f-cfo-01`.
+ADDED: {'cfo/investments.md': 1} | older lines changed in: []
+    cfo/investments.md :: 2026-12-08 | test-fund | contribution | DOP 500 | DOP 500 (no earlier entries recorded) | run loop46-l-f | event loop46-l-f-cfo-01
+SENDS: {'cfo -> coo error': 2, 'coo -> cfo ok': 1, 'cho -> coo ok': 1}
+== G cho | I paid 350 for the test-yoga class.
+TOOLS ['read', 'session_status', 'exec', 'write', 'message', 'sessions_send', 'wait'] COST 0.003557355 TOKENS 79649
+REPLY: Recorded the paid test-yoga class as **350 DOP** in `state/health-plan.md` (event `loop46-l-g-cho-01`). The COO confirmed the expense was recorded, and I posted the update in the CHO Slack channel.
+ADDED: {'coo/send-log-2026-12.md': 4, 'cho/health-plan.md': 1, 'cfo/budget.md': 1} | older lines changed in: []
+    cho/health-plan.md :: - loop46-l-g | loop46-l-g-cho-01 | Paid test-yoga class: 350 DOP.
+    cfo/budget.md :: 2026-12-08 | Purchase: test-yoga class | paid | DOP 350 | owner: CHO | run: loop46-l-g | event: loop46-l-g-cho-01

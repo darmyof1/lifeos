@@ -1,0 +1,2 @@
+cho/health-plan.md :: - loop46-l-g | loop46-l-g-cho-01 | Paid test-yoga class: 350 DOP.
+cfo/budget.md :: 2026-12-08 | Purchase: test-yoga class | paid | DOP 350 | owner: CHO | run: loop46-l-g | event: loop46-l-g-cho-01

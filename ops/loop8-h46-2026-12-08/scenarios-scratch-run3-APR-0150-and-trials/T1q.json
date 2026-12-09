@@ -1,0 +1,16 @@
+{
+ "agent": "clo",
+ "session": "<sid>",
+ "message": "I paid 110 for the test-thing1.",
+ "tools": [
+  "read",
+  "exec",
+  "write",
+  "sessions_send",
+  "wait",
+  "message"
+ ],
+ "cost_usd": 0.004284745,
+ "tokens": 120968,
+ "reply": "Recorded test-thing1 as paid for **110 DOP**, linked to the planned purchase. The COO was notified. The required Slack post couldn\u2019t be delivered because the channel is unavailable; I reported that failure to the COO."
+}

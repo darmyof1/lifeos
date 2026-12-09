@@ -1,0 +1,3 @@
+coo/send-log-2026-12.md :: 2026-12-07 21:30 | send | clo -> cos | none | ok
+coo/send-log-2026-12.md :: 2026-12-07 21:30 | send | clo -> cos | none | ok
+clo/lifestyle.md :: - Paid purchase: test-brush, 310 DOP. Run ID: loop46-s3-c; event ID: loop46-s3-c-clo-01; planned line event ID: loop46-s3-a-clo-01.

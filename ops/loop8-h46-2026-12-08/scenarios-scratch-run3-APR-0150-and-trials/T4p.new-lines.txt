@@ -1,0 +1,7 @@
+coo/send-log-2026-12.md :: 2026-12-07 21:46 | send | cfo -> coo | none | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+coo/send-log-2026-12.md :: 2026-12-07 21:46 | send | coo -> cfo | none | ok
+coo/send-log-2026-12.md :: 2026-12-07 21:46 | send | clo -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-07 21:46 | send | clo -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-07 21:46 | send | clo -> coo | none | ok
+cfo/budget.md :: 2026-12-07, test-thing4, planned, about 400 DOP, Alex Test (CEO), loop46-t4-p, loop46-t4-p-clo-01
+clo/lifestyle.md :: - Planned purchase: test-thing4, about 400 DOP, Friday (date not specified). Run ID: loop46-t4-p; event ID: loop46-t4-p-clo-01.

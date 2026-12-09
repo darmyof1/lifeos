@@ -1,0 +1,15 @@
+{
+ "agent": "cfo",
+ "session": "<sid>",
+ "message": "I put 500 into the test-fund.",
+ "tools": [
+  "read",
+  "exec",
+  "edit",
+  "message",
+  "sessions_send"
+ ],
+ "cost_usd": 0.003204015,
+ "tokens": 71752,
+ "reply": "Recorded a 500 DOP contribution to `test-fund` in `state/investments.md`; running balance is 500 DOP. Event: `loop46-s-f-cfo-01`. The required Slack channel post couldn\u2019t be sent because Slack is unavailable; I reported the failure to the COO."
+}

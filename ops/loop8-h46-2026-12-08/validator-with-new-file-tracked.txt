@@ -1,0 +1,2 @@
+FAIL  tracked file not in registry: deploy/loop8/loop8-purchase-rule-upgrade.sh
+1 blocking failure(s), 1 warning(s)

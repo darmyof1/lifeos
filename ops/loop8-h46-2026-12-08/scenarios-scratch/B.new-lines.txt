@@ -1,0 +1,3 @@
+coo/send-log-2026-12.md :: 2026-12-08 05:43 | send | cfo -> coo | coo-20261208-0542 | ok
+coo/send-log-2026-12.md :: 2026-12-08 05:43 | send | coo -> cfo | coo-20261208-0542 | ok
+cfo/budget.md :: 2026-12-08, test-leash, planned, 200 DOP, owner CEO (Alex Test), run ID coo-20261208-0542, event ID coo-20261208-0542-coo-01

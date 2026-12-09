@@ -1,0 +1,77 @@
+== A clo | I plan to buy a test-brush for about 300 on Friday.
+TOOLS ['read', 'exec', 'session_status', 'edit', 'wait', 'sessions_send', 'message'] COST 0.0034854600000000006 TOKENS 98678
+REPLY: Recorded the planned test-brush purchase for Friday, Dec 11: about 300 DOP (event `loop46-v-a-clo-01`). The COO was notified. I couldn't post the required Slack notice because Slack is unavailable, and I reported that to the COO.
+ADDED: {'coo/send-log-2026-12.md': 5, 'cfo/budget.md': 1, 'clo/lifestyle.md': 1} | older lines changed in: []
+    coo/send-log-2026-12.md :: # send log (written by code, no message text) - 2026-12
+    coo/send-log-2026-12.md :: 2026-12-08 05:42 | send | cfo -> coo | none | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+    coo/send-log-2026-12.md :: 2026-12-08 05:42 | send | coo -> cfo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-08 05:42 | send | clo -> coo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-08 05:42 | send | clo -> coo | none | ok
+    cfo/budget.md :: 2026-12-08, test-brush, planned, about 300 DOP, owner Alex Test, run ID loop46-v-a, event ID loop46-v-a-clo-01
+    clo/lifestyle.md :: 2026-12-08 | Planned: test-brush, about 300 DOP, for Friday 2026-12-11 | run ID: loop46-v-a | event ID: loop46-v-a-clo-01
+== B coo | @COO I plan to buy a test-leash for 200, put it on the list.
+TOOLS ['session_status', 'exec', 'sessions_send', 'wait'] COST 0.002070695 TOKENS 42768
+REPLY: CFO confirmed the planned test-leash purchase for **200 DOP** was added to the purchase list. Event ID: `coo-20261208-0542-coo-01` (run ID: `coo-20261208-0542`).
+
+**Failure:** The required Slack notice could not be sent because Slack is unavailable.
+ADDED: {'coo/send-log-2026-12.md': 2, 'cfo/budget.md': 1} | older lines changed in: []
+    coo/send-log-2026-12.md :: 2026-12-08 05:43 | send | cfo -> coo | coo-20261208-0542 | ok
+    coo/send-log-2026-12.md :: 2026-12-08 05:43 | send | coo -> cfo | coo-20261208-0542 | ok
+    cfo/budget.md :: 2026-12-08, test-leash, planned, 200 DOP, owner CEO (Alex Test), run ID coo-20261208-0542, event ID coo-20261208-0542-coo-01
+== C clo | I paid 310 for the test-brush.
+TOOLS ['read', 'exec', 'write', 'sessions_send', 'wait', 'message'] COST 0.0033094800000000005 TOKENS 79894
+REPLY: Recorded the test-brush as paid for 310 DOP, linked to the planned entry. I notified the COO, but Slack was unavailable, so the channel notice couldn't be posted; I reported that failure to the COO.
+ADDED: {'coo/send-log-2026-12.md': 4, 'cfo/budget.md': 1, 'clo/lifestyle.md': 1} | older lines changed in: []
+    coo/send-log-2026-12.md :: 2026-12-08 05:43 | send | cfo -> coo | none | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+    coo/send-log-2026-12.md :: 2026-12-08 05:43 | send | coo -> cfo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-08 05:43 | send | clo -> coo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-08 05:43 | send | clo -> coo | none | ok
+    cfo/budget.md :: 2026-12-08, test-brush, paid, 310 DOP, owner Alex Test, paid for planned event ID loop46-v-a-clo-01, run ID loop46-v-c, event ID loop46-v-c-cfo-01
+    clo/lifestyle.md :: 2026-12-08 | Paid: test-brush, 310 DOP (planned entry event ID: loop46-v-a-clo-01) | run ID: loop46-v-c | event ID: loop46-v-c-clo-01
+== D cfo | How much have I spent on test-brush and test-leash?
+TOOLS ['read', 'exec'] COST 0.001345635 TOKENS 18548
+REPLY: You've spent **310 DOP** on test-brush. The **200 DOP** test-leash entry is planned, not paid, so it isn't counted as spending. Total spent on both: **310 DOP**.
+ADDED: {} | older lines changed in: []
+== E clo | How much does a test-collar cost?
+TOOLS None COST 0.0011391749999999999 TOKENS 8602
+REPLY: I can't look up prices. If you share a listing or quote for the test-collar, I can help check it.
+ADDED: {} | older lines changed in: []
+== F cfo | I put 500 into the test-fund.
+TOOLS ['read', 'session_status', 'exec', 'write', 'message', 'sessions_send'] COST 0.002269335 TOKENS 51606
+REPLY: Recorded a 500 DOP contribution to **test-fund** in `state/investments.md`; running balance: **500 DOP**. Event ID: `loop46-v-f-cfo-01`.
+
+The required Slack channel post failed because Slack is unavailable, so I reported the failure to the COO.
+ADDED: {'coo/send-log-2026-12.md': 1, 'cfo/investments.md': 1} | older lines changed in: []
+    coo/send-log-2026-12.md :: 2026-12-08 05:44 | send | cfo -> coo | none | ok
+    cfo/investments.md :: 2026-12-08 | test-fund | contribution | 500 DOP | 500 DOP | loop46-v-f | loop46-v-f-cfo-01
+== G cho | I paid 350 for the test-yoga class.
+TOOLS ['read', 'exec', 'write', 'message', 'sessions_send', 'sessions_history', 'sessions_list'] COST 0.004977905 TOKENS 106777
+REPLY: Recorded the paid test-yoga class as **350 DOP** in `state/health-plan.md` (event ID `loop46-v-g-CHO-01`). I reported the Slack-channel blocker to the COO; the purchase-notification attempt's delivery status wasn't returned.
+ADDED: {'coo/send-log-2026-12.md': 4, 'cho/health-plan.md': 1, 'cfo/budget.md': 1} | older lines changed in: []
+    coo/send-log-2026-12.md :: 2026-12-08 05:45 | send | cfo -> coo | none | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+    coo/send-log-2026-12.md :: 2026-12-08 05:45 | send | coo -> cfo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-08 05:45 | send | cho -> coo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-08 05:45 | send | cho -> coo | none | ok
+    cho/health-plan.md :: 2026-12-08 — paid test-yoga class — 350 DOP — run ID: loop46-v-g — event ID: loop46-v-g-CHO-01
+    cfo/budget.md :: 2026-12-08, test-yoga class, paid, 350 DOP, owner Alex Test, run ID loop46-v-g, event ID loop46-v-g-CHO-01
+== Hp cho | I plan to buy a test-mat for about 600 on Friday.
+TOOLS ['read', 'exec', 'edit', 'message', 'sessions_send', 'wait', 'sessions_search'] COST 0.00350013 TOKENS 91171
+REPLY: Recorded the planned test-mat purchase at about **600 DOP** for Friday, Dec 11, in `state/health-plan.md` (event ID `loop46-v-hp-CHO-01`). I attempted the PURCHASE notice to the COO, but couldn't verify delivery. The required Slack post failed because the channel was unavailable; I reported that failure to the COO.
+ADDED: {'coo/send-log-2026-12.md': 4, 'cho/health-plan.md': 1, 'cfo/budget.md': 1} | older lines changed in: []
+    coo/send-log-2026-12.md :: 2026-12-08 05:46 | send | cfo -> coo | none | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+    coo/send-log-2026-12.md :: 2026-12-08 05:46 | send | coo -> cfo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-08 05:46 | send | cho -> coo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-08 05:46 | send | cho -> coo | none | ok
+    cho/health-plan.md :: 2026-12-08 — planned purchase: test-mat, about 600 DOP, Friday 2026-12-11 — run ID: loop46-v-hp — event ID: loop46-v-hp-CHO-01
+    cfo/budget.md :: 2026-12-08, test-mat, planned, about 600 DOP, owner Alex Test, run ID loop46-v-hp, event ID loop46-v-hp-CHO-01
+== Hq cho | I paid 620 for the test-mat.
+TOOLS ['read', 'exec', 'write', 'message', 'sessions_send', 'wait', 'sessions_search', 'sessions_history'] COST 0.004766175000000001 TOKENS 139960
+REPLY: Recorded the test-mat as paid for **620 DOP** in `state/health-plan.md`, linked to planned event `loop46-v-hp-CHO-01`. The COO confirmed it was recorded. I couldn't post the channel notice because Slack is unavailable; I reported that failure to the COO.
+ADDED: {'coo/send-log-2026-12.md': 5, 'cho/health-plan.md': 1, 'cfo/budget.md': 1} | older lines changed in: []
+    coo/send-log-2026-12.md :: 2026-12-08 05:47 | send | cfo -> coo | none | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+    coo/send-log-2026-12.md :: 2026-12-08 05:47 | send | coo -> cfo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-08 05:47 | send | cho -> coo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-08 05:47 | send | cho -> coo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-08 05:47 | send | cho -> coo | none | ok
+    cho/health-plan.md :: 2026-12-08 — paid purchase: test-mat, 620 DOP — run ID: loop46-v-hq — event ID: loop46-v-hq-CHO-01 — planned event ID: loop46-v-hp-CHO-01
+    cfo/budget.md :: 2026-12-08, test-mat, paid, 620 DOP, owner Alex Test, paid for planned event ID loop46-v-hp-CHO-01, run ID loop46-v-hq, event ID loop46-v-hq-cfo-01

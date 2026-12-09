@@ -1,0 +1,6 @@
+coo/send-log-2026-12.md :: 2026-12-08 05:45 | send | cfo -> coo | none | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+coo/send-log-2026-12.md :: 2026-12-08 05:45 | send | coo -> cfo | none | ok
+coo/send-log-2026-12.md :: 2026-12-08 05:45 | send | cho -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-08 05:45 | send | cho -> coo | none | ok
+cho/health-plan.md :: 2026-12-08 — paid test-yoga class — 350 DOP — run ID: loop46-v-g — event ID: loop46-v-g-CHO-01
+cfo/budget.md :: 2026-12-08, test-yoga class, paid, 350 DOP, owner Alex Test, run ID loop46-v-g, event ID loop46-v-g-CHO-01

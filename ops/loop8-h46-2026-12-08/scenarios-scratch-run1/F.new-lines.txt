@@ -1,0 +1,2 @@
+coo/send-log-2026-12.md :: 2026-12-07 00:44 | send | cfo -> coo | none | ok
+cfo/investments.md :: 2026-12-07 | test-fund | contribution | 500 DOP | running balance 500 DOP | run loop46-s-f | event loop46-s-f-cfo-01

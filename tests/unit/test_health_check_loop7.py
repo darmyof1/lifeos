@@ -92,8 +92,8 @@ class CloKnown(unittest.TestCase):
                        '"clo": ["coo", "cos"]}',
                        'for a in ("cho", "cos", "cfo", "clo")})',
                        'expected_slack = ["default", "cho", "cos", "cfo", "clo"]',
-                       '("coo", "v1.10.13")',
-                       '("cfo", "v1.14"), ("clo", "v1.4")',
+                       '("coo", "v1.10.14")',
+                       '("cfo", "v1.15"), ("clo", "v1.5")',
                        '"clo": "department/clo"',
                        '"CLO": "lifestyle-clo"'):
             self.assertIn(needle, self.src)
@@ -184,15 +184,24 @@ class TopicIndex(unittest.TestCase):
         with open(HC) as fh:
             src = fh.read()
         self.assertIn('"Loop 8 currency rule" not in log', src)
-        self.assertIn('("coo", "v1.10.13"), ("cos", "v1.11.1"), ("cho", "v1.12"), ("cfo", "v1.14"), ("clo", "v1.4")', src)
         with open(os.path.join(ROOT, "deploy", "loop8", "loop8-currency-rule-upgrade.sh")) as fh:
             self.assertIn('"Loop 8 currency rule $(ver_new "$A") (APR-0147)"', fh.read())
+
+    def test_loop8_purchase_commit_message_counts_the_versions_and_no_doubled_v(self):
+        with open(HC) as fh:
+            src = fh.read()
+        self.assertIn('"Loop 8 purchase rule" not in log', src)
+        self.assertIn('("coo", "v1.10.14"), ("cos", "v1.11.1"), ("cho", "v1.13"), ("cfo", "v1.15"), ("clo", "v1.5")', src)
+        self.assertIn('"instruction set vv" in open(', src)  # the doubled-v check (the slip of handover 45)
+        self.assertIn("no doubled v in a version marker", src)
+        with open(os.path.join(ROOT, "deploy", "loop8", "loop8-purchase-rule-upgrade.sh")) as fh:
+            self.assertIn('"Loop 8 purchase rule v$V (APR-0148)"', fh.read())
 
     def test_version_lines_for_the_three_chiefs(self):
         with open(HC) as fh:
             src = fh.read()
-        self.assertIn('("cho", "v1.12"), ("cfo", "v1.14"), ("clo", "v1.4")', src)
-        self.assertIn('("coo", "v1.10.13")', src)
+        self.assertIn('("cho", "v1.13"), ("cfo", "v1.15"), ("clo", "v1.5")', src)
+        self.assertIn('("coo", "v1.10.14")', src)
 
 
 if __name__ == "__main__":

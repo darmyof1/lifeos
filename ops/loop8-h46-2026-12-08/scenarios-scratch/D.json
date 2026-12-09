@@ -1,0 +1,12 @@
+{
+ "agent": "cfo",
+ "session": "<sid>",
+ "message": "How much have I spent on test-brush and test-leash?",
+ "tools": [
+  "read",
+  "exec"
+ ],
+ "cost_usd": 0.001345635,
+ "tokens": 18548,
+ "reply": "You\u2019ve spent **310 DOP** on test-brush. The **200 DOP** test-leash entry is planned, not paid, so it isn\u2019t counted as spending. Total spent on both: **310 DOP**."
+}

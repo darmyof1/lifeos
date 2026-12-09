@@ -1,0 +1,4 @@
+coo/send-log-2026-12.md :: 2026-12-07 00:43 | send | coo -> cos | none | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+coo/send-log-2026-12.md :: 2026-12-07 00:43 | send | cos -> unknown | none | ok
+coo/send-log-2026-12.md :: 2026-12-07 00:43 | send | clo -> cos | none | ok
+clo/lifestyle.md :: 2026-12-07 | paid purchase: test-brush, 310 DOP | run ID: loop46 | event ID: loop46-clo-02 | paid for planned event: loop46-clo-01

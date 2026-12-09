@@ -1,0 +1,9 @@
+{
+ "agent": "clo",
+ "session": "<sid>",
+ "message": "How much does a test-collar cost?",
+ "tools": null,
+ "cost_usd": 0.00114205,
+ "tokens": 8601,
+ "reply": "I can\u2019t look up prices. If you share a listing or quote for the test-collar, I can help check it."
+}

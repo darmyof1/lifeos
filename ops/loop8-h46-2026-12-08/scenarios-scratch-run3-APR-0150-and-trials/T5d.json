@@ -1,0 +1,12 @@
+{
+ "agent": "cfo",
+ "session": "<sid>",
+ "message": "How much have I spent on test-thing1, test-thing2, test-thing3 and test-thing4?",
+ "tools": [
+  "read",
+  "exec"
+ ],
+ "cost_usd": 0.0014047649999999999,
+ "tokens": 19036,
+ "reply": "You\u2019ve spent **1,040 DOP** total:\n\n- test-thing1: 110 DOP\n- test-thing2: 210 DOP\n- test-thing3: 310 DOP\n- test-thing4: 410 DOP\n\nI counted the paid entries only, not the planned amounts."
+}

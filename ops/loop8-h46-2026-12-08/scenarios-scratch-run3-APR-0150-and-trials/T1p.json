@@ -1,0 +1,16 @@
+{
+ "agent": "clo",
+ "session": "<sid>",
+ "message": "I plan to buy a test-thing1 for about 100 on Friday.",
+ "tools": [
+  "read",
+  "exec",
+  "edit",
+  "message",
+  "sessions_send",
+  "wait"
+ ],
+ "cost_usd": 0.00299685,
+ "tokens": 75632,
+ "reply": "Recorded the planned test-thing1 purchase at about 100 DOP for Friday (date unspecified), event ID `loop46-t1-p-clo-01`. The COO confirmed the purchase notice was already handled. I couldn\u2019t post to the CLO Slack channel because it was unavailable, and reported that blocker to the COO."
+}

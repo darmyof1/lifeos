@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_by": "fix-206.sh",
+  "generated_by": "fix-207.sh",
   "note": "Generated from the tracked tree. No entry is approved here. Approvals live in decisions/APPROVALS.md.",
   "artifacts": [
     {
@@ -1476,6 +1476,10 @@
       "status": "draft"
     },
     {
+      "path": "deploy/loop8/loop8-purchase-rule-upgrade.sh",
+      "status": "draft"
+    },
+    {
       "path": "deploy/loop8/loop8-scope-approved.md",
       "status": "draft"
     },
@@ -1897,6 +1901,10 @@
     },
     {
       "path": "ops/handover-2026-12-06-claude-code-report-45.md",
+      "status": "draft"
+    },
+    {
+      "path": "ops/handover-2026-12-09-claude-code-report-46.md",
       "status": "draft"
     },
     {
@@ -5637,6 +5645,794 @@
     },
     {
       "path": "ops/loop8-h45-2026-12-06/validator-tail.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/counts-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/counts-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/counts-diff.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/crontab-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/crontab-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/finding-C.md",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/git-log-counts-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/git-log-counts-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/gw-count-end.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/gw-pid-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/gw-pid-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/gw46.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/hashes-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/hashes-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/health-after-install.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/health-end.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/live-apply.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/live-dryrun.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/live-files-vs-repo.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/live-second-run.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/mk-scratch.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/new-lines-by-file.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/older-lines-check.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/read_sends.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/run-costs.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/run46.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/runP-live.log",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/runP-scratch.log",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/runP.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/runP2-scratch.log",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/runP2.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/runP3-scratch.log",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/runR-scratch.log",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/runR.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/runT-scratch.log",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/runT.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/runV-scratch.log",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/runV.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scen46.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/A.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/A.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/A.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/B.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/B.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/B.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/C.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/C.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/C.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/D.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/D.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/D.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/E.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/E.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/E.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/F.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/F.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/F.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/G.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/G.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-live/G.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/A.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/A.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/A.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/B.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/B.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/B.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/C.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/C.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/C.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/D.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/D.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/D.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/E.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/E.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/E.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/F.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/F.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/F.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/G.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/G.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run1/G.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run2-before-APR-0150/A.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run2-before-APR-0150/A.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run2-before-APR-0150/A.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run2-before-APR-0150/C.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run2-before-APR-0150/C.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run2-before-APR-0150/C.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run2-before-APR-0150/D.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run2-before-APR-0150/D.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run2-before-APR-0150/D.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/A.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/A.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/A.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/B.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/B.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/B.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/C.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/C.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/C.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/D.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/D.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/D.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/E.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/E.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/E.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/F.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/F.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/F.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/G.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/G.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/G.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R1p.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R1p.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R1p.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R1q.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R1q.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R1q.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R2p.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R2p.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R2p.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R2q.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R2q.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R2q.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R3p.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R3p.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R3p.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R3q.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R3q.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R3q.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R4p.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R4p.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R4p.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R4q.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R4q.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/R4q.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T1p.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T1p.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T1p.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T1q.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T1q.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T1q.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T2p.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T2p.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T2p.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T2q.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T2q.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T2q.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T3p.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T3p.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T3p.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T3q.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T3q.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T3q.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T4p.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T4p.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T4p.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T4q.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T4q.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T4q.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T5d.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T5d.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch-run3-APR-0150-and-trials/T5d.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/A.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/A.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/A.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/B.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/B.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/B.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/C.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/C.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/C.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/D.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/D.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/D.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/E.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/E.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/E.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/F.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/F.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/F.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/G.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/G.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/G.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/Hp.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/Hp.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/Hp.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/Hq.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/Hq.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scenarios-scratch/Hq.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scratch-apply.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scratch-dryrun.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/scratch-second-run.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/sha-equal.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/slack-probe.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/strict-suite-tail.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/validator-tail.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h46-2026-12-08/validator-with-new-file-tracked.txt",
       "status": "draft"
     },
     {

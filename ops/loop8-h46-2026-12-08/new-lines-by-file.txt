@@ -1,0 +1,5 @@
+  cfo/state/budget.md: 4 new, 0 without test-
+  cfo/state/investments.md: 1 new, 0 without test-
+  cho/state/health-plan.md: 1 new, 0 without test-
+  clo/state/lifestyle.md: 2 new, 2 without test-
+  coo/state/send-log-*: 19 new, 19 without test-

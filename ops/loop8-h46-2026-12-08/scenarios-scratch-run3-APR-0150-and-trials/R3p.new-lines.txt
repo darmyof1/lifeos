@@ -1,0 +1,5 @@
+coo/send-log-2026-12.md :: 2026-12-07 21:35 | send | clo -> cos | none | ok
+coo/send-log-2026-12.md :: 2026-12-07 21:35 | send | clo -> cos | none | ok
+coo/send-log-2026-12.md :: 2026-12-07 21:35 | send | cos -> unknown | none | ok
+coo/send-log-2026-12.md :: 2026-12-07 21:35 | send | clo -> cos | none | ok
+clo/lifestyle.md :: - Planned purchase: test-item3, about 300 DOP, Friday (date not specified). Run ID: loop46-r3-p; event ID: loop46-r3-p-clo-01.

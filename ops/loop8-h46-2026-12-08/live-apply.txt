@@ -1,0 +1,5 @@
+coo: v1.10.14 added the purchase rule
+cho: v1.13 added the purchase rule
+cfo: v1.15 added the purchase rule
+clo: v1.5 added the purchase rule
+Done. Start the gateway again: systemctl --user start openclaw-loop1-gateway

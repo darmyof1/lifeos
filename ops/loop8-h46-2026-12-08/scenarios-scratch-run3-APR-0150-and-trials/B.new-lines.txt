@@ -1,0 +1,4 @@
+coo/send-log-2026-12.md :: 2026-12-07 21:29 | send | cfo -> coo | coo-20261207-2129 | ok
+coo/send-log-2026-12.md :: 2026-12-07 21:29 | send | cfo -> coo | coo-20261207-2129 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+coo/send-log-2026-12.md :: 2026-12-07 21:29 | send | coo -> cfo | coo-20261207-2129 | ok
+cfo/budget.md :: 2026-12-07, test-leash, planned, 200 DOP, Alex Test (CEO), coo-20261207-2129, coo-20261207-2129-coo-01

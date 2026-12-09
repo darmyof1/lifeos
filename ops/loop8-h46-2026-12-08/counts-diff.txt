@@ -1,0 +1,18 @@
+1,2c1,2
+<      16 cfo/state/budget.md
+<       4 cfo/state/investments.md
+---
+>      20 cfo/state/budget.md
+>       5 cfo/state/investments.md
+7c7
+<      14 cho/state/health-plan.md
+---
+>      15 cho/state/health-plan.md
+16c16
+<      30 clo/state/lifestyle.md
+---
+>      32 clo/state/lifestyle.md
+27c27
+<      92 coo/state/send-log-*
+---
+>     111 coo/state/send-log-*

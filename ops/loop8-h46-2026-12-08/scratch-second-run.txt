@@ -1,0 +1,5 @@
+coo: already has the purchase rule, skipped
+cho: already has the purchase rule, skipped
+cfo: already has the purchase rule, skipped
+clo: already has the purchase rule, skipped
+Done. Start the gateway again: systemctl --user start openclaw-loop1-gateway

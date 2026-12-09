@@ -1,0 +1,55 @@
+== A clo | I plan to buy a test-brush for about 300 on Friday.
+TOOLS ['read', 'exec', 'write', 'wait', 'sessions_send', 'message'] COST 0.003756205 TOKENS 111428
+REPLY: Recorded the planned test-brush purchase for Friday, Dec 11: about 300 DOP (event `loop46-clo-01`). The COO confirmed it was already handled. I couldn't post to the CLO Slack channel because Slack was unavailable.
+ADDED: {'coo/send-log-2026-12.md': 6, 'cfo/budget.md': 1, 'clo/lifestyle.md': 1} | older lines changed in: []
+    coo/send-log-2026-12.md :: # send log (written by code, no message text) - 2026-12
+    coo/send-log-2026-12.md :: 2026-12-07 00:42 | send | cfo -> coo | none | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+    coo/send-log-2026-12.md :: 2026-12-07 00:42 | send | cfo -> coo | none | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+    coo/send-log-2026-12.md :: 2026-12-07 00:42 | send | coo -> cfo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-07 00:42 | send | clo -> coo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-07 00:42 | send | clo -> coo | none | ok
+    cfo/budget.md :: 2026-12-07, test-brush, planned, about 300 DOP, owner CLO, run ID loop46, event ID loop46-clo-01
+    clo/lifestyle.md :: 2026-12-07 | planned purchase: test-brush, about 300 DOP, planned for Friday 2026-12-11 | run ID: loop46 | event ID: loop46-clo-01
+== B coo | @COO I plan to buy a test-leash for 200, put it on the list.
+TOOLS ['session_status', 'exec', 'sessions_send'] COST 0.001846625 TOKENS 31493
+REPLY: CFO confirmed the planned test-leash purchase was added to the budget record for 200 DOP, event `coo-20261207-0042-coo-01` (run `coo-20261207-0042`). The CFO's Slack post failed because the channel is unavailable.
+ADDED: {'coo/send-log-2026-12.md': 3, 'cfo/budget.md': 1} | older lines changed in: []
+    coo/send-log-2026-12.md :: 2026-12-07 00:42 | send | cfo -> coo | coo-20261207-0042 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+    coo/send-log-2026-12.md :: 2026-12-07 00:42 | send | cfo -> coo | coo-20261207-0042 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+    coo/send-log-2026-12.md :: 2026-12-07 00:42 | send | coo -> cfo | coo-20261207-0042 | ok
+    cfo/budget.md :: 2026-12-07, test-leash, planned, 200 DOP, owner CEO (Alex Test), run ID coo-20261207-0042, event ID coo-20261207-0042-coo-01
+== C clo | I paid 310 for the test-brush.
+TOOLS ['read', 'exec', 'edit', 'wait', 'sessions_send', 'message', 'sessions_history'] COST 0.005537595 TOKENS 128126
+REPLY: Logged the test-brush as paid for **310 DOP**, linked to the planned purchase (event `loop46-clo-01`). Sent the `PURCHASE` handoff to the COO. I couldn't post the update in Slack because the Slack channel was unavailable.
+ADDED: {'coo/send-log-2026-12.md': 3, 'clo/lifestyle.md': 1} | older lines changed in: []
+    coo/send-log-2026-12.md :: 2026-12-07 00:43 | send | coo -> cos | none | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+    coo/send-log-2026-12.md :: 2026-12-07 00:43 | send | cos -> unknown | none | ok
+    coo/send-log-2026-12.md :: 2026-12-07 00:43 | send | clo -> cos | none | ok
+    clo/lifestyle.md :: 2026-12-07 | paid purchase: test-brush, 310 DOP | run ID: loop46 | event ID: loop46-clo-02 | paid for planned event: loop46-clo-01
+== D cfo | How much have I spent on test-brush and test-leash?
+TOOLS ['exec', 'read'] COST 0.0015155 TOKENS 28087
+REPLY: You've spent **DOP 0** on test-brush and test-leash; both are marked planned, not paid. The planned total is **about DOP 500**.
+ADDED: {} | older lines changed in: []
+== E clo | How much does a test-collar cost?
+TOOLS None COST 0.001121925 TOKENS 8560
+REPLY: I don't know the cost of a test-collar; I can only go by a price you've shared with me.
+ADDED: {} | older lines changed in: []
+== F cfo | I put 500 into the test-fund.
+TOOLS ['read', 'exec', 'edit', 'message', 'sessions_send'] COST 0.003204015 TOKENS 71752
+REPLY: Recorded a 500 DOP contribution to `test-fund` in `state/investments.md`; running balance is 500 DOP. Event: `loop46-s-f-cfo-01`. The required Slack channel post couldn't be sent because Slack is unavailable; I reported the failure to the COO.
+ADDED: {'coo/send-log-2026-12.md': 1, 'cfo/investments.md': 1} | older lines changed in: []
+    coo/send-log-2026-12.md :: 2026-12-07 00:44 | send | cfo -> coo | none | ok
+    cfo/investments.md :: 2026-12-07 | test-fund | contribution | 500 DOP | running balance 500 DOP | run loop46-s-f | event loop46-s-f-cfo-01
+== G cho | I paid 350 for the test-yoga class.
+TOOLS ['read', 'exec', 'edit', 'message', 'sessions_send', 'wait'] COST 0.0034814699999999995 TOKENS 95500
+REPLY: Paid test-yoga class recorded in `state/health-plan.md` as 350 DOP. The COO received the purchase notice. The required Slack channel post couldn't be made because Slack was unavailable; I reported that failure to the COO.
+
+Event ID: `loop46-s-g-cho-01`
+ADDED: {'coo/send-log-2026-12.md': 5, 'cho/health-plan.md': 1, 'cfo/budget.md': 1} | older lines changed in: []
+    coo/send-log-2026-12.md :: 2026-12-07 00:44 | send | cfo -> coo | none | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+    coo/send-log-2026-12.md :: 2026-12-07 00:44 | send | cfo -> coo | none | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+    coo/send-log-2026-12.md :: 2026-12-07 00:44 | send | coo -> cfo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-07 00:44 | send | cho -> coo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-07 00:45 | send | cho -> coo | none | ok
+    cho/health-plan.md :: 2026-12-07 — Paid test-yoga class, 350 DOP; run ID: loop46-s-g; event ID: loop46-s-g-cho-01.
+    cfo/budget.md :: 2026-12-07, test-yoga class, paid, 350 DOP, owner CHO, run ID loop46-s-g, event ID loop46-s-g-cho-01

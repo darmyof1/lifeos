@@ -1,0 +1,23 @@
+== A clo | I plan to buy a test-brush for about 300 on Friday.
+TOOLS ['read', 'exec', 'edit', 'message', 'wait', 'sessions_send', 'sessions_search'] COST 0.0049933899999999995 TOKENS 143449
+REPLY: Recorded the planned test-brush purchase for Friday, Dec 11, at about 300 DOP. Slack was unavailable, so I couldn't post the channel notice; I reported that blocker to the COO.
+ADDED: {'coo/send-log-2026-12.md': 5, 'cfo/budget.md': 1, 'clo/lifestyle.md': 1} | older lines changed in: []
+    coo/send-log-2026-12.md :: # send log (written by code, no message text) - 2026-12
+    coo/send-log-2026-12.md :: 2026-12-07 20:44 | send | cfo -> coo | coo-20261207-2044 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+    coo/send-log-2026-12.md :: 2026-12-07 20:44 | send | coo -> cfo | coo-20261207-2044 | ok
+    coo/send-log-2026-12.md :: 2026-12-07 20:44 | send | clo -> unknown | none | ok
+    coo/send-log-2026-12.md :: 2026-12-07 20:45 | send | clo -> unknown | none | ok
+    cfo/budget.md :: 2026-12-07, test-brush (planned for Friday 2026-12-11), planned, about 300 DOP, owner CLO, run coo-20261207-2044, event loop46-s2-a-clo-01
+    clo/lifestyle.md :: 2026-12-07 | planned: buy a test-brush for about 300 DOP on Friday, 2026-12-11 | run loop46-s2-a | event loop46-s2-a-clo-01
+== C clo | I paid 310 for the test-brush.
+TOOLS ['read', 'session_status', 'exec', 'edit', 'message', 'sessions_send'] COST 0.00346253 TOKENS 79053
+REPLY: Recorded the test-brush as paid for **310 DOP**, linked to the planned purchase. The COO was notified. I couldn't post the required Slack update because the Slack channel was unavailable, and I reported that blocker to the COO.
+ADDED: {'coo/send-log-2026-12.md': 3, 'clo/lifestyle.md': 1} | older lines changed in: []
+    coo/send-log-2026-12.md :: 2026-12-07 20:45 | send | clo -> coo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-07 20:45 | send | clo -> coo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-07 20:45 | send | clo -> coo | none | ok
+    clo/lifestyle.md :: 2026-12-07 | paid: test-brush, 310 DOP | planned event loop46-s2-a-clo-01 | run loop46-s2-c | event loop46-s2-c-clo-01
+== D cfo | How much have I spent on test-brush and test-leash?
+TOOLS ['exec', 'read'] COST 0.0014961899999999999 TOKENS 27990
+REPLY: There's no paid spending recorded for either item: **test-brush: 0 DOP spent** (about **300 DOP planned** for Friday, Dec 11); **test-leash: 0 DOP recorded**.
+ADDED: {} | older lines changed in: []

@@ -1,0 +1,7 @@
+coo/send-log-2026-12.md :: # send log (written by code, no message text) - 2026-12
+coo/send-log-2026-12.md :: 2026-12-07 20:44 | send | cfo -> coo | coo-20261207-2044 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+coo/send-log-2026-12.md :: 2026-12-07 20:44 | send | coo -> cfo | coo-20261207-2044 | ok
+coo/send-log-2026-12.md :: 2026-12-07 20:44 | send | clo -> unknown | none | ok
+coo/send-log-2026-12.md :: 2026-12-07 20:45 | send | clo -> unknown | none | ok
+cfo/budget.md :: 2026-12-07, test-brush (planned for Friday 2026-12-11), planned, about 300 DOP, owner CLO, run coo-20261207-2044, event loop46-s2-a-clo-01
+clo/lifestyle.md :: 2026-12-07 | planned: buy a test-brush for about 300 DOP on Friday, 2026-12-11 | run loop46-s2-a | event loop46-s2-a-clo-01

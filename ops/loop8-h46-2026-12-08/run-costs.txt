@@ -1,0 +1,5 @@
+live runs 7 total 0.0188 max 0.00414
+scenarios-scratch runs 9 total 0.0269 max 0.00498
+scenarios-scratch-run1 runs 7 total 0.0205 max 0.00554
+scenarios-scratch-run2-before-APR-0150 runs 3 total 0.0100 max 0.00499
+scenarios-scratch-run3-APR-0150-and-trials runs 24 total 0.0761 max 0.00487
