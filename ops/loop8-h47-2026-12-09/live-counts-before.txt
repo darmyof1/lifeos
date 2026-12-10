@@ -1,0 +1,6 @@
+events 27 opaque 23 transparent 4
+with hidden key 11 (opaque 10 transparent 1 )
+without key 16 (opaque 13 transparent 3 )
+title+times hash of all events: 61dfbe7e3888865e
+journal names by latest status: {'conflict': 5, 'deleted': 1, 'moved': 7, 'pushed': 26}
+all-day journal names by latest status: {'moved': 1, 'pushed': 3}

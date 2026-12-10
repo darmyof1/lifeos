@@ -1,0 +1,1 @@
+reconcile flags (applied): looked at 26, already right 6, changed to free 19, changed to busy 0, refused 1 (no key 0, key mismatch 0, other 1), not found 0

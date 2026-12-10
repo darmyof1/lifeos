@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_by": "fix-208.sh",
+  "generated_by": "fix-209.sh",
   "note": "Generated from the tracked tree. No entry is approved here. Approvals live in decisions/APPROVALS.md.",
   "artifacts": [
     {
@@ -6444,7 +6444,31 @@
       "status": "draft"
     },
     {
+      "path": "ops/loop8-h47-2026-12-09/gcount47.py",
+      "status": "draft"
+    },
+    {
       "path": "ops/loop8-h47-2026-12-09/google-counts-before-read-only.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h47-2026-12-09/live-apply.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h47-2026-12-09/live-counts-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h47-2026-12-09/live-counts-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h47-2026-12-09/live-dryrun.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h47-2026-12-09/live-second-run.txt",
       "status": "draft"
     },
     {
