@@ -1,0 +1,5 @@
+events 27 opaque 23 transparent 4
+with hidden key 11 (opaque 10 transparent 1 )
+no key, mandated title 16 (opaque 13 transparent 3 )
+no key, other title 0 (opaque 0 transparent 0 )
+recurring 0 all-day 1

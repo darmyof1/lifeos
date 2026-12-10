@@ -134,3 +134,11 @@ Calendar IDs, channel IDs, tokens, personal event titles, personal email address
 - Scenario run loop2-scn-005 with the cron live, 2026-10-26 15:56 to 16:02 AST: before the run the cron was paused, a leftover test event was deleted (CEO approval), the state was reset and the seed lines were pushed by hand (10-28 created, 10-26 and 10-30 already in Google). After the run, the job found the old event from the journal's pushed line and moved the same Google event to 10-29 07:00 with the new title (`moved 7t343...`). Google then held 10-26, 10-29 and 10-30. The cron was resumed. See tests/scenario/bad-sleep-reschedule.md for the run and P-39 for the CHO finding.
 - 2026-10-26: P-28 closed by the CEO (APR-0080). What remains before real data is in decisions/PENDING.md, P-40.
 - 2026-10-26: raising privacy added (make_busy; `made busy`) and `gcal_delete.py --busy-key` (fix-82, APR-0086). Unit-tested; to be tested on the VM.
+
+## Make existing events follow the free or busy rule (APR-0149)
+
+`python3 scripts/gcal/gcal_sync.py --reconcile-flags` looks at every journal entry whose latest line is pushed and holds a Google event ID, and makes the flag of that event what a new entry would get (APR-0146): busy only when the written line carries `block=busy`, else free. It is a dry run unless `--apply` is given, takes the same lock as the push job, and prints counts only: looked at, already right, changed to free, changed to busy, refused (no key, key mismatch, other), not found.
+- It changes only the flag, never a title, time, description, place or date; it creates and deletes nothing.
+- It changes an event only through `gcal_busy.set_transparency`, which refuses an event that does not carry this entry's hidden key. Events without the key are counted as "no key" and left alone.
+- `--include-titled` (off by default, needs the CEO's word) also changes events without the key when their title is exactly the entry's, they are one LifeOS event and their times are the entry's, through the push job's own move path.
+- With `--apply` each change appends one pushed line (by sync, detail `google=<id>; flag=free` or `flag=busy`); no line is edited. `--changed-ids-file PATH` keeps the IDs of the changed events (on the VM only) so the change can be put back.

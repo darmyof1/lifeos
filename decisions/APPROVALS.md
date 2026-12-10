@@ -1811,3 +1811,17 @@ Meaning:
 Closes: none
 Changeable: yes. A change is a new APR entry.
 Applies to: deploy/loop8/p57-purchase-rule-approved.md; agent-files/department/clo and cho AGENTS.md (via handover 46)
+
+## APR-0152 - Handover 47: the reconcile may also free ordinary TEST calendar events (option 2, --include-titled)
+Status: approved
+Decided by: CEO
+Your answer: "option 2 approved" (2026-12-09 20:02), after Claude Code's read-only count of the TEST calendar (27 events: 11 carry the push job's hidden key, 10 of them busy; 16 ordinary events carry none, 13 of them busy)
+Evidence: ops/handover-2026-12-09-claude-code-report-47.md; ops/loop8-h47-2026-12-09/ (counts only); APR-0149
+Meaning:
+- The one-time reconcile (scripts/gcal/gcal_sync.py --reconcile-flags --apply --include-titled) may also change the free or busy flag of an event that carries no hidden key, but only when its title is exactly the journal entry's, it is one single event, and its start and end are exactly the entry's. Only the flag changes (through the push job's own update path); a title, time, description, place or date never changes; nothing is created or deleted. Any other event without the key is only counted.
+- The wanted flag follows the CoS's written line: busy only when it carries block=busy, otherwise free. This corrects the handover text, which read the pushed line.
+- Scope: the TEST calendar, one live run by handover 47 part 2 (dry run first, the sync cron line paused and put back, changed IDs kept on the VM only). The option stays off by default; later use needs a new APR.
+- Not decided here: deleting the six January 2027 test events (APR-0100 approval needed); a refused vacation request still has to be sent again.
+Closes: none
+Changeable: yes. A change is a new APR entry.
+Applies to: scripts/gcal/gcal_sync.py, tests/unit/test_gcal_reconcile_flags.py, guides/calendar-sync-job.md; deploy/after-loop7/handover-47-claude-code-vm.md (part 2, live)

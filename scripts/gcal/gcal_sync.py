@@ -771,6 +771,91 @@ def sync(service, calendar, journal, state_dir, alert, tz=gc.DEFAULT_TZ, dry_run
     return 0, counts
 
 
+# ---------------------------------------------------------------- flag reconcile (APR-0149)
+
+def written_entry_of(entries, e):
+    """The entry the flag rule reads: the latest written line of this name (the CoS line holds block=busy; the push job's own
+    pushed line does not), else the entry itself."""
+    w = [x for x in entries if x.name == e.name and x.status == "written" and x.lineno < e.lineno]
+    return w[-1] if w else e
+
+
+def reconcile_flags(service, calendar, journal, tz=gc.DEFAULT_TZ, dry_run=True, out=print, include_titled=False):
+    """APR-0149: make the free or busy flag of the events already in Google follow the rule a new entry gets (APR-0146).
+    For every entry whose latest line is pushed and holds a Google event ID: wanted = block_flag(its written line).
+    Only the flag is ever changed, never a title, time, description, place or date; nothing is created or deleted.
+    An event is changed only through gb.set_transparency, which refuses an event without this entry's hidden key.
+    include_titled (off by default, needs the CEO's word): an event without the key may be changed through the push job's own
+    move path when its title is exactly the entry's, it is one LifeOS event and its times are the entry's.
+    Returns (code, counts, changed): counts only, never a title, time or ID; the IDs of changed events are returned for the caller (kept on the VM only)."""
+    counts = {"looked": 0, "right": 0, "to_free": 0, "to_busy": 0, "no_key": 0, "key_mismatch": 0, "refused_other": 0, "not_found": 0}
+    changed = []
+    try:
+        with open(os.path.expanduser(journal), encoding="utf-8") as fh:
+            entries = parse_journal(fh.read())
+    except OSError as exc:
+        out("error: cannot read the journal: %s" % exc)
+        return 4, counts, changed
+    latest, _ = latest_by_name(entries)
+    for e in latest:
+        gid = detail_value(e.detail, "google") if e.status == "pushed" else None
+        if not gid:
+            continue
+        counts["looked"] += 1
+        w = written_entry_of(entries, e)
+        wanted = block_flag(w)
+        try:
+            event = gc.get_event(service, calendar, gid)
+        except gc.CalendarError as exc:
+            if "no event" in str(exc):
+                counts["not_found"] += 1
+            else:
+                counts["refused_other"] += 1
+            continue
+        keyed = bool(gb.key_of(event))
+        try:
+            if keyed:
+                if gb.key_of(event) != e.event:
+                    counts["key_mismatch"] += 1
+                    continue
+                result = gb.set_transparency(service, calendar, gid, e.event, wanted, dry_run)
+            elif include_titled:
+                if event.get("summary") != e.name:
+                    counts["refused_other"] += 1
+                    continue
+                start, end, _minutes = entry_times(w, tz)
+                if not same_times(event, start, end):
+                    counts["refused_other"] += 1
+                    continue
+                if gc.event_transparency(event) == wanted:
+                    result = "unchanged"
+                else:
+                    gc.update_event(service, calendar, gid, start, end, is_allday_entry(start, end), wanted, None, tz, dry_run)
+                    result = "flag updated"
+            else:
+                counts["no_key"] += 1
+                continue
+        except (Conflict, gc.CalendarError):
+            counts["key_mismatch" if keyed else "refused_other"] += 1
+            continue
+        if result == "unchanged":
+            counts["right"] += 1
+            continue
+        counts["to_free" if wanted == "transparent" else "to_busy"] += 1
+        changed.append(gid)
+        if not dry_run:
+            detail = "google=" + gid + ("; privacy=high" if high_for_entry(entries, w) else "") + "; flag=" + ("free" if wanted == "transparent" else "busy")
+            append_line(journal, format_line(w, "pushed", detail))
+    return 0, counts, changed
+
+
+def reconcile_summary(counts, dry_run):
+    return ("reconcile flags (%s): looked at %d, already right %d, %s free %d, %s busy %d, refused %d (no key %d, key mismatch %d, other %d), not found %d" % (
+        "dry run, nothing changed" if dry_run else "applied", counts["looked"], counts["right"],
+        "would change to" if dry_run else "changed to", counts["to_free"], "would change to" if dry_run else "changed to", counts["to_busy"],
+        counts["no_key"] + counts["key_mismatch"] + counts["refused_other"], counts["no_key"], counts["key_mismatch"], counts["refused_other"], counts["not_found"]))
+
+
 # ---------------------------------------------------------------- command line
 
 def main(argv=None, service=None, alert_runner=None):
@@ -787,6 +872,14 @@ def main(argv=None, service=None, alert_runner=None):
     p.add_argument("--privacy-display", choices=DISPLAY_MODES, default=None,
                    help="busy or full; overrides privacy_display in the policy file (tests)")
     p.add_argument("--test-alert", action="store_true", help="send one test message to the alert channel and stop")
+    p.add_argument("--reconcile-flags", action="store_true",
+                   help="APR-0149: make the free or busy flag of events already in Google follow the rule new entries get; "
+                        "a dry run unless --apply; changes only the flag, only through the hidden key; prints counts only")
+    p.add_argument("--apply", action="store_true", help="with --reconcile-flags: really change the flags (without it nothing is changed)")
+    p.add_argument("--include-titled", action="store_true",
+                   help="with --reconcile-flags: also events without the hidden key whose title and times are exactly the entry's (needs the CEO's word)")
+    p.add_argument("--changed-ids-file", default=None, metavar="PATH",
+                   help="with --reconcile-flags --apply: write the Google IDs of the changed events to this file (keep it on the VM only)")
     p.set_defaults(calendar=None)  # the calendar comes from --calendar or from calendar_target in the policy (APR-0119)
     args = p.parse_args(argv)
 
@@ -820,6 +913,20 @@ def main(argv=None, service=None, alert_runner=None):
                 return 3
             print("error: " + str(exc), file=sys.stderr)
             return 4
+        if args.reconcile_flags:
+            dry = not args.apply
+            try:
+                code, counts, changed = reconcile_flags(service, args.calendar, args.journal, args.tz, dry, include_titled=args.include_titled)
+            except Exception as exc:
+                if is_token_revoked(exc):
+                    print("error: the Google login was revoked; nothing was changed", file=sys.stderr)
+                    return 3
+                raise
+            print(reconcile_summary(counts, dry))
+            if changed and not dry and args.changed_ids_file:
+                with open(os.path.expanduser(args.changed_ids_file), "a", encoding="utf-8") as fh:
+                    fh.write("".join(i + "\n" for i in changed))
+            return code
         mode = display_mode(args.policy, args.privacy_display, alert)
         code, counts = sync(service, args.calendar, args.journal, args.state_dir, alert, args.tz, args.dry_run,
                             args.allow_deletes, args.max_per_run, ceo_ledger=args.require_ceo_ledger, mode=mode)

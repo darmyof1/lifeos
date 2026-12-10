@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_by": "fix-207.sh",
+  "generated_by": "fix-208.sh",
   "note": "Generated from the tracked tree. No entry is approved here. Approvals live in decisions/APPROVALS.md.",
   "artifacts": [
     {
@@ -1905,6 +1905,10 @@
     },
     {
       "path": "ops/handover-2026-12-09-claude-code-report-46.md",
+      "status": "draft"
+    },
+    {
+      "path": "ops/handover-2026-12-09-claude-code-report-47.md",
       "status": "draft"
     },
     {
@@ -6436,6 +6440,30 @@
       "status": "draft"
     },
     {
+      "path": "ops/loop8-h47-2026-12-09/gcount.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h47-2026-12-09/google-counts-before-read-only.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h47-2026-12-09/scratch-reconcile-output.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h47-2026-12-09/scratch_reconcile.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h47-2026-12-09/strict-suite-tail.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h47-2026-12-09/validator-with-new-file-tracked.txt",
+      "status": "draft"
+    },
+    {
       "path": "ops/maintenance-schedule.md",
       "status": "planned"
     },
@@ -9533,6 +9561,10 @@
     },
     {
       "path": "tests/unit/test_gcal_nonblocking.py",
+      "status": "draft"
+    },
+    {
+      "path": "tests/unit/test_gcal_reconcile_flags.py",
       "status": "draft"
     },
     {

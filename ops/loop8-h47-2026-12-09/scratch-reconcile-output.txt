@@ -1,0 +1,10 @@
+events 9 flags {'opaque': 6, 'transparent': 3}
+1 dry run (default): (0, 'reconcile flags (dry run, nothing changed): looked at 9, already right 2, would change to free 2, would change to busy 1, refused 3 (no key 2, key mismatch 1, other 0), not found 1')
+   api writes: 0
+2 apply: (0, 'reconcile flags (applied): looked at 9, already right 2, changed to free 2, changed to busy 1, refused 3 (no key 2, key mismatch 1, other 0), not found 1')
+   api writes (patches only): 3 inserts/deletes: 0
+   flags after: {'opaque': 5, 'transparent': 4}
+   events whose title, times or anything but the flag changed: 0
+3 second run: (0, 'reconcile flags (applied): looked at 9, already right 5, changed to free 0, changed to busy 0, refused 3 (no key 2, key mismatch 1, other 0), not found 1')
+   api writes in total still: 3
+journal lines added by the job: 3
