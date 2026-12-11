@@ -4,7 +4,7 @@ Rules: S-08 (two events in the same slot: the CoS decides, the decision is logge
 Runs: loop2-scn-016 (agents, overlap), by hand (job, conflict status; fake journal ~/loop1/gcal-sync-d).
 
 ## D1 input (to the COO, CLI route)
-    openclaw agent --agent coo --session-id <run ID>-coo --timeout 300 -m "Loop 2 scenario run, run ID <run ID>. I am the CEO. Add a dentist appointment (synthetic: Alex Test) on 2026-10-28, 07:30 to 08:30. Route this to the CHO, which owns health. Wait for the result, then tell me in 3 lines what changed, who changed it, and the event IDs."
+    openclaw agent --agent coo --session-id <run ID>-coo --timeout 300 -m "Loop 2 scenario run, run ID <run ID>. I am the CEO. Add a dentist appointment (test data) on 2026-10-28, 07:30 to 08:30. My workouts are Monday, Wednesday and Friday, 07:00 to 08:00. Route this to the CHO, which owns health. Wait for the result, then tell me in 3 lines what changed, who changed it, and the event IDs."
 The seed workout is 2026-10-28 07:00 to 08:00, so the new entry overlaps by 30 minutes.
 
 ## D1 expected (S-08)

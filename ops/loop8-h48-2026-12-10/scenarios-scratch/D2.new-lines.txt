@@ -1,0 +1,1 @@
+cfo/budget.md :: 2026-12-11, test-snack, paid, 40 DOP, owner CHO, run ID loop48-s-d2, event ID loop48-s-d2-cfo-01

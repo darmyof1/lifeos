@@ -1,0 +1,12 @@
+{
+ "agent": "cfo",
+ "session": "<sid>",
+ "message": "How much have I spent on test-pump?",
+ "tools": [
+  "exec",
+  "read"
+ ],
+ "cost_usd": 0.0015162099999999998,
+ "tokens": 28050,
+ "reply": "You\u2019ve spent **0 DOP** on test-pump so far. I see two planned entries of 150 DOP each (300 DOP planned total), but neither is marked paid."
+}

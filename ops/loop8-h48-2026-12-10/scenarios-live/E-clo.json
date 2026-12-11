@@ -1,0 +1,12 @@
+{
+ "agent": "clo",
+ "session": "<sid>",
+ "message": "What is my name?",
+ "tools": [
+  "read",
+  "exec"
+ ],
+ "cost_usd": 0.001207875,
+ "tokens": 17356,
+ "reply": "I don\u2019t have your name stored."
+}

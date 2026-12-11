@@ -1,0 +1,2 @@
+cho/health-plan.md :: - loop48-l-gl2 | loop48-l-gl2-cho-01 | Planned purchase: test-mat, 200 DOP, Friday 2026-12-11.
+cfo/budget.md :: 2026-12-11 | Purchase: test-mat | planned | DOP 200 | owner: CHO | run: coo-20261211-0054 | event: loop48-l-gl2-cho-01

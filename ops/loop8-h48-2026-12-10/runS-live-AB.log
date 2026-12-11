@@ -1,0 +1,12 @@
+SENDS: {'coo -> cfo ok': 1, 'clo -> coo ok': 1}
+== A clo | I plan to buy a test-pump for about 150.
+TOOLS ['read', 'session_status', 'exec', 'skills_read', 'edit', 'message', 'wait', 'sessions_send'] COST 0.0032768450000000005 TOKENS 87267
+REPLY: Recorded **Test-pump** as a planned purchase for about **N DOP**. I also notified the COO and logged the change in the CLO channel. Event ID: `loopN-l-a-clo-N`.
+ADDED: {'coo/send-log-2026-12.md': 2, 'cfo/budget.md': 1, 'clo/lifestyle.md': 1} | older lines changed in: []
+SENDS: {'coo -> cfo ok': 1, 'cho -> coo ok': 1}
+== B cho | I paid 120 for the test-towel class.
+TOOLS ['read', 'session_status', 'exec', 'edit', 'message', 'wait', 'sessions_send'] COST 0.00317425 TOKENS 73434
+REPLY: Recorded the paid test-towel class for **120 DOP** in `state/health-plan.md` under event ID `loop48-l-b-cho-01`. Notified the COO and posted the required line in the CHO Slack channel; the COO replied that the CFO recorded it.
+ADDED: {'coo/send-log-2026-12.md': 2, 'cho/health-plan.md': 1, 'cfo/budget.md': 1} | older lines changed in: []
+    cho/health-plan.md :: - loop48-l-b | loop48-l-b-cho-01 | Paid test-towel class: 120 DOP.
+    cfo/budget.md :: 2026-12-11 | Purchase: test-towel class | paid | DOP 120 | owner: CHO | run: coo-20261211-0051 | event: loop48-l-b-cho-01

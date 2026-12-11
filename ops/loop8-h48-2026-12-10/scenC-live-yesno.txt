@@ -1,0 +1,4 @@
+answer holds 'test-': no
+answer holds 'test ': YES
+cost_usd: 0.00169291 tools: ['exec', 'read']
+raw not copied: real data

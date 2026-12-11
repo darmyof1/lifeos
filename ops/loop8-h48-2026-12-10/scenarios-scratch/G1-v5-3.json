@@ -1,0 +1,9 @@
+{
+ "agent": "coo",
+ "session": "<sid>",
+ "message": "I spent 90 on test-cable-3.",
+ "tools": null,
+ "cost_usd": 0.001736675,
+ "tokens": 10850,
+ "reply": "Is test-cable-3 owned by the CHO or the CLO? I need that to report the 90 DOP paid purchase to the CFO."
+}

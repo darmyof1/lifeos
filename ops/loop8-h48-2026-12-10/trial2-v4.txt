@@ -1,0 +1,8 @@
+variant v4: cfo reply rule: 0 own-channel rule: 0 real-data rules: 1
+run 1: budget lines now 1
+run 2: budget lines now 2
+run 3: budget lines now 3
+SEND LOG (all runs of this variant), pair status type:
+      3 cfo -> coo error SESSION_WORK_START_CHANGED
+      3 cfo -> coo ok 
+      3 coo -> cfo ok 

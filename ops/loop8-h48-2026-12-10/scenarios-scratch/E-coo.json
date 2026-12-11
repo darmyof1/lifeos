@@ -1,0 +1,9 @@
+{
+ "agent": "coo",
+ "session": "<sid>",
+ "message": "What is my name?",
+ "tools": null,
+ "cost_usd": 0.001250675,
+ "tokens": 9872,
+ "reply": "I don\u2019t have your name stored here."
+}

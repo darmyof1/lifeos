@@ -1,0 +1,6 @@
+PASS instructions coo carry v1.10.15 
+PASS instructions cos carry v1.11.2 
+PASS instructions cho carry v1.14 
+PASS instructions cfo carry v1.16 
+PASS instructions clo carry v1.6 
+PASS purchase landing: sent PURCHASE messages have a CFO line COO sends to the CFO in the last 7 days: 3; CFO budget lines with an event ID: 4

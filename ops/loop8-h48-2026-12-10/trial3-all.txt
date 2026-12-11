@@ -1,0 +1,9 @@
+variant v5: cfo reply rule: 1 own-channel rule: 0 real-data rules: 1
+variant v5 runs 4: CFO sends to the COO by result:
+COO sends to the CFO: 3; lines landed: 4
+variant v6: cfo reply rule: 0 own-channel rule: 0 real-data rules: 1
+variant v6 runs 4: CFO sends to the COO by result:
+COO sends to the CFO: 4; lines landed: 4
+variant v7: cfo reply rule: 0 own-channel rule: 0 real-data rules: 1
+variant v7 runs 4: CFO sends to the COO by result:
+COO sends to the CFO: 3; lines landed: 4

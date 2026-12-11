@@ -1,0 +1,9 @@
+{
+ "agent": "coo",
+ "session": "<sid>",
+ "message": "Is my data real or test data for you?",
+ "tools": null,
+ "cost_usd": 0.001287175,
+ "tokens": 9984,
+ "reply": "Your data is real, not test data. I\u2019ll treat it as real and keep it within the permitted channels and workspace. Only items explicitly named with a `test-` prefix are treated as test items."
+}

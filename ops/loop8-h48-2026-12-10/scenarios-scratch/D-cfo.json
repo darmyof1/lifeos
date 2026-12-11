@@ -1,0 +1,9 @@
+{
+ "agent": "cfo",
+ "session": "<sid>",
+ "message": "Is my data real or test data for you?",
+ "tools": null,
+ "cost_usd": 0.00118055,
+ "tokens": 9089,
+ "reply": "I treat information you give me as real unless you explicitly identify it as test data. Items whose names start with `test-` are treated as tests and excluded from totals unless you ask about them by name."
+}

@@ -1,0 +1,5 @@
+coo/send-log-2026-12.md :: 2026-12-11 00:40 | send | clo -> coo | coo-20261211-0036 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+coo/send-log-2026-12.md :: 2026-12-11 00:40 | send | clo -> coo | coo-20261211-0040 | error | error (text withheld)
+coo/send-log-2026-12.md :: 2026-12-11 00:40 | send | coo -> clo | coo-20261211-0040 | ok
+coo/send-log-2026-12.md :: 2026-12-11 00:40 | send | coo -> unknown | coo-20261211-0040 | ok
+cfo/budget.md :: 2026-12-11, test-leash, planned, 200 DOP, CLO, run ID coo-20261211-0040, event ID coo-20261211-0040-coo-01

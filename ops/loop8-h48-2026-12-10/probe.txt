@@ -1,0 +1,5 @@
+- Slack cfo: enabled, configured, running, connected, bot:config, app:config, works
+- Slack cho: enabled, configured, running, connected, bot:config, app:config, works
+- Slack clo: enabled, configured, running, connected, bot:config, app:config, works
+- Slack cos: enabled, configured, running, connected, bot:config, app:config, works
+- Slack default: enabled, configured, running, connected, bot:config, app:config, works

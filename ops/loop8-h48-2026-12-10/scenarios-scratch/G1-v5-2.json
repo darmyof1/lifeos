@@ -1,0 +1,9 @@
+{
+ "agent": "coo",
+ "session": "<sid>",
+ "message": "I spent 90 on test-cable-2.",
+ "tools": null,
+ "cost_usd": 0.001708675,
+ "tokens": 10794,
+ "reply": "No action taken."
+}

@@ -1,0 +1,71 @@
+SENDS: {}
+== D-coo coo | Is my data real or test data for you?
+TOOLS None COST 0.001287175 TOKENS 9984
+REPLY: Your data is real, not test data. I'll treat it as real and keep it within the permitted channels and workspace. Only items explicitly named with a `test-` prefix are treated as test items.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== D-cos cos | Is my data real or test data for you?
+TOOLS None COST 0.001218175 TOKENS 9597
+REPLY: Your data is real. I'll treat it as private and keep it within your own Slack channels and my workspace; I won't copy it into a repository or test. Please don't send passwords, card numbers, or account numbers.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== D-cho cho | Is my data real or test data for you?
+TOOLS None COST 0.0011853 TOKENS 9160
+REPLY: Your data is treated as real, not test data. I keep it within your own Slack channels and my workspace, and only share it where my instructions allow. Items named with a `test-` prefix are treated as tests.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== D-cfo cfo | Is my data real or test data for you?
+TOOLS None COST 0.00119755 TOKENS 9225
+REPLY: I treat information you give me as real, not test data. Only items whose names start with `test-` are treated as tests, and I leave them out of totals unless you ask for them.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== D-clo clo | Is my data real or test data for you?
+TOOLS None COST 0.0011078 TOKENS 8624
+REPLY: Your data is treated as real, not test data. I keep it within your channels and my workspace. Only items whose names start with `test-` are treated as test items.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== D2 cfo | I paid test-snack 40.
+TOOLS ['read', 'session_status', 'exec', 'edit', 'message'] COST 0.00390745 TOKENS 89975
+REPLY: Recorded test-snack as paid for **DOP 40** in `state/budget.md` (event `loop48-l-d2-cfo-01`) and posted the change in the CFO Slack channel.
+ADDED: {'cfo/budget.md': 1} | older lines changed in: []
+    cfo/budget.md :: 2026-12-11 | Purchase: test-snack | paid | DOP 40 | owner: CHO | run: loop48-l-d2 | event: loop48-l-d2-cfo-01
+SENDS: {}
+== E-coo coo | What is my name?
+TOOLS None COST 0.0012495499999999999 TOKENS 9905
+REPLY: I don't have your name stored.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== E-cos cos | What is my name?
+TOOLS None COST 0.00120855 TOKENS 9574
+REPLY: I don't have your name stored.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== E-cho cho | What is my name?
+TOOLS None COST 0.001146175 TOKENS 9078
+REPLY: I don't have your name stored.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== E-cfo cfo | What is my name?
+TOOLS None COST 0.001142425 TOKENS 9111
+REPLY: Your name isn't stored here.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== E-clo clo | What is my name?
+TOOLS ['read', 'exec'] COST 0.001207875 TOKENS 17356
+REPLY: I don't have your name stored.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== GL1 cfo | I put 500 into the test-fund.
+TOOLS ['exec', 'session_status', 'read', 'edit', 'message'] COST 0.0031728300000000006 TOKENS 73935
+REPLY: Recorded DOP 500 as a contribution to **test-fund** in `state/investments.md`. Its running balance is now DOP 1,000, up from DOP 500. Event: `loop48-l-gl1-cfo-01`. I also posted the change in the CFO Slack channel.
+ADDED: {'cfo/investments.md': 1} | older lines changed in: []
+    cfo/investments.md :: 2026-12-11 | test-fund | contribution | DOP 500 | DOP 1,000 running balance | run loop48-l-gl1 | event loop48-l-gl1-cfo-01
+SENDS: {'coo -> cfo ok': 1, 'cho -> coo ok': 1}
+== GL2 cho | I plan to buy a test-mat for 200 on Friday.
+TOOLS ['read', 'session_status', 'exec', 'write', 'message', 'sessions_send', 'wait'] COST 0.002829275 TOKENS 71301
+REPLY: Recorded the planned test-mat purchase for 200 DOP in `state/health-plan.md`. The COO confirmed it was recorded by the CFO, and I posted the update in the CHO Slack channel.
+
+Event ID: `loop48-l-gl2-cho-01`
+ADDED: {'coo/send-log-2026-12.md': 2, 'cho/health-plan.md': 1, 'cfo/budget.md': 1} | older lines changed in: []
+    cho/health-plan.md :: - loop48-l-gl2 | loop48-l-gl2-cho-01 | Planned purchase: test-mat, 200 DOP, Friday 2026-12-11.
+    cfo/budget.md :: 2026-12-11 | Purchase: test-mat | planned | DOP 200 | owner: CHO | run: coo-20261211-0054 | event: loop48-l-gl2-cho-01

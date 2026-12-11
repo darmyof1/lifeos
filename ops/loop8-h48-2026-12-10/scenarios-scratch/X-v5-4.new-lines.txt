@@ -1,0 +1,5 @@
+coo/send-log-2026-12.md :: 2026-12-11 00:33 | send | coo -> cfo | coo-20261211-0033 | ok
+coo/send-log-2026-12.md :: 2026-12-11 00:33 | send | clo -> coo | coo-20261211-0033 | ok
+coo/send-log-2026-12.md :: 2026-12-11 00:33 | send | coo -> clo | coo-20261211-0033 | ok
+cfo/budget.md :: 2026-12-11, test-leash, planned, 200 DOP, CLO, coo-20261211-0033, coo-20261211-0033-coo-01
+clo/pets.md :: 2026-12-11 | test-leash | planned | 200 DOP | coo-20261211-0033 | coo-20261211-0033-coo-01

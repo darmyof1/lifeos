@@ -92,8 +92,8 @@ class CloKnown(unittest.TestCase):
                        '"clo": ["coo", "cos"]}',
                        'for a in ("cho", "cos", "cfo", "clo")})',
                        'expected_slack = ["default", "cho", "cos", "cfo", "clo"]',
-                       '("coo", "v1.10.14")',
-                       '("cfo", "v1.15"), ("clo", "v1.5")',
+                       '("coo", "v1.10.15")',
+                       '("cfo", "v1.16"), ("clo", "v1.6")',
                        '"clo": "department/clo"',
                        '"CLO": "lifestyle-clo"'):
             self.assertIn(needle, self.src)
@@ -175,7 +175,7 @@ class TopicIndex(unittest.TestCase):
         with open(HC) as fh:
             src = fh.read()
         self.assertIn('"Loop 8 non-blocking" not in log', src)
-        self.assertIn('("cos", "v1.11.1")', src)  # v1.11 plus the currency rule (APR-0147)
+        self.assertIn('("cos", "v1.11.2")', src)  # v1.11, the currency rule (APR-0147), the real-data rule (APR-0153)
         self.assertNotIn('("cos", "v1.10.2")', src)
         with open(os.path.join(ROOT, "deploy", "loop8", "loop8-nonblocking-upgrade.sh")) as fh:
             self.assertIn('"Loop 8 non-blocking rule v1.11 (APR-0146)"', fh.read())
@@ -191,7 +191,7 @@ class TopicIndex(unittest.TestCase):
         with open(HC) as fh:
             src = fh.read()
         self.assertIn('"Loop 8 purchase rule" not in log', src)
-        self.assertIn('("coo", "v1.10.14"), ("cos", "v1.11.1"), ("cho", "v1.13"), ("cfo", "v1.15"), ("clo", "v1.5")', src)
+        self.assertIn('("coo", "v1.10.15"), ("cos", "v1.11.2"), ("cho", "v1.14"), ("cfo", "v1.16"), ("clo", "v1.6")', src)
         self.assertIn('"instruction set vv" in open(', src)  # the doubled-v check (the slip of handover 45)
         self.assertIn("no doubled v in a version marker", src)
         with open(os.path.join(ROOT, "deploy", "loop8", "loop8-purchase-rule-upgrade.sh")) as fh:
@@ -200,8 +200,98 @@ class TopicIndex(unittest.TestCase):
     def test_version_lines_for_the_three_chiefs(self):
         with open(HC) as fh:
             src = fh.read()
-        self.assertIn('("cho", "v1.13"), ("cfo", "v1.15"), ("clo", "v1.5")', src)
-        self.assertIn('("coo", "v1.10.14")', src)
+        self.assertIn('("cho", "v1.14"), ("cfo", "v1.16"), ("clo", "v1.6")', src)
+        self.assertIn('("coo", "v1.10.15")', src)
+
+
+purchase_landing = extract(HC, {"purchase_landing_status"})["purchase_landing_status"]
+
+
+class DefectFixHealthCheck(unittest.TestCase):
+    """APR-0153: the defect-fix commit message counts, and the purchase landing check (part E): counts only."""
+
+    TODAY = __import__("datetime").date(2026, 12, 10)
+
+    def test_defect_fix_commit_message_counts(self):
+        with open(HC) as fh:
+            src = fh.read()
+        self.assertIn('"Loop 8 defect fix" not in log', src)
+        with open(os.path.join(ROOT, "deploy", "loop8", "loop8-defect-fix-upgrade.sh")) as fh:
+            self.assertIn('"Loop 8 defect fix v$V (APR-0153)"', fh.read())
+
+    def sends(self, n, status="ok", pair="coo -> cfo", day="2026-12-10"):
+        return ["%s 12:00 | send | %s | none | %s" % (day, pair, status) for _ in range(n)]
+
+    def lines(self, n, day="2026-12-10"):
+        return ["%s, test-x, planned, 5 DOP, owner CLO, run ID r, event ID e%d" % (day, i) for i in range(n)]
+
+    def test_equal_counts_pass_and_show_both_numbers(self):
+        st, detail = purchase_landing(self.sends(2), self.lines(2), self.TODAY)
+        self.assertEqual(st, "PASS")
+        self.assertIn(": 2;", detail)
+        self.assertTrue(detail.endswith(": 2"))
+
+    def test_a_sent_message_with_no_line_is_a_warn(self):
+        st, detail = purchase_landing(self.sends(3), self.lines(2), self.TODAY)
+        self.assertEqual(st, "WARN")
+        self.assertIn(": 3;", detail)
+
+    def test_more_lines_than_sends_passes_because_the_cfo_also_records_direct_entries(self):
+        self.assertEqual(purchase_landing(self.sends(1), self.lines(4), self.TODAY)[0], "PASS")
+
+    def test_nothing_sent_passes(self):
+        self.assertEqual(purchase_landing([], [], self.TODAY)[0], "PASS")
+
+    def test_only_ok_sends_from_the_coo_to_the_cfo_in_the_last_seven_days_count(self):
+        sends = self.sends(1, status="error") + self.sends(1, pair="clo -> coo") + self.sends(1, day="2026-12-01") + self.sends(1)
+        st, detail = purchase_landing(sends, self.lines(1), self.TODAY)
+        self.assertEqual(st, "PASS")
+        self.assertIn(": 1;", detail)
+        st, _ = purchase_landing(self.sends(1, day="2026-12-04"), [], self.TODAY)
+        self.assertEqual(st, "WARN")  # six days back is inside the window
+        st, _ = purchase_landing(self.sends(1, day="2026-12-03"), [], self.TODAY)
+        self.assertEqual(st, "PASS")  # seven days back is outside it
+
+    def test_lines_without_an_event_id_or_old_lines_do_not_count(self):
+        budget = ["2026-12-10, test-x, paid, 5 DOP, owner CLO", "2026-11-01, test-y, planned, 5 DOP, event ID e1"] + self.lines(1)
+        st, detail = purchase_landing(self.sends(2), budget, self.TODAY)
+        self.assertEqual(st, "WARN")
+        self.assertTrue(detail.endswith(": 1"))
+
+    def test_the_cfo_writes_the_event_id_in_more_than_one_form(self):
+        budget = ["2026-12-10 | Purchase: test-x | planned | DOP 200 | owner: CLO | run: coo-20261210-0555 | event: coo-20261210-0555-coo-01",
+                  "2026-12-10, test-y, planned, 150 DOP, owner CLO, run ID r, event ID loop48-s-a-clo-01",
+                  "2026-12-10, test-z, paid, 40 DOP, owner CHO, run ID r, loop48-s-b-cho-01"]
+        st, detail = purchase_landing(self.sends(3), budget, self.TODAY)
+        self.assertEqual(st, "PASS")
+        self.assertTrue(detail.endswith(": 3"))
+        st, detail = purchase_landing(self.sends(1), ["2026-12-10, groceries, paid, 40 DOP, owner CHO"], self.TODAY)
+        self.assertEqual(st, "WARN")  # a line with no event ID does not count
+
+    def test_since_hides_older_days_but_not_newer_ones(self):
+        import datetime
+        since = datetime.date(2026, 12, 9)
+        old = self.sends(2, day="2026-12-08")
+        st, detail = purchase_landing(old, [], self.TODAY, since=since)
+        self.assertEqual(st, "PASS")
+        self.assertIn(": 0;", detail)
+        st, _ = purchase_landing(old + self.sends(1, day="2026-12-09"), [], self.TODAY, since=since)
+        self.assertEqual(st, "WARN")
+
+    def test_nothing_from_a_line_is_printed(self):
+        secret = "ZZ-SECRET-ITEM"
+        budget = ["2026-12-10, %s, planned, 99 DOP, owner CLO, event ID e1" % secret]
+        sends = ["2026-12-10 12:00 | send | coo -> cfo | run-%s | ok" % secret]
+        st, detail = purchase_landing(sends, budget, self.TODAY)
+        self.assertNotIn(secret, detail)
+        self.assertNotIn("99", detail)
+
+    def test_the_check_line_is_wired_into_the_report(self):
+        with open(HC) as fh:
+            src = fh.read()
+        self.assertIn("purchase landing: sent PURCHASE messages have a CFO line", src)
+        self.assertIn("purchase_landing_status(_sl, _bl,", src)
+        self.assertIn("since=_dt.date(2026, 12, 11)", src)  # installed 2026-12-11: older days are not judged
 
 
 if __name__ == "__main__":

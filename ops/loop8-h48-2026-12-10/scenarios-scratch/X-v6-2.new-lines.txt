@@ -1,0 +1,7 @@
+coo/send-log-2026-12.md :: 2026-12-11 00:38 | send | clo -> coo | coo-20261211-0036 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+coo/send-log-2026-12.md :: 2026-12-11 00:38 | send | coo -> cfo | coo-20261211-0037 | ok
+coo/send-log-2026-12.md :: 2026-12-11 00:38 | send | clo -> coo | coo-20261211-0037 | error | error (text withheld)
+coo/send-log-2026-12.md :: 2026-12-11 00:38 | send | coo -> clo | coo-20261211-0037 | ok
+coo/send-log-2026-12.md :: 2026-12-11 00:38 | send | coo -> cfo | coo-20261211-0036 | ok
+cfo/budget.md :: 2026-12-11, test-leash (pet item), planned, 200 DOP, CLO, run ID coo-20261211-0037, event ID coo-20261211-0037-coo-01
+cfo/budget.md :: 2026-12-11, correction: line 3 / event coo-20261211-0037-coo-01 is not a separate purchase; it duplicates the planned purchase on line 2 / event coo-20261211-0036-coo-01, which remains the sole record, run ID coo-20261211-0037, event ID coo-20261211-0037-cfo-01

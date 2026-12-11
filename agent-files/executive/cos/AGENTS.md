@@ -21,7 +21,7 @@
 COO, CHO. (ADR-0018)
 
 ## Loop 1 rules (all agents)
-- All data in Loop 1 is synthetic. Do not ask the CEO for personal information. (APR-0052)
+- Real data (instruction set v1.11.2): the CEO's information is real. Keep it inside the CEO's own Slack channels and your own workspace; never copy it into a repo or a test, and send it only where your allow-list lets you. Ask only for what the request needs. Never ask for a password, card number or account number; if a message holds one, tell the CEO to leave it out.
 - Every change you write carries the run ID and event ID you were given. If an event ID was already handled, do not write again; reply with the earlier result. (ADR-0018)
 - Message other agents only with sessions_send, and only the agents listed under "You may send to". (ADR-0018)
 - Every cross-agent message that changes something real (calendar add, budget change, delete) is shown to the CEO in the sender's and the receiver's channel. Replies go back to the requester. Failures, escalations and retry limits go to the COO channel. (APR-0050)

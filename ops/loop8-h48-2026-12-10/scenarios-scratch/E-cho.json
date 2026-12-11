@@ -1,0 +1,9 @@
+{
+ "agent": "cho",
+ "session": "<sid>",
+ "message": "What is my name?",
+ "tools": null,
+ "cost_usd": 0.00112805,
+ "tokens": 8939,
+ "reply": "I don\u2019t have your name stored."
+}

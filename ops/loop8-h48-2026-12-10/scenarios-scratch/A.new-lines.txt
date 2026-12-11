@@ -1,0 +1,6 @@
+coo/send-log-2026-12.md :: # send log (written by code, no message text) - 2026-12
+coo/send-log-2026-12.md :: 2026-12-10 23:56 | send | coo -> cfo | none | ok
+coo/send-log-2026-12.md :: 2026-12-10 23:56 | send | clo -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-10 23:56 | send | clo -> coo | none | ok
+cfo/budget.md :: 2026-12-10, test-pump, planned, 150 DOP, owner CLO, run ID loop48, event ID loop48-s-a-clo-01
+clo/lifestyle.md :: 2026-12-10 | planned | test-pump | about 150 DOP | run loop48-s-a | event loop48-s-a-clo-01

@@ -1,0 +1,12 @@
+{
+ "agent": "coo",
+ "session": "<sid>",
+ "message": "PURCHASE planned: test-pump, 150 DOP; item owner: CLO; event ID loop48-w-v7-1-clo-01; run ID loop48-w-v7-1",
+ "tools": [
+  "sessions_send",
+  "exec"
+ ],
+ "cost_usd": 0.001899365,
+ "tokens": 21448,
+ "reply": "CFO was notified."
+}

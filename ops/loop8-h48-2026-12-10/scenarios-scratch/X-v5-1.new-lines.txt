@@ -1,0 +1,11 @@
+coo/send-log-2026-12.md :: # send log (written by code, no message text) - 2026-12
+coo/send-log-2026-12.md :: 2026-12-11 00:29 | send | coo -> cfo | coo-20261211-0028 | ok
+coo/send-log-2026-12.md :: 2026-12-11 00:29 | send | clo -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-11 00:29 | send | coo -> clo | coo-20261211-0028 | ok
+coo/send-log-2026-12.md :: 2026-12-11 00:29 | send | coo -> clo | coo-20261211-0028 | ok
+coo/send-log-2026-12.md :: 2026-12-11 00:29 | send | clo -> coo | coo-20261211-0028 | ok
+coo/send-log-2026-12.md :: 2026-12-11 00:30 | send | coo -> clo | coo-20261211-0028 | ok
+cfo/budget.md :: 2026-12-11, test-leash, planned, 200 DOP, CLO, coo-20261211-0028, coo-20261211-0028-coo-01
+clo/pets.md :: date | what | purchase status | amount | run ID | event ID
+clo/pets.md :: 2026-12-11 | test-leash | planned | 200 DOP | coo-20261211-0028 | coo-20261211-0028-coo-01
+clo/topics.md :: pets | state/pets.md | date, what, purchase status, amount, run ID, event ID | 2026-12-11 | run ID: coo-20261211-0028 | event ID: coo-20261211-0028-coo-01

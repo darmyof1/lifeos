@@ -1,0 +1,14 @@
+{
+ "sends_by_pair": {
+  "cfo -> coo error": 1,
+  "cfo -> coo ok": 1,
+  "coo -> cfo ok": 1
+ },
+ "lines_added_per_file": {
+  "coo/send-log-2026-12.md": 3,
+  "cfo/budget.md": 1
+ },
+ "files_with_changed_older_lines": [],
+ "new_lines": 4,
+ "new_lines_with_test": 1
+}

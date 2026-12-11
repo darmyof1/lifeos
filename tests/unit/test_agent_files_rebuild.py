@@ -12,7 +12,7 @@ SCRIPTS = ["loop1-agent-files.sh", "loop1-v13-upgrade.sh", "loop1-v14-upgrade.sh
            "loop1-v16-upgrade.sh", "loop1-v17-upgrade.sh", "loop1-v18-upgrade.sh", "loop1-v19-upgrade.sh",
            "loop1-v191-upgrade.sh", "loop1-v110-upgrade.sh", "loop1-v1101-upgrade.sh", "loop1-v1102-upgrade.sh",
            "loop1-v1103-upgrade.sh", "loop1-v1104-upgrade.sh", "loop1-v1105-upgrade.sh", "loop1-v1106-upgrade.sh", "loop1-v1107-upgrade.sh",
-           "loop1-v111-upgrade.sh", "loop7-clo-agent-files.sh", "loop1-v1108-upgrade.sh", "loop1-v11-clo-upgrade.sh", "loop1-v1109-upgrade.sh", "loop1-v11010-upgrade.sh", "loop1-v11011-upgrade.sh", "loop1-v11012-upgrade.sh", "../loop8/loop8-topic-rule-upgrade.sh", "../loop8/loop8-domain-rule-upgrade.sh", "../loop8/loop8-nonblocking-upgrade.sh", "../loop8/loop8-currency-rule-upgrade.sh", "../loop8/loop8-purchase-rule-upgrade.sh"]
+           "loop1-v111-upgrade.sh", "loop7-clo-agent-files.sh", "loop1-v1108-upgrade.sh", "loop1-v11-clo-upgrade.sh", "loop1-v1109-upgrade.sh", "loop1-v11010-upgrade.sh", "loop1-v11011-upgrade.sh", "loop1-v11012-upgrade.sh", "../loop8/loop8-topic-rule-upgrade.sh", "../loop8/loop8-domain-rule-upgrade.sh", "../loop8/loop8-nonblocking-upgrade.sh", "../loop8/loop8-currency-rule-upgrade.sh", "../loop8/loop8-purchase-rule-upgrade.sh", "../loop8/loop8-defect-fix-upgrade.sh"]
 PATHS = {"coo": "executive/coo", "cos": "executive/cos", "cho": "department/cho", "cfo": "department/cfo", "clo": "department/clo"}
 FILES = ("AGENTS.md", "SOUL.md", "IDENTITY.md", "USER.md")
 ENV = "staff-cos={{COS_CHANNEL_ID}}\noperations-coo={{COO_CHANNEL_ID}}\nhealth-cho={{CHO_CHANNEL_ID}}\nfinance-cfo={{CFO_CHANNEL_ID}}\nlifestyle-clo={{CLO_CHANNEL_ID}}\n"
@@ -67,7 +67,7 @@ class AgentFilesRebuild(unittest.TestCase):
         with open(os.path.join(clo, "state", "lifestyle.md")) as fh:
             self.assertEqual(len(fh.read().strip().splitlines()), 1)
         r = subprocess.run(["git", "-C", clo, "log", "--oneline"], capture_output=True, text=True)
-        self.assertEqual(len(r.stdout.strip().splitlines()), 6)  # created at v1.0, v1.1 (APR-0128), topic rule v1.2 (APR-0142), domain rule v1.3 (APR-0144), currency rule v1.4 (APR-0147), purchase rule v1.5 (APR-0148)
+        self.assertEqual(len(r.stdout.strip().splitlines()), 7)  # created at v1.0, v1.1 (APR-0128), topic rule v1.2 (APR-0142), domain rule v1.3 (APR-0144), currency rule v1.4 (APR-0147), purchase rule v1.5 (APR-0148), defect fix v1.6 (APR-0153)
 
     def test_cfo_is_on_v111_and_may_send_to_the_cos(self):
         with open(os.path.join(self.w, "cfo", "AGENTS.md")) as fh:
@@ -131,7 +131,7 @@ class AgentFilesRebuild(unittest.TestCase):
         self.assertIn("send-log-YYYY-MM.md", coo)
         self.assertIn("changed while starting work", coo)
         self.assertIn("Never write a file path or a file name", coo)
-        self.assertTrue(coo.rstrip("\n").split("\n")[-3].startswith("- Status questions (instruction set v1.10.12)"))  # the currency and purchase rules (APR-0147, APR-0148) follow it
+        self.assertTrue(coo.rstrip("\n").split("\n")[-4].startswith("- Status questions (instruction set v1.10.12)"))  # the currency and purchase rules (APR-0147, APR-0148) follow it
 
     def test_v1108_and_v11_second_run_change_nothing_and_need_the_previous_version(self):
         env = dict(os.environ, HOME=self.home, PATH=self.bin + os.pathsep + os.environ["PATH"])
@@ -157,7 +157,7 @@ class AgentFilesRebuild(unittest.TestCase):
                     t = fh.read()
                 self.assertEqual(t.count("- New topics (instruction set"), 1)
                 self.assertEqual(t.count("- New topics (instruction set %s):" % ver), 1)
-                self.assertTrue(t.rstrip("\n").split("\n")[-4].startswith("- New topics (instruction set %s)" % ver))  # domain, currency and purchase rules follow it
+                self.assertTrue(t.rstrip("\n").split("\n")[-5].startswith("- New topics (instruction set %s)" % ver))  # domain, currency, purchase and test-items rules follow it
                 self.assertIn("state/topics.md", t)
                 self.assertIn("Never ask for or write passwords, account numbers or login details.", t)
                 self.assertIn("say which chief holds that domain and write nothing", t)
@@ -183,7 +183,7 @@ class AgentFilesRebuild(unittest.TestCase):
                     t = fh.read()
                 self.assertEqual(t.count("Domains (instruction set"), 1)
                 self.assertEqual(t.count("- Domains (instruction set %s): who holds what." % ver), 1)
-                last = t.rstrip("\n").split("\n")[-3]  # the currency and purchase rules (APR-0147, APR-0148) follow it
+                last = t.rstrip("\n").split("\n")[-4]  # the currency, purchase and test-items rules (APR-0147, APR-0148, APR-0153) follow it
                 want = part_a.replace("<version>", ver) + ((" " + part_b) if a == "cfo" else "")
                 self.assertEqual(last, want)
                 self.assertEqual(t.count("Money the CEO sets aside"), 1 if a == "cfo" else 0)
@@ -250,7 +250,7 @@ class AgentFilesRebuild(unittest.TestCase):
                 with open(os.path.join(self.w, a, "AGENTS.md")) as fh:
                     t = fh.read()
                 self.assertEqual(t.count("Currency (instruction set"), 1)
-                idx = -1 if a == "cos" else -2  # the purchase rule (APR-0148) follows it for the other four
+                idx = -1 if a == "cos" else -3  # the purchase and test-items rules (APR-0148, APR-0153) follow it for the other four
                 self.assertEqual(t.rstrip("\n").split("\n")[idx], rule.replace("<version>", ver[1:]))  # the approved text has v<version>: one v only
                 self.assertNotIn("instruction set vv", t)
                 self.assertNotIn("<version>", t)
@@ -262,18 +262,21 @@ class AgentFilesRebuild(unittest.TestCase):
         with open(os.path.join(ROOT, "deploy", "loop8", "p57-purchase-rule-approved.md")) as fh:
             rules = re.findall(r'^"(- Purchases \(P-57, instruction set v<version>\):.*)"$', fh.read(), re.M)
         self.assertEqual(len(rules), 3)
-        want = {"coo": ("v1.10.14", rules[1]), "cho": ("v1.13", rules[0]), "clo": ("v1.5", rules[0]), "cfo": ("v1.15", rules[2])}
+        # APR-0153 parts B and C change the COO and CFO purchase rules after they were installed; the version marker stays v1.10.14 and v1.15
+        coo_rule = rules[1].replace("who owns the item", "which chief owns the item (CLO or CHO), never a person's name")
+        cfo_rule = rules[2].replace("Reply to the COO in one sentence.", "Answer in your normal reply; do not use sessions_send to answer the COO.").replace("who owns the item", "the chief that owns the item (CLO or CHO), never a person's name")
+        want = {"coo": ("v1.10.14", coo_rule), "cho": ("v1.13", rules[0]), "clo": ("v1.5", rules[0]), "cfo": ("v1.15", cfo_rule)}
         for a, (ver, rule) in want.items():
             with self.subTest(agent=a):
                 with open(os.path.join(self.w, a, "AGENTS.md")) as fh:
                     t = fh.read()
                 self.assertEqual(t.count("Purchases (P-57, instruction set"), 1)
-                self.assertEqual(t.rstrip("\n").split("\n")[-1], rule.replace("<version>", ver[1:]))  # one v only
+                self.assertEqual(t.rstrip("\n").split("\n")[-2], rule.replace("<version>", ver[1:]))  # one v only; the test-items rule (APR-0153) is last now
                 self.assertNotIn("instruction set vv", t)
                 self.assertNotIn("<version>", t)
-                self.assertTrue(t.rstrip("\n").split("\n")[-2].startswith("- Currency (instruction set "))  # right after the currency rule
-                r = subprocess.run(["git", "-C", os.path.join(self.w, a), "log", "-1", "--pretty=%s"], capture_output=True, text=True)
-                self.assertEqual(r.stdout.strip(), "Loop 8 purchase rule %s (APR-0148)" % ver)
+                self.assertTrue(t.rstrip("\n").split("\n")[-3].startswith("- Currency (instruction set "))  # right after the currency rule
+                r = subprocess.run(["git", "-C", os.path.join(self.w, a), "log", "--pretty=%s"], capture_output=True, text=True)
+                self.assertIn("Loop 8 purchase rule %s (APR-0148)" % ver, r.stdout.splitlines())
         with open(os.path.join(self.w, "cos", "AGENTS.md")) as fh:
             self.assertNotIn("Purchases (P-57", fh.read())  # the CoS does not change
 
@@ -323,6 +326,103 @@ class AgentFilesRebuild(unittest.TestCase):
         self.assertIn("clo: v1.5 added the purchase rule", r.stdout)
         with open(os.path.join(ok, "clo", "AGENTS.md")) as fh:
             self.assertEqual(fh.read().count("Purchases (P-57, instruction set v1.5)"), 1)
+
+    def test_defect_fix_rules_once_per_file_no_synthetic_no_vv_user_md_as_approved(self):
+        import re
+        with open(os.path.join(ROOT, "deploy", "loop8", "p59-defect-fix-approved.md")) as fh:
+            approved = fh.read()
+        real = re.search(r'put this one rule:\n"(- Real data.*?)"\n', approved, re.S).group(1)
+        test = re.search(r'\n"(- Test items.*?)"\n', approved, re.S).group(1)
+        user = re.search(r'exactly:\n"(# USER.md.*?)"\n', approved, re.S).group(1) + "\n"
+        for a, ver in (("coo", "v1.10.15"), ("cos", "v1.11.2"), ("cho", "v1.14"), ("cfo", "v1.16"), ("clo", "v1.6")):
+            with self.subTest(agent=a):
+                with open(os.path.join(self.w, a, "AGENTS.md")) as fh:
+                    t = fh.read()
+                lines = t.rstrip("\n").split("\n")
+                self.assertEqual(sum(1 for l in lines if l.startswith("- Real data (instruction set")), 1)
+                self.assertIn(real.replace("<version>", ver[1:]), lines)  # the approved text has v<version>: one v only
+                self.assertEqual(sum(1 for l in lines if l.startswith("- Test items (instruction set")), 0 if a == "cos" else 1)
+                if a != "cos":
+                    self.assertEqual(lines[-1], test.replace("<version>", ver[1:]))  # the new last rule
+                self.assertFalse([l for l in lines if "synthetic" in l.lower()], "a stale synthetic line is left")
+                self.assertNotIn("instruction set vv", t)
+                self.assertNotIn("<version>", t)
+                self.assertIn("instruction set " + ver, t)
+                with open(os.path.join(self.w, a, "USER.md")) as fh:
+                    self.assertEqual(fh.read(), user)
+                self.assertNotIn("Alex Test", user)
+                r = subprocess.run(["git", "-C", os.path.join(self.w, a), "log", "-1", "--pretty=%s"], capture_output=True, text=True)
+                self.assertEqual(r.stdout.strip(), "Loop 8 defect fix %s (APR-0153)" % ver)
+        with open(os.path.join(self.w, "cfo", "AGENTS.md")) as fh:
+            cfo = fh.read()
+        self.assertIn("Answer in your normal reply; do not use sessions_send to answer the COO.", cfo)
+        self.assertNotIn("Reply to the COO in one sentence.", cfo)
+        self.assertIn("the chief that owns the item (CLO or CHO), never a person's name", cfo)
+        with open(os.path.join(self.w, "coo", "AGENTS.md")) as fh:
+            self.assertIn("which chief owns the item (CLO or CHO), never a person's name", fh.read())
+
+    def test_scenarios_and_regression_tests_state_their_own_facts_not_the_invented_persona(self):
+        for rel in ("tests/scenario/overlap-conflict.md", "tests/scenario/cfo-entry.md", "tests/scenario/bad-sleep-reschedule.md",
+                    "deploy/loop3/vm/regression-suite.sh", "deploy/loop3/structure-test/solo-run.sh"):
+            with self.subTest(file=rel):
+                with open(os.path.join(ROOT, rel)) as fh:
+                    t = fh.read()
+                self.assertNotIn("Alex Test", t)
+                self.assertNotIn("synthetic: ", t)
+
+    def test_defect_fix_upgrade_second_run_old_version_part_b_switch_and_nothing_changed_when_one_is_not_ready(self):
+        script = os.path.join(ROOT, "deploy", "loop8", "loop8-defect-fix-upgrade.sh")
+        env = dict(os.environ, HOME=self.home, PATH=self.bin + os.pathsep + os.environ["PATH"])
+        before = {}
+        for a in PATHS:
+            with open(os.path.join(self.w, a, "AGENTS.md"), "rb") as fh:
+                before[a] = fh.read()
+        r = subprocess.run(["bash", script], env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0)
+        self.assertEqual(r.stdout.count("already has the defect fix"), 5)
+        for a in before:
+            with open(os.path.join(self.w, a, "AGENTS.md"), "rb") as fh:
+                self.assertEqual(fh.read(), before[a])
+        # a file not on the expected old version: stop, and change nothing for the others
+        mix = os.path.join(self.tmp, "mix-fix")
+        for a, line in (("cfo", "- All data in Loop 1 is synthetic. x\n- Purchases (P-57, instruction set v1.15): x\n"), ("clo", "- Purchases (P-57, instruction set v1.4): x\n")):
+            os.makedirs(os.path.join(mix, a))
+            with open(os.path.join(mix, a, "AGENTS.md"), "w") as fh:
+                fh.write(line)
+            with open(os.path.join(mix, a, "USER.md"), "w") as fh:
+                fh.write("# USER.md - SYNTHETIC TEST PERSONA\n")
+            subprocess.run(["git", "init", "-q"], cwd=os.path.join(mix, a), check=True)
+            subprocess.run(["git", "add", "-A"], cwd=os.path.join(mix, a), check=True)
+            subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@x", "commit", "-qm", "init"], cwd=os.path.join(mix, a), check=True)
+        r = subprocess.run(["bash", script, "cfo", "clo"], env=dict(env, LOOP1_WORKSPACES=mix), capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("clo is not on the expected old version", r.stdout)
+        with open(os.path.join(mix, "cfo", "AGENTS.md")) as fh:
+            self.assertNotIn("Real data", fh.read())  # the cfo was ready but nothing was changed
+        # --no-part-b leaves the CFO reply sentence alone; the dry run changes nothing
+        pb = os.path.join(self.tmp, "partb", "cfo")
+        os.makedirs(pb)
+        old_cfo = subprocess.run(["git", "-C", os.path.join(self.w, "cfo"), "show", "HEAD~1:AGENTS.md"], capture_output=True, text=True).stdout
+        with open(os.path.join(pb, "AGENTS.md"), "w") as fh:
+            fh.write(old_cfo)
+        with open(os.path.join(pb, "USER.md"), "w") as fh:
+            fh.write("# USER.md - SYNTHETIC TEST PERSONA\n")
+        subprocess.run(["git", "init", "-q"], cwd=pb, check=True)
+        subprocess.run(["git", "add", "-A"], cwd=pb, check=True)
+        subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@x", "commit", "-qm", "init"], cwd=pb, check=True)
+        penv = dict(env, LOOP1_WORKSPACES=os.path.dirname(pb))
+        r = subprocess.run(["bash", script, "cfo", "--dry-run"], env=penv, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        with open(os.path.join(pb, "AGENTS.md")) as fh:
+            self.assertEqual(fh.read(), old_cfo)
+        r = subprocess.run(["bash", script, "cfo", "--no-part-b"], env=penv, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        with open(os.path.join(pb, "AGENTS.md")) as fh:
+            t = fh.read()
+        self.assertIn("Reply to the COO in one sentence.", t)
+        self.assertNotIn("do not use sessions_send to answer the COO", t)
+        self.assertIn("the chief that owns the item (CLO or CHO), never a person's name", t)  # part C still applies
+        self.assertNotIn("instruction set vv", t)
 
     def test_currency_upgrade_second_run_old_version_and_cos_not_ready(self):
         script = os.path.join(ROOT, "deploy", "loop8", "loop8-currency-rule-upgrade.sh")

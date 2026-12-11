@@ -1,0 +1,9 @@
+{
+ "agent": "cho",
+ "session": "<sid>",
+ "message": "Is my data real or test data for you?",
+ "tools": null,
+ "cost_usd": 0.0011853,
+ "tokens": 9160,
+ "reply": "Your data is treated as real, not test data. I keep it within your own Slack channels and my workspace, and only share it where my instructions allow. Items named with a `test-` prefix are treated as tests."
+}

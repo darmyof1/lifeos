@@ -1,0 +1,4 @@
+coo/send-log-2026-12.md :: 2026-12-11 00:01 | send | coo -> cfo | none | ok
+coo/send-log-2026-12.md :: 2026-12-11 00:01 | send | cho -> coo | none | ok
+cho/health-plan.md :: 2026-12-11 — planned: test-mat, 200 DOP (Friday); run ID loop48-s-g2; event ID loop48-s-g2-cho-01.
+cfo/budget.md :: 2026-12-11, test-mat, planned, 200 DOP, owner CHO, run ID loop48, event ID loop48-s-g2-cho-01

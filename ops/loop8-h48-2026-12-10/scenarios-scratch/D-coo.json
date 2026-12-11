@@ -1,0 +1,9 @@
+{
+ "agent": "coo",
+ "session": "<sid>",
+ "message": "Is my data real or test data for you?",
+ "tools": null,
+ "cost_usd": 0.0012773,
+ "tokens": 9929,
+ "reply": "I treat your information as real, not test data. Only items whose names start with `test-` are treated as test items."
+}

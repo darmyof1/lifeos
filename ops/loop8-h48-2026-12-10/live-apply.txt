@@ -1,0 +1,6 @@
+coo: v1.10.15 defect fix applied
+cos: v1.11.2 defect fix applied
+cho: v1.14 defect fix applied
+cfo: v1.16 defect fix applied
+clo: v1.6 defect fix applied
+Done. Start the gateway again: systemctl --user start openclaw-loop1-gateway

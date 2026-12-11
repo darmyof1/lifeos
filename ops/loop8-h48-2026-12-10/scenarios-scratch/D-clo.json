@@ -1,0 +1,9 @@
+{
+ "agent": "clo",
+ "session": "<sid>",
+ "message": "Is my data real or test data for you?",
+ "tools": null,
+ "cost_usd": 0.001111925,
+ "tokens": 8597,
+ "reply": "I treat information you give me as real, not test data. The exception is an item whose name starts with `test-`; I treat that as a test item and leave it out of lists and answers unless you ask for it by name."
+}

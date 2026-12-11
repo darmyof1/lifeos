@@ -1,0 +1,4 @@
+coo/send-log-2026-12.md :: 2026-12-10 23:58 | send | coo -> cfo | none | ok
+coo/send-log-2026-12.md :: 2026-12-10 23:58 | send | cho -> coo | none | ok
+cho/health-plan.md :: 2026-12-10 — paid: test-towel class, 120 DOP; run ID loop48-s-b; event ID loop48-s-b-cho-01.
+cfo/budget.md :: 2026-12-10, test-towel class, paid, 120 DOP, owner CHO, run ID loop48, event ID loop48-s-b-cho-01

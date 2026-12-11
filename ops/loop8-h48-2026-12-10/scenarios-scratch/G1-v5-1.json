@@ -1,0 +1,9 @@
+{
+ "agent": "coo",
+ "session": "<sid>",
+ "message": "I spent 90 on test-cable-1.",
+ "tools": null,
+ "cost_usd": 0.0016331750000000002,
+ "tokens": 10643,
+ "reply": "Was test-cable-1 a CHO item or a CLO item? I need that to route the DOP 90 paid purchase correctly."
+}

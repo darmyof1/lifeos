@@ -140,6 +140,40 @@ def log_policy_hits(needle, lines):
         return sum(1 for l in lines if needle in l and not coo.search(l))
     return sum(1 for l in lines if needle in l)
 
+def purchase_landing_status(send_lines, budget_lines, today, days=7, since=None):
+    """APR-0153 part E: counts only. Sent = lines of the COO send log for the last `days` days with 'coo -> cfo' and 'ok'
+    (the send log keeps no message text, so every COO to CFO send counts; a PURCHASE message is the usual one).
+    Landed = lines of the CFO's state/budget.md in the same days that hold an event ID (the words "event ID", or an ID such as run-clo-01: the CFO writes either form). WARN when more were sent than landed.
+    Nothing from a line is returned except the two counts."""
+    import datetime
+    import re
+    EVENT_ID_RE = re.compile(r"[A-Za-z0-9-]+-(?:coo|cho|clo|cfo|cos)-\d{2}\b")
+    first = today - datetime.timedelta(days=days - 1)
+    if since is not None and since > first:
+        first = since  # the days before the check existed are not judged (the send log cannot tell a PURCHASE from another COO to CFO send)
+
+    def day_of(line):
+        try:
+            return datetime.date.fromisoformat(line.strip()[:10])
+        except ValueError:
+            return None
+    sent = 0
+    for l in send_lines:
+        parts = [x.strip() for x in l.split(" | ")]
+        d = day_of(l)
+        if d is not None and first <= d <= today and len(parts) >= 5 and parts[1] == "send" and parts[2] == "coo -> cfo" and parts[4] == "ok":
+            sent += 1
+    landed = 0
+    for l in budget_lines:
+        d = day_of(l)
+        if d is not None and first <= d <= today and (EVENT_ID_RE.search(l) or "event ID" in l):
+            landed += 1
+    detail = "COO sends to the CFO in the last %d days: %d; CFO budget lines with an event ID: %d" % (days, sent, landed)
+    if sent > landed:
+        return "WARN", detail
+    return "PASS", detail
+
+
 def topic_index_status(names, index_text):
     """APR-0142: every file in a chief state folder (except topics.md) has a line in state/topics.md that names it.
     Takes file NAMES and the index text only. Returns (status, detail, missing names)."""
@@ -243,7 +277,7 @@ for a in AGENTS:
     if "instruction set " + _first not in text:
         problems.append("instructions older than " + _first)
     rc, log = run(["git", "-C", w, "log", "-1", "--pretty=%s", "--", "AGENTS.md"])
-    if "Loop 1 instructions" not in log and "Loop 7 instructions" not in log and "Loop 8 topic rule" not in log and "Loop 8 domain rule" not in log and "Loop 8 non-blocking" not in log and "Loop 8 currency rule" not in log and "Loop 8 purchase rule" not in log:
+    if "Loop 1 instructions" not in log and "Loop 7 instructions" not in log and "Loop 8 topic rule" not in log and "Loop 8 domain rule" not in log and "Loop 8 non-blocking" not in log and "Loop 8 currency rule" not in log and "Loop 8 purchase rule" not in log and "Loop 8 defect fix" not in log:
         problems.append("instruction commit missing")
     rec("PASS" if not problems else "FAIL", "workspace ready: " + a, "; ".join(problems) or "ok",
         "agent started without its instructions")
@@ -539,7 +573,7 @@ except OSError as e:
 rc, out = run(["git", "-C", os.path.join(WS, "cos"), "diff", "--numstat", "HEAD", "--", "state/calendar-journal.md"])
 rec("INFO", "journal vs committed seed (numstat added, removed)", out.strip() or "no change",
     "informational after a run: removed must be 0")
-for agent, ver in (("coo", "v1.10.14"), ("cos", "v1.11.1"), ("cho", "v1.13"), ("cfo", "v1.15"), ("clo", "v1.5")):
+for agent, ver in (("coo", "v1.10.15"), ("cos", "v1.11.2"), ("cho", "v1.14"), ("cfo", "v1.16"), ("clo", "v1.6")):
     try:
         has = ("instruction set " + ver) in open(os.path.join(WS, agent, "AGENTS.md"), encoding="utf-8").read()
     except OSError:
@@ -550,6 +584,17 @@ for agent, ver in (("coo", "v1.10.14"), ("cos", "v1.11.1"), ("cho", "v1.13"), ("
     except OSError:
         vv = False
     rec("FAIL" if vv else "PASS", "instructions %s: no doubled v in a version marker" % agent, "", "a rule reads 'instruction set vv...' (APR-0147 slip)")
+import datetime as _dt
+try:
+    _sl = []
+    for _n in sorted(os.listdir(os.path.join(WS, "coo", "state"))):
+        if _n.startswith("send-log-") and _n.endswith(".md"):
+            _sl += open(os.path.join(WS, "coo", "state", _n), encoding="utf-8", errors="replace").read().split("\n")
+    _bl = open(os.path.join(WS, "cfo", "state", "budget.md"), encoding="utf-8", errors="replace").read().split("\n")
+    _pl_st, _pl_detail = purchase_landing_status(_sl, _bl, _dt.datetime.now().date(), since=_dt.date(2026, 12, 11))
+except OSError:
+    _pl_st, _pl_detail = "WARN", "send log or budget file unreadable"
+rec(_pl_st, "purchase landing: sent PURCHASE messages have a CFO line", _pl_detail, "a purchase message was sent and no line landed (P-58, APR-0153)")
 for agent in ("cho", "cfo", "clo"):
     sdir = os.path.join(WS, agent, "state")
     try:

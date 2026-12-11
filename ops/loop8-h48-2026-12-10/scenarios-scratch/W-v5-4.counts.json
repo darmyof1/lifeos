@@ -1,0 +1,15 @@
+{
+ "sends_by_pair": {
+  "coo -> cfo ok": 1,
+  "clo -> coo ok": 2,
+  "coo -> clo ok": 2
+ },
+ "lines_added_per_file": {
+  "coo/send-log-2026-12.md": 5,
+  "cfo/budget.md": 1,
+  "clo/lifestyle.md": 1
+ },
+ "files_with_changed_older_lines": [],
+ "new_lines": 7,
+ "new_lines_with_test": 2
+}

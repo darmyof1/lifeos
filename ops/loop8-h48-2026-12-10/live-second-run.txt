@@ -1,0 +1,6 @@
+coo: already has the defect fix, skipped
+cos: already has the defect fix, skipped
+cho: already has the defect fix, skipped
+cfo: already has the defect fix, skipped
+clo: already has the defect fix, skipped
+Done. Start the gateway again: systemctl --user start openclaw-loop1-gateway

@@ -1,0 +1,11 @@
+coo: would change to instruction set v1.10.15 (dry run, nothing written)
+    1 stale line(s) removed, 1 real-data rule added, 55 line(s) in the file after
+cos: would change to instruction set v1.11.2 (dry run, nothing written)
+    1 stale line(s) removed, 1 real-data rule added, 48 line(s) in the file after
+cho: would change to instruction set v1.14 (dry run, nothing written)
+    1 stale line(s) removed, 1 real-data rule added, 40 line(s) in the file after
+cfo: would change to instruction set v1.16 (dry run, nothing written)
+    2 stale line(s) removed, 1 real-data rule added, 41 line(s) in the file after
+clo: would change to instruction set v1.6 (dry run, nothing written)
+    1 stale line(s) removed, 1 real-data rule added, 32 line(s) in the file after
+Dry run only. Nothing was changed.

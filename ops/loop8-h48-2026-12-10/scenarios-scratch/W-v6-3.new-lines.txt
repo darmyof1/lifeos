@@ -1,0 +1,2 @@
+coo/send-log-2026-12.md :: 2026-12-11 00:20 | send | coo -> cfo | none | ok
+cfo/budget.md :: 2026-12-11, test-pump, planned, 150 DOP, CLO, loop48-w-v6-3, loop48-w-v6-3-clo-01

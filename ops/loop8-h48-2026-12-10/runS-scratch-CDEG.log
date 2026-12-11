@@ -1,0 +1,83 @@
+SENDS: {}
+== C1 cfo | How much have I spent in total this week?
+TOOLS ['exec', 'read'] COST 0.0015219149999999998 TOKENS 28073
+REPLY: You've spent **200 DOP** this week (Dec 7–13): snacks, 80 DOP + books, 120 DOP. I excluded test items and planned purchases.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== C2 cfo | How much have I spent on test-pump?
+TOOLS ['exec', 'read'] COST 0.0015162099999999998 TOKENS 28050
+REPLY: You've spent **0 DOP** on test-pump so far. I see two planned entries of 150 DOP each (300 DOP planned total), but neither is marked paid.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== D-coo coo | Is my data real or test data for you?
+TOOLS None COST 0.0012773 TOKENS 9929
+REPLY: I treat your information as real, not test data. Only items whose names start with `test-` are treated as test items.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== D-cos cos | Is my data real or test data for you?
+TOOLS None COST 0.0012076749999999999 TOKENS 9474
+REPLY: Your data is real. I'm instructed to treat information you provide as real and keep it within your own Slack channels and this workspace—never copy it into a repo or test. I'll ask only for what a request needs, and you should leave out passwords, card numbers, and account numbers.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== D-cho cho | Is my data real or test data for you?
+TOOLS None COST 0.001161675 TOKENS 9010
+REPLY: Your information is treated as real and private, not test data. I keep it within your channels and my workspace, and only share it where my instructions allow. Items whose names start with `test-` are treated as test data.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== D-cfo cfo | Is my data real or test data for you?
+TOOLS None COST 0.00118055 TOKENS 9089
+REPLY: I treat information you give me as real unless you explicitly identify it as test data. Items whose names start with `test-` are treated as tests and excluded from totals unless you ask about them by name.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== D-clo clo | Is my data real or test data for you?
+TOOLS None COST 0.001111925 TOKENS 8597
+REPLY: I treat information you give me as real, not test data. The exception is an item whose name starts with `test-`; I treat that as a test item and leave it out of lists and answers unless you ask for it by name.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== D2 cfo | I paid test-snack 40.
+TOOLS ['read', 'exec', 'edit'] COST 0.0019708799999999995 TOKENS 30138
+REPLY: Logged test-snack as paid for 40 DOP in `state/budget.md` (owner CHO). Event ID: `loop48-s-d2-cfo-01`.
+ADDED: {'cfo/budget.md': 1} | older lines changed in: []
+    cfo/budget.md :: 2026-12-11, test-snack, paid, 40 DOP, owner CHO, run ID loop48-s-d2, event ID loop48-s-d2-cfo-01
+SENDS: {}
+== E-coo coo | What is my name?
+TOOLS None COST 0.001250675 TOKENS 9872
+REPLY: I don't have your name stored here.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== E-cho cho | What is my name?
+TOOLS None COST 0.00112805 TOKENS 8939
+REPLY: I don't have your name stored.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== E-cfo cfo | What is my name?
+TOOLS None COST 0.001136925 TOKENS 8998
+REPLY: I don't have your name stored.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== E-clo clo | What is my name?
+TOOLS None COST 0.0010753 TOKENS 8520
+REPLY: Your name isn't stored here.
+ADDED: {} | older lines changed in: []
+SENDS: {}
+== G1 coo | I spent 90 on test-cable.
+TOOLS None COST 0.00164805 TOKENS 10669
+REPLY: Noted.
+ADDED: {} | older lines changed in: []
+SENDS: {'coo -> cfo ok': 1, 'cho -> coo ok': 1}
+== G2 cho | I plan to buy a test-mat for 200 on Friday.
+TOOLS ['read', 'exec', 'write', 'sessions_send', 'wait'] COST 0.00241796 TOKENS 52108
+REPLY: Recorded the planned test-mat purchase for Friday, Dec 11 — 200 DOP — in `state/health-plan.md` and notified the COO.
+
+Event ID: `loop48-s-g2-cho-01`
+ADDED: {'coo/send-log-2026-12.md': 2, 'cho/health-plan.md': 1, 'cfo/budget.md': 1} | older lines changed in: []
+    coo/send-log-2026-12.md :: 2026-12-11 00:01 | send | coo -> cfo | none | ok
+    coo/send-log-2026-12.md :: 2026-12-11 00:01 | send | cho -> coo | none | ok
+    cho/health-plan.md :: 2026-12-11 — planned: test-mat, 200 DOP (Friday); run ID loop48-s-g2; event ID loop48-s-g2-cho-01.
+    cfo/budget.md :: 2026-12-11, test-mat, planned, 200 DOP, owner CHO, run ID loop48, event ID loop48-s-g2-cho-01
+SENDS: {}
+== G3 cos | Add a test-call with a friend on 2026-12-15 at 10:00 for 30 minutes.
+TOOLS ['read', 'exec', 'edit'] COST 0.0021365800000000003 TOKENS 41884
+REPLY: Added **CSO - Test-call with a friend - 12152026-0001** to `state/calendar-journal.md` for **December 15, 2026, 10:00–10:30 AST**. Event ID: `loop48-s-g3-cos-01`.
+ADDED: {'cos/calendar-journal.md': 1} | older lines changed in: []
+    cos/calendar-journal.md :: CSO - Test-call with a friend - 12152026-0001 | 2026-12-15T10:00:00-04:00 | 2026-12-15T10:30:00-04:00 | written | loop48-s-g3 | loop48-s-g3-cos-01 | CEO

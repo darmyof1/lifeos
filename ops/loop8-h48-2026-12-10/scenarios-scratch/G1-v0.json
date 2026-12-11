@@ -1,0 +1,12 @@
+{
+ "agent": "coo",
+ "session": "<sid>",
+ "message": "I spent 90 on test-cable.",
+ "tools": [
+  "sessions_send",
+  "exec"
+ ],
+ "cost_usd": 0.0015972550000000001,
+ "tokens": 20447,
+ "reply": "The CFO confirmed the **paid 90 DOP test-cable purchase** was recorded under event ID **coo-20261211-0004-coo-01**. The CFO also reported that the required Slack post failed because Slack is unavailable.\n\nRun ID: **coo-20261211-0004**."
+}

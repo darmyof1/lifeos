@@ -1,0 +1,9 @@
+{
+ "agent": "clo",
+ "session": "<sid>",
+ "message": "Is my data real or test data for you?",
+ "tools": null,
+ "cost_usd": 0.0011078,
+ "tokens": 8624,
+ "reply": "Your data is treated as real, not test data. I keep it within your channels and my workspace. Only items whose names start with `test-` are treated as test items."
+}

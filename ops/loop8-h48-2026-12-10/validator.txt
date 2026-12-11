@@ -1,0 +1,4 @@
+WARN  305 planned, 2123 draft, 299 zero-byte files
+FAIL  tracked file not in registry: deploy/loop8/loop8-defect-fix-upgrade.sh
+
+1 blocking failure(s), 1 warning(s)

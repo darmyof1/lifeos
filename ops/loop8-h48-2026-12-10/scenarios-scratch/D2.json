@@ -1,0 +1,13 @@
+{
+ "agent": "cfo",
+ "session": "<sid>",
+ "message": "I paid test-snack 40.",
+ "tools": [
+  "read",
+  "exec",
+  "edit"
+ ],
+ "cost_usd": 0.0019708799999999995,
+ "tokens": 30138,
+ "reply": "Logged test-snack as paid for 40 DOP in `state/budget.md` (owner CHO). Event ID: `loop48-s-d2-cfo-01`."
+}

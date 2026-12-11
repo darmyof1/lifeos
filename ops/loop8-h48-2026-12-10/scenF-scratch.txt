@@ -1,0 +1,2 @@
+scratch as it is now: PASS COO sends to the CFO in the last 7 days: 4; CFO budget lines with an event ID: 6
+scratch plus 20 synthetic COO sends that have no CFO line: WARN COO sends to the CFO in the last 7 days: 24; CFO budget lines with an event ID: 6

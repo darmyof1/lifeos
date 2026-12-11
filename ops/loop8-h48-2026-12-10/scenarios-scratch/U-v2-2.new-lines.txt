@@ -1,0 +1,2 @@
+coo/send-log-2026-12.md :: 2026-12-10 23:53 | send | coo -> cfo | none | ok
+cfo/budget.md :: 2026-12-10, test-pump, planned, 150 DOP, CLO, run ID: loop48-u-v2-2, event ID: loop48-u-v2-2-clo-01

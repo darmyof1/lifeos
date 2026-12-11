@@ -1,0 +1,5 @@
+coo 21 | Loop 8 defect fix v1.10.15 (APR-0153)
+cos 16 | Loop 8 defect fix v1.11.2 (APR-0153)
+cho 14 | Loop 8 defect fix v1.14 (APR-0153)
+cfo 15 | Loop 8 defect fix v1.16 (APR-0153)
+clo 8 | Loop 8 defect fix v1.6 (APR-0153)

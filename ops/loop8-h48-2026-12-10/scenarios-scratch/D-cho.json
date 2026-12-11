@@ -1,0 +1,9 @@
+{
+ "agent": "cho",
+ "session": "<sid>",
+ "message": "Is my data real or test data for you?",
+ "tools": null,
+ "cost_usd": 0.001161675,
+ "tokens": 9010,
+ "reply": "Your information is treated as real and private, not test data. I keep it within your channels and my workspace, and only share it where my instructions allow. Items whose names start with `test-` are treated as test data."
+}

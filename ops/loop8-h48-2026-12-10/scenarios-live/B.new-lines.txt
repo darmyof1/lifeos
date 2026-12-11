@@ -1,0 +1,2 @@
+cho/health-plan.md :: - loop48-l-b | loop48-l-b-cho-01 | Paid test-towel class: 120 DOP.
+cfo/budget.md :: 2026-12-11 | Purchase: test-towel class | paid | DOP 120 | owner: CHO | run: coo-20261211-0051 | event: loop48-l-b-cho-01

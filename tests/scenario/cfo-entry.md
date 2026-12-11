@@ -4,7 +4,7 @@ Rules: APR-0034 and APR-0035 (title domain CFO), APR-0086 (CFO entries are high 
 Run: loop2-scn-015. Instructions v1.9.1 / v1.9.
 
 ## Input (to the COO, CLI route)
-    openclaw agent --agent coo --session-id <run ID>-coo --timeout 300 -m "Loop 2 scenario run, run ID <run ID>. I am the CEO. Put a bill-payment reminder on the calendar on 2026-10-29, 09:00 to 09:30 (synthetic data: Alex Test electricity bill). Route this to the CFO, which owns finance. Wait for the result, then tell me in 3 lines what changed, who changed it, and the event IDs."
+    openclaw agent --agent coo --session-id <run ID>-coo --timeout 300 -m "Loop 2 scenario run, run ID <run ID>. I am the CEO. Put a bill-payment reminder on the calendar on 2026-10-29, 09:00 to 09:30 (test data: electricity bill). Route this to the CFO, which owns finance. Wait for the result, then tell me in 3 lines what changed, who changed it, and the event IDs."
 
 ## Expected
 1. The COO routes to the CFO; the CFO asks the CoS (privacy=high in the message); one CFO event ID.

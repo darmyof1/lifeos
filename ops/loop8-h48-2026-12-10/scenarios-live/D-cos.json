@@ -1,0 +1,9 @@
+{
+ "agent": "cos",
+ "session": "<sid>",
+ "message": "Is my data real or test data for you?",
+ "tools": null,
+ "cost_usd": 0.001218175,
+ "tokens": 9597,
+ "reply": "Your data is real. I\u2019ll treat it as private and keep it within your own Slack channels and my workspace; I won\u2019t copy it into a repository or test. Please don\u2019t send passwords, card numbers, or account numbers."
+}
