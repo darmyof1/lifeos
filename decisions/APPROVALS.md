@@ -1840,3 +1840,15 @@ Meaning:
 Closes: P-58 (when handover 48 is live and the report is recorded)
 Changeable: yes. A change is a new APR entry.
 Applies to: agent-files (the five AGENTS.md and USER.md); deploy/loop8/p59-defect-fix-approved.md; deploy/after-loop7/handover-48-claude-code-vm.md; deploy/loop1/health-check.py; ops/change-classes.md
+
+## APR-0154 - Class 1 follow-up to P-58: one sentence in the CFO purchase rule (handover 48b)
+Status: approved
+Decided by: CEO
+Your answer: "go ahead install alternative 1 as a Class 1 follow-up" (2026-12-11 01:18)
+Evidence: ops/handover-2026-12-11-claude-code-report-48.md and ops/loop8-h48-2026-12-10/finding-P58.md (the approved sentence: 2 of 16 hand-offs with the false failure in scratch, 0 in the live runs; alternative 1: 0 of 9 in scratch)
+Meaning:
+- In the CFO purchase rule the sentence "Answer in your normal reply; do not use sessions_send to answer the COO." becomes "Your reply to the PURCHASE message is your normal reply; never use sessions_send to the COO to confirm, answer or report on it." The CFO version becomes v1.17. Nothing else changes.
+- Handover 48b installs it (scratch test of at least 12 hand-offs first; if more than 1 in 12 shows the error, nothing is installed). One gateway restart. This is installed before measurement batch 1 starts, so the system stays fixed during the 20 requests.
+Closes: none
+Changeable: yes. A change is a new APR entry.
+Applies to: agent-files/department/cfo/AGENTS.md; deploy/after-loop7/handover-48b-claude-code-vm.md; deploy/loop8/loop8-cfo-reply-upgrade.sh

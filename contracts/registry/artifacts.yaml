@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_by": "fix-212.sh",
+  "generated_by": "fix-213.sh",
   "note": "Generated from the tracked tree. No entry is approved here. Approvals live in decisions/APPROVALS.md.",
   "artifacts": [
     {
@@ -917,6 +917,10 @@
     },
     {
       "path": "deploy/after-loop7/handover-48-claude-code-vm.md",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/after-loop7/handover-48b-claude-code-vm.md",
       "status": "draft"
     },
     {
@@ -7650,6 +7654,10 @@
     {
       "path": "ops/maintenance-schedule.md",
       "status": "planned"
+    },
+    {
+      "path": "ops/measurement-batch-1.md",
+      "status": "draft"
     },
     {
       "path": "ops/model-update.md",
