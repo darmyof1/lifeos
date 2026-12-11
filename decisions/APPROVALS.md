@@ -1825,3 +1825,18 @@ Meaning:
 Closes: none
 Changeable: yes. A change is a new APR entry.
 Applies to: scripts/gcal/gcal_sync.py, tests/unit/test_gcal_reconcile_flags.py, guides/calendar-sync-job.md; deploy/after-loop7/handover-47-claude-code-vm.md (part 2, live)
+
+## APR-0153 - Fix the known defects before the next measurement (P-59, handover 48); the three change classes
+Status: approved
+Decided by: CEO
+Your answer: "1. Replace the invented persona in all five USER.md files with a neutral file (recommended); 2. leave them and rely on the rule yes; 3. yes; 4. yes; 5. yes" (2026-12-10 23:18), to the five choices of deploy/loop8/defect-fix-draft.md
+Evidence: deploy/loop8/p59-defect-fix-approved.md (exact wording); three outside reviews of 2026-12-10; ops/handover-2026-12-09-claude-code-report-46.md (P-58); ops/real-request-log.md
+Meaning:
+- Handover 48 installs, in the COO, CoS, CHO, CFO and CLO files: one "real data" rule that replaces the stale "synthetic" lines (APR-0052); a neutral USER.md in all five; the owner wording of the purchase rules (the owning chief, never a person's name); the P-58 candidate wording in the CFO purchase rule (found and tested in scratch first; if it does not work, the CEO is asked once more before it goes live); a test-items rule in the COO, CHO, CFO and CLO files; and the purchase landing check in the health check (counts only). Versions: COO v1.10.15, CoS v1.11.2, CHO v1.14, CFO v1.16, CLO v1.6. One gateway restart. No config, allow-list, plugin, crontab or push job change.
+- Old test lines in the real files stay as they are (append-only); the test-items rule keeps them out of totals and answers.
+- The three change classes of ops/change-classes.md are adopted from the next change on.
+- Handover 49 (a scratch-only experiment: one main agent that calls the specialists and gets their results back, compared with today's peer messages) is approved in principle and is written after handover 48 is live; it makes no live change and no architecture decision.
+- The freeze holds: no new topics and no new rules except fixes until the next 20 real requests (at least 8 across agents, scored on checked state) are scored after handover 48 is live.
+Closes: P-58 (when handover 48 is live and the report is recorded)
+Changeable: yes. A change is a new APR entry.
+Applies to: agent-files (the five AGENTS.md and USER.md); deploy/loop8/p59-defect-fix-approved.md; deploy/after-loop7/handover-48-claude-code-vm.md; deploy/loop1/health-check.py; ops/change-classes.md

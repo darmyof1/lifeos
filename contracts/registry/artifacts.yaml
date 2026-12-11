@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_by": "fix-210.sh",
+  "generated_by": "fix-211.sh",
   "note": "Generated from the tracked tree. No entry is approved here. Approvals live in decisions/APPROVALS.md.",
   "artifacts": [
     {
@@ -916,6 +916,10 @@
       "status": "draft"
     },
     {
+      "path": "deploy/after-loop7/handover-48-claude-code-vm.md",
+      "status": "draft"
+    },
+    {
       "path": "deploy/after-loop7/health-coo-warn-approved.md",
       "status": "draft"
     },
@@ -1516,6 +1520,10 @@
       "status": "draft"
     },
     {
+      "path": "deploy/loop8/p59-defect-fix-approved.md",
+      "status": "draft"
+    },
+    {
       "path": "deploy/loop8/topic-rule-approved.md",
       "status": "draft"
     },
@@ -1681,6 +1689,10 @@
     },
     {
       "path": "ops/cfo-send-list-diff-2026-10-26.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/change-classes.md",
       "status": "draft"
     },
     {
