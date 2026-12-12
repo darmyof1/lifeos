@@ -1,0 +1,5 @@
+coo/send-log-2026-12.md :: 2026-12-11 21:48 | send | coo -> cfo | none | ok
+coo/send-log-2026-12.md :: 2026-12-11 21:48 | send | clo -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-11 21:48 | send | clo -> coo | none | ok
+cfo/budget.md :: 2026-12-11, test-lamp3, paid, 73 DOP, CLO, run ID loop48b-bq3, event ID loop48b-bq3-clo-01
+clo/lifestyle.md :: 2026-12-11 | paid purchase: test-lamp3 | 73 DOP | run ID loop48b-bq3 | event ID loop48b-bq3-clo-01

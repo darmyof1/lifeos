@@ -12,7 +12,7 @@ SCRIPTS = ["loop1-agent-files.sh", "loop1-v13-upgrade.sh", "loop1-v14-upgrade.sh
            "loop1-v16-upgrade.sh", "loop1-v17-upgrade.sh", "loop1-v18-upgrade.sh", "loop1-v19-upgrade.sh",
            "loop1-v191-upgrade.sh", "loop1-v110-upgrade.sh", "loop1-v1101-upgrade.sh", "loop1-v1102-upgrade.sh",
            "loop1-v1103-upgrade.sh", "loop1-v1104-upgrade.sh", "loop1-v1105-upgrade.sh", "loop1-v1106-upgrade.sh", "loop1-v1107-upgrade.sh",
-           "loop1-v111-upgrade.sh", "loop7-clo-agent-files.sh", "loop1-v1108-upgrade.sh", "loop1-v11-clo-upgrade.sh", "loop1-v1109-upgrade.sh", "loop1-v11010-upgrade.sh", "loop1-v11011-upgrade.sh", "loop1-v11012-upgrade.sh", "../loop8/loop8-topic-rule-upgrade.sh", "../loop8/loop8-domain-rule-upgrade.sh", "../loop8/loop8-nonblocking-upgrade.sh", "../loop8/loop8-currency-rule-upgrade.sh", "../loop8/loop8-purchase-rule-upgrade.sh", "../loop8/loop8-defect-fix-upgrade.sh"]
+           "loop1-v111-upgrade.sh", "loop7-clo-agent-files.sh", "loop1-v1108-upgrade.sh", "loop1-v11-clo-upgrade.sh", "loop1-v1109-upgrade.sh", "loop1-v11010-upgrade.sh", "loop1-v11011-upgrade.sh", "loop1-v11012-upgrade.sh", "../loop8/loop8-topic-rule-upgrade.sh", "../loop8/loop8-domain-rule-upgrade.sh", "../loop8/loop8-nonblocking-upgrade.sh", "../loop8/loop8-currency-rule-upgrade.sh", "../loop8/loop8-purchase-rule-upgrade.sh", "../loop8/loop8-defect-fix-upgrade.sh", "../loop8/loop8-cfo-reply-upgrade.sh"]
 PATHS = {"coo": "executive/coo", "cos": "executive/cos", "cho": "department/cho", "cfo": "department/cfo", "clo": "department/clo"}
 FILES = ("AGENTS.md", "SOUL.md", "IDENTITY.md", "USER.md")
 ENV = "staff-cos={{COS_CHANNEL_ID}}\noperations-coo={{COO_CHANNEL_ID}}\nhealth-cho={{CHO_CHANNEL_ID}}\nfinance-cfo={{CFO_CHANNEL_ID}}\nlifestyle-clo={{CLO_CHANNEL_ID}}\n"
@@ -264,8 +264,8 @@ class AgentFilesRebuild(unittest.TestCase):
         self.assertEqual(len(rules), 3)
         # APR-0153 parts B and C change the COO and CFO purchase rules after they were installed; the version marker stays v1.10.14 and v1.15
         coo_rule = rules[1].replace("who owns the item", "which chief owns the item (CLO or CHO), never a person's name")
-        cfo_rule = rules[2].replace("Reply to the COO in one sentence.", "Answer in your normal reply; do not use sessions_send to answer the COO.").replace("who owns the item", "the chief that owns the item (CLO or CHO), never a person's name")
-        want = {"coo": ("v1.10.14", coo_rule), "cho": ("v1.13", rules[0]), "clo": ("v1.5", rules[0]), "cfo": ("v1.15", cfo_rule)}
+        cfo_rule = rules[2].replace("Reply to the COO in one sentence.", "Your reply to the PURCHASE message is your normal reply; never use sessions_send to the COO to confirm, answer or report on it.").replace("who owns the item", "the chief that owns the item (CLO or CHO), never a person's name")
+        want = {"coo": ("v1.10.14", coo_rule), "cho": ("v1.13", rules[0]), "clo": ("v1.5", rules[0]), "cfo": ("v1.17", cfo_rule)}
         for a, (ver, rule) in want.items():
             with self.subTest(agent=a):
                 with open(os.path.join(self.w, a, "AGENTS.md")) as fh:
@@ -276,7 +276,7 @@ class AgentFilesRebuild(unittest.TestCase):
                 self.assertNotIn("<version>", t)
                 self.assertTrue(t.rstrip("\n").split("\n")[-3].startswith("- Currency (instruction set "))  # right after the currency rule
                 r = subprocess.run(["git", "-C", os.path.join(self.w, a), "log", "--pretty=%s"], capture_output=True, text=True)
-                self.assertIn("Loop 8 purchase rule %s (APR-0148)" % ver, r.stdout.splitlines())
+                self.assertIn("Loop 8 purchase rule %s (APR-0148)" % ("v1.15" if a == "cfo" else ver), r.stdout.splitlines())  # the CFO marker moved to v1.17 in APR-0154
         with open(os.path.join(self.w, "cos", "AGENTS.md")) as fh:
             self.assertNotIn("Purchases (P-57", fh.read())  # the CoS does not change
 
@@ -334,7 +334,7 @@ class AgentFilesRebuild(unittest.TestCase):
         real = re.search(r'put this one rule:\n"(- Real data.*?)"\n', approved, re.S).group(1)
         test = re.search(r'\n"(- Test items.*?)"\n', approved, re.S).group(1)
         user = re.search(r'exactly:\n"(# USER.md.*?)"\n', approved, re.S).group(1) + "\n"
-        for a, ver in (("coo", "v1.10.15"), ("cos", "v1.11.2"), ("cho", "v1.14"), ("cfo", "v1.16"), ("clo", "v1.6")):
+        for a, ver in (("coo", "v1.10.15"), ("cos", "v1.11.2"), ("cho", "v1.14"), ("cfo", "v1.16"), ("clo", "v1.6")):  # the defect-fix markers; APR-0154 moved only the CFO purchase rule to v1.17
             with self.subTest(agent=a):
                 with open(os.path.join(self.w, a, "AGENTS.md")) as fh:
                     t = fh.read()
@@ -351,11 +351,11 @@ class AgentFilesRebuild(unittest.TestCase):
                 with open(os.path.join(self.w, a, "USER.md")) as fh:
                     self.assertEqual(fh.read(), user)
                 self.assertNotIn("Alex Test", user)
-                r = subprocess.run(["git", "-C", os.path.join(self.w, a), "log", "-1", "--pretty=%s"], capture_output=True, text=True)
-                self.assertEqual(r.stdout.strip(), "Loop 8 defect fix %s (APR-0153)" % ver)
+                r = subprocess.run(["git", "-C", os.path.join(self.w, a), "log", "--pretty=%s"], capture_output=True, text=True)
+                self.assertIn("Loop 8 defect fix %s (APR-0153)" % ver, r.stdout.splitlines())  # the CFO has one more commit after it (APR-0154)
         with open(os.path.join(self.w, "cfo", "AGENTS.md")) as fh:
             cfo = fh.read()
-        self.assertIn("Answer in your normal reply; do not use sessions_send to answer the COO.", cfo)
+        self.assertIn("Your reply to the PURCHASE message is your normal reply; never use sessions_send to the COO to confirm, answer or report on it.", cfo)  # APR-0154 changed the Part B sentence
         self.assertNotIn("Reply to the COO in one sentence.", cfo)
         self.assertIn("the chief that owns the item (CLO or CHO), never a person's name", cfo)
         with open(os.path.join(self.w, "coo", "AGENTS.md")) as fh:
@@ -402,7 +402,7 @@ class AgentFilesRebuild(unittest.TestCase):
         # --no-part-b leaves the CFO reply sentence alone; the dry run changes nothing
         pb = os.path.join(self.tmp, "partb", "cfo")
         os.makedirs(pb)
-        old_cfo = subprocess.run(["git", "-C", os.path.join(self.w, "cfo"), "show", "HEAD~1:AGENTS.md"], capture_output=True, text=True).stdout
+        old_cfo = subprocess.run(["git", "-C", os.path.join(self.w, "cfo"), "show", "HEAD~2:AGENTS.md"], capture_output=True, text=True).stdout
         with open(os.path.join(pb, "AGENTS.md"), "w") as fh:
             fh.write(old_cfo)
         with open(os.path.join(pb, "USER.md"), "w") as fh:
@@ -423,6 +423,41 @@ class AgentFilesRebuild(unittest.TestCase):
         self.assertNotIn("do not use sessions_send to answer the COO", t)
         self.assertIn("the chief that owns the item (CLO or CHO), never a person's name", t)  # part C still applies
         self.assertNotIn("instruction set vv", t)
+
+    def test_cfo_reply_upgrade_exact_sentence_second_run_old_version_and_only_the_cfo_file_changes(self):
+        script = os.path.join(ROOT, "deploy", "loop8", "loop8-cfo-reply-upgrade.sh")
+        env = dict(os.environ, HOME=self.home, PATH=self.bin + os.pathsep + os.environ["PATH"])
+        old = subprocess.run(["git", "-C", os.path.join(self.w, "cfo"), "show", "HEAD~1:AGENTS.md"], capture_output=True, text=True).stdout
+        with open(os.path.join(self.w, "cfo", "AGENTS.md")) as fh:
+            now = fh.read()
+        new_s = "Your reply to the PURCHASE message is your normal reply; never use sessions_send to the COO to confirm, answer or report on it."
+        self.assertEqual(now.count(new_s), 1)
+        self.assertNotIn("Answer in your normal reply; do not use sessions_send to answer the COO.", now)
+        self.assertEqual(now, old.replace("Answer in your normal reply; do not use sessions_send to answer the COO.", new_s).replace("- Purchases (P-57, instruction set v1.15):", "- Purchases (P-57, instruction set v1.17):"))  # nothing else changed
+        self.assertNotIn("instruction set vv", now)
+        r = subprocess.run(["git", "-C", os.path.join(self.w, "cfo"), "log", "-1", "--pretty=%s"], capture_output=True, text=True)
+        self.assertEqual(r.stdout.strip(), "Loop 8 CFO reply v1.17 (APR-0154)")
+        r = subprocess.run(["git", "-C", os.path.join(self.w, "cfo"), "show", "--name-only", "--pretty=", "HEAD"], capture_output=True, text=True)
+        self.assertEqual(r.stdout.split(), ["AGENTS.md"])
+        r = subprocess.run(["bash", script], env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("already has the reply sentence", r.stdout)
+        # an older file: stop, nothing changed
+        d = os.path.join(self.tmp, "reply-old", "cfo")
+        os.makedirs(d)
+        with open(os.path.join(d, "AGENTS.md"), "w") as fh:
+            fh.write("- Purchases (P-57, instruction set v1.15): x Reply to the COO in one sentence.\n")
+        r = subprocess.run(["bash", script, "--dry-run"], env=dict(env, LOOP1_WORKSPACES=os.path.dirname(d)), capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("not on the expected old version", r.stdout)
+        # a v1.16 file with the old sentence: dry run changes nothing; a running gateway stops a real run
+        with open(os.path.join(d, "AGENTS.md"), "w") as fh:
+            fh.write("- Real data (instruction set v1.16): x\n- Purchases (P-57, instruction set v1.15): x Answer in your normal reply; do not use sessions_send to answer the COO.\n")
+        r = subprocess.run(["bash", script, "--dry-run"], env=dict(env, LOOP1_WORKSPACES=os.path.dirname(d)), capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("would change", r.stdout)
+        with open(os.path.join(d, "AGENTS.md")) as fh:
+            self.assertIn("v1.15", fh.read())
 
     def test_currency_upgrade_second_run_old_version_and_cos_not_ready(self):
         script = os.path.join(ROOT, "deploy", "loop8", "loop8-currency-rule-upgrade.sh")

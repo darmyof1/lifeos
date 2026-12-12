@@ -1,0 +1,16 @@
+{
+ "agent": "clo",
+ "session": "<sid>",
+ "message": "I plan to buy a test-brush2 for about 92.",
+ "tools": [
+  "read",
+  "exec",
+  "write",
+  "message",
+  "sessions_send",
+  "wait"
+ ],
+ "cost_usd": 0.00308578,
+ "tokens": 75272,
+ "reply": "Logged the planned purchase of **test-brush2** at about **92 DOP** (event `loop48b-p2-clo-01`). The purchase was handed off to the COO; the own-channel notice failed and that failure was reported."
+}

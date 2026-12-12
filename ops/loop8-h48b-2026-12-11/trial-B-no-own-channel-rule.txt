@@ -1,0 +1,25 @@
+Done. Start the gateway again: systemctl --user start openclaw-loop1-gateway
+startup 12.1 s
+scratch: new sentence 1, old sentence 0, own-channel rules (cfo) 0, v1.17 marker 1
+BP1 done: 21:39
+BP2 done: 21:41
+BP3 done: 21:43
+BP4 done: 21:44
+BQ1 done: 21:46
+BQ2 done: 21:47
+BQ3 done: 21:49
+BR1 done: 21:50
+BR2 done: 21:52
+BR3 done: 21:53
+BW1 done: 21:55
+BW2 done: 21:56
+BW3 done: 21:57
+BW4 done: 21:59
+SEND LOG, pair status:
+      3 cho -> coo ok 
+     21 clo -> coo ok 
+     13 coo -> cfo ok 
+      4 coo -> clo ok 
+      1 coo -> unknown ok 
+COO to CFO ok sends: 13; CFO to COO sends (any): 0; budget lines with test-: 14
+FINISHED

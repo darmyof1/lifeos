@@ -1,0 +1,1 @@
+Slack probe: 5 of 5 connected and works (counts only)

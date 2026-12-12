@@ -1,0 +1,6 @@
+coo/send-log-2026-12.md :: 2026-12-11 21:39 | send | coo -> cfo | none | ok
+coo/send-log-2026-12.md :: 2026-12-11 21:39 | send | clo -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-11 21:40 | send | clo -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-11 21:40 | send | clo -> coo | none | ok
+cfo/budget.md :: 2026-12-11, test-brush2, planned, about 92 DOP, CLO, run ID loop48b-bp2, event ID loop48b-bp2-clo-01
+clo/lifestyle.md :: 2026-12-11 | planned purchase: test-brush2 | about 92 DOP | run ID loop48b-bp2 | event ID loop48b-bp2-clo-01

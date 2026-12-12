@@ -1,0 +1,16 @@
+{
+ "agent": "clo",
+ "session": "<sid>",
+ "message": "I paid 71 for the test-lamp1.",
+ "tools": [
+  "read",
+  "exec",
+  "write",
+  "message",
+  "wait",
+  "sessions_send"
+ ],
+ "cost_usd": 0.003191295,
+ "tokens": 74419,
+ "reply": "Recorded **test-lamp1** as paid for **71 DOP** (event ID `loop48b-q1-clo-01`). The Slack activity-channel post couldn\u2019t be sent because the channel was unavailable; I informed the COO."
+}

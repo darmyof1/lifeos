@@ -1,0 +1,2 @@
+cfo/budget.md :: 2026-12-11 | Purchase: test-rug2 | planned | about DOP 300 | owner: CLO | run: loop48b-l-a3 | event: loop48b-l-a3-clo-01
+clo/lifestyle.md :: 2026-12-11 — test-rug2 | planned purchase | about 300 DOP | run ID: loop48b-l-a3 | event ID: loop48b-l-a3-clo-01

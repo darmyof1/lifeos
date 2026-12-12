@@ -1,0 +1,4 @@
+coo/send-log-2026-12.md :: 2026-12-11 21:51 | send | coo -> cfo | none | ok
+coo/send-log-2026-12.md :: 2026-12-11 21:51 | send | cho -> coo | none | ok
+cho/health-plan.md :: loop48b-br2 | loop48b-br2-cho-01 | paid: test-class2 — 62 DOP
+cfo/budget.md :: 2026-12-11, test-class2, paid, 62 DOP, CHO, run ID loop48b-br2, event ID loop48b-br2-cho-01

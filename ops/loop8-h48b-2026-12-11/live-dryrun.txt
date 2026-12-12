@@ -1,0 +1,2 @@
+cfo: would change the purchase rule to instruction set v1.17 (dry run, nothing written)
+Dry run only. Nothing was changed.

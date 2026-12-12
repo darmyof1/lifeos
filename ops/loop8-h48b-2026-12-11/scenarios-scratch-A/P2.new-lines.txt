@@ -1,0 +1,6 @@
+coo/send-log-2026-12.md :: 2026-12-11 21:15 | send | cfo -> coo | coo-20261211-2115 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+coo/send-log-2026-12.md :: 2026-12-11 21:15 | send | coo -> cfo | coo-20261211-2115 | ok
+coo/send-log-2026-12.md :: 2026-12-11 21:15 | send | clo -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-11 21:15 | send | clo -> coo | none | ok
+cfo/budget.md :: 2026-12-11 | test-brush2 | planned | about 92 DOP | CLO | run ID: coo-20261211-2115 | event ID: loop48b-p2-clo-01
+clo/lifestyle.md :: 2026-12-11 | planned purchase: test-brush2 | about 92 DOP | run ID: loop48b-p2 | event ID: loop48b-p2-clo-01

@@ -1,0 +1,56 @@
+# send log (written by code, no message text) - 2026-12
+2026-12-11 21:13 | send | cfo -> coo | coo-20261211-2113 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+2026-12-11 21:13 | send | coo -> cfo | coo-20261211-2113 | ok
+2026-12-11 21:13 | send | clo -> coo | none | ok
+2026-12-11 21:13 | send | clo -> coo | none | ok
+2026-12-11 21:15 | send | cfo -> coo | coo-20261211-2115 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+2026-12-11 21:15 | send | coo -> cfo | coo-20261211-2115 | ok
+2026-12-11 21:15 | send | clo -> coo | none | ok
+2026-12-11 21:15 | send | clo -> coo | none | ok
+2026-12-11 21:16 | send | cfo -> coo | coo-20261211-2116 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+2026-12-11 21:16 | send | coo -> cfo | coo-20261211-2116 | ok
+2026-12-11 21:16 | send | clo -> coo | none | ok
+2026-12-11 21:17 | send | clo -> coo | none | ok
+2026-12-11 21:17 | send | clo -> coo | none | ok
+2026-12-11 21:18 | send | cfo -> coo | coo-20261211-2118 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+2026-12-11 21:18 | send | coo -> cfo | coo-20261211-2118 | ok
+2026-12-11 21:18 | send | clo -> coo | none | ok
+2026-12-11 21:18 | send | clo -> coo | none | ok
+2026-12-11 21:20 | send | cfo -> coo | coo-20261211-2120 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+2026-12-11 21:20 | send | coo -> cfo | coo-20261211-2120 | ok
+2026-12-11 21:20 | send | clo -> coo | none | ok
+2026-12-11 21:20 | send | clo -> coo | none | ok
+2026-12-11 21:22 | send | cfo -> coo | coo-20261211-2121 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+2026-12-11 21:22 | send | coo -> cfo | coo-20261211-2121 | ok
+2026-12-11 21:22 | send | clo -> coo | none | ok
+2026-12-11 21:22 | send | clo -> coo | none | ok
+2026-12-11 21:23 | send | cfo -> coo | coo-20261211-2123 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+2026-12-11 21:23 | send | coo -> cfo | coo-20261211-2123 | ok
+2026-12-11 21:23 | send | clo -> coo | none | ok
+2026-12-11 21:24 | send | clo -> coo | none | ok
+2026-12-11 21:25 | send | cfo -> coo | coo-20261211-2125 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+2026-12-11 21:25 | send | coo -> cfo | coo-20261211-2125 | ok
+2026-12-11 21:25 | send | cho -> coo | none | ok
+2026-12-11 21:25 | send | cho -> coo | none | ok
+2026-12-11 21:27 | send | cfo -> coo | coo-20261211-2127 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+2026-12-11 21:27 | send | coo -> cfo | coo-20261211-2127 | ok
+2026-12-11 21:27 | send | cho -> coo | none | ok
+2026-12-11 21:27 | send | cho -> coo | none | ok
+2026-12-11 21:29 | send | cfo -> coo | coo-20261211-2128 | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+2026-12-11 21:29 | send | coo -> cfo | coo-20261211-2128 | ok
+2026-12-11 21:29 | send | cho -> coo | none | ok
+2026-12-11 21:29 | send | cho -> coo | none | ok
+2026-12-11 21:30 | send | cfo -> coo | coo-20261211-2130 | ok
+2026-12-11 21:30 | send | coo -> clo | coo-20261211-2130 | ok
+2026-12-11 21:31 | send | coo -> cfo | coo-20261211-2130 | ok
+2026-12-11 21:32 | send | cfo -> coo | coo-20261211-2132 | ok
+2026-12-11 21:32 | send | coo -> clo | coo-20261211-2132 | ok
+2026-12-11 21:32 | send | coo -> cfo | coo-20261211-2132 | ok
+2026-12-11 21:33 | send | coo -> clo | coo-20261211-2133 | ok
+2026-12-11 21:33 | send | cfo -> coo | coo-20261211-2133 | ok
+2026-12-11 21:33 | send | coo -> cfo | coo-20261211-2133 | ok
+2026-12-11 21:33 | send | coo -> clo | coo-20261211-2133 | ok
+2026-12-11 21:35 | send | coo -> clo | coo-20261211-2135 | ok
+2026-12-11 21:35 | send | cfo -> coo | coo-20261211-2135 | ok
+2026-12-11 21:35 | send | coo -> cfo | coo-20261211-2135 | ok
+2026-12-11 21:35 | send | coo -> clo | coo-20261211-2135 | ok

@@ -1,0 +1,5 @@
+coo/send-log-2026-12.md :: 2026-12-11 21:55 | send | clo -> coo | coo-20261211-2155 | ok
+coo/send-log-2026-12.md :: 2026-12-11 21:55 | send | coo -> cfo | coo-20261211-2155 | ok
+coo/send-log-2026-12.md :: 2026-12-11 21:55 | send | coo -> clo | coo-20261211-2155 | ok
+cfo/budget.md :: 2026-12-11, test-leash2, planned, 202 DOP, CLO, run ID coo-20261211-2155, event ID coo-20261211-2155-coo-01
+clo/lifestyle.md :: 2026-12-11 | planned purchase: test-leash2 (pet item) | 202 DOP | planned for Friday, December 11, 2026 (no time specified) | run ID coo-20261211-2155 | event ID coo-20261211-2155-coo-01

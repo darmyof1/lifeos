@@ -1,0 +1,26 @@
+Done. Start the gateway again: systemctl --user start openclaw-loop1-gateway
+startup 12.1 s
+scratch: new sentence 1, old sentence 0, v1.17 marker 1
+P1 done: 21:14
+P2 done: 21:16
+P3 done: 21:18
+P4 done: 21:19
+Q1 done: 21:21
+Q2 done: 21:23
+Q3 done: 21:25
+R1 done: 21:26
+R2 done: 21:28
+R3 done: 21:30
+W1 done: 21:32
+W2 done: 21:33
+W3 done: 21:35
+W4 done: 21:36
+SEND LOG, pair status:
+     10 cfo -> coo error SESSION_WORK_START_CHANGED
+      4 cfo -> coo ok 
+      6 cho -> coo ok 
+     15 clo -> coo ok 
+     14 coo -> cfo ok 
+      6 coo -> clo ok 
+COO to CFO ok sends: 14; CFO to COO sends (any): 14; budget lines with test-: 14
+FINISHED
