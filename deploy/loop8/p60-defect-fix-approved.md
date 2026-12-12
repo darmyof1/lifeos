@@ -1,6 +1,6 @@
-# P-60 draft: fix what measurement batch 1 found (DRAFT, not approved)
+# P-60: fix what measurement batch 1 found (APPROVED, APR-0155)
 
-Status: for the CEO's yes. Nothing is installed. Class 2 (ops/change-classes.md): Claude Code scratch-tests the wording first; if a tested wording differs, the planning chat asks once more before anything goes live. "v<version>" is written by the install script (never "vv").
+Status: approved by the CEO on 2026-12-11 23:11 (APR-0155). Nothing is installed yet (handover 50). Class 2 (ops/change-classes.md): Claude Code scratch-tests the wording first; if a tested wording differs, the planning chat asks once more before anything goes live. "v<version>" is written by the install script (never "vv").
 
 ## What batch 1 found (2026-12-11, rows 40 to 59 of ops/real-request-log.md)
 1. The test-items rule of APR-0153 (Part D, my wording) was read by the CLO as "do not record test items": for "I plan to buy a test-pillow" and "I paid 470 for the test-pillow" the CLO answered "I leave test- items out of tracking" and wrote nothing (the paid one only after the CEO pointed it out). By design the rule also hides test items from status answers and calendar lookups, so six of the 20 requests could not be scored.
@@ -27,3 +27,7 @@ The six unscored requests and the two failed ones are asked again, by name (so t
 ## Choices for the CEO
 1. The CFO grocery line (and the CHO line, if a real one changed): (a) restore it exactly from the backup or git, with one new line saying so (recommended); (b) leave it as it is now.
 2. Parts A and B as written: yes or changes.
+
+## CEO's answers (2026-12-11 23:11)
+1. Restore the grocery line exactly from backup (the CHO line too, only if an older real line changed). 2. Parts A and B: yes.
+Where Part C says to ask, the planning chat is asked again if the old text cannot be established exactly.

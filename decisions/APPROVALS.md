@@ -1852,3 +1852,18 @@ Meaning:
 Closes: none
 Changeable: yes. A change is a new APR entry.
 Applies to: agent-files/department/cfo/AGENTS.md; deploy/after-loop7/handover-48b-claude-code-vm.md; deploy/loop8/loop8-cfo-reply-upgrade.sh
+
+## APR-0155 - P-60: test-items wording, CFO grocery line, repair of two older lines (handover 50)
+Status: approved
+Decided by: CEO
+Your answer: "1. done 2. restore it exactly from backup as recommended 3. yes yes" (2026-12-11 23:11), to the choices of deploy/loop8/p60-defect-fix-draft.md
+Evidence: ops/real-request-log.md rows 40 to 59; deploy/loop8/p60-defect-fix-approved.md (exact wording); ops/measurement-batch-1.md
+Meaning:
+- The Test items rule in the COO, CHO, CFO and CLO becomes: record a test- item like any other when the CEO tells you about it; leave it out of totals, lists and answers unless the CEO asks for test items by name; never edit or delete it. Versions COO v1.10.16, CHO v1.15, CFO v1.18, CLO v1.7.
+- CFO file line 5: a grocery budget change is a NEW appended line; the old line is never edited.
+- Claude Code restores the CFO weekly grocery line to its exact text before 2026-12-11 22:41 (from git history or a backup) and appends one line saying so; it checks what changed in the CHO workout tracker at 22:37 and restores an older real line only if one changed. If the old text cannot be established exactly, it stops and asks.
+- Scratch tests (at least 14 runs) come first. If 2 or more fail, or an old line is edited, nothing is installed and the CEO is asked. One gateway restart.
+- Batch 1b (the six unscored requests and the failed one, with the test item named) follows once handover 50 is live. Handover 49 waits for it. The freeze on new topics holds.
+Closes: none
+Changeable: yes. A change is a new APR entry.
+Applies to: agent-files (COO, CHO, CFO, CLO AGENTS.md); deploy/loop8/p60-defect-fix-approved.md; deploy/after-loop7/handover-50-claude-code-vm.md; deploy/loop1/health-check.py
