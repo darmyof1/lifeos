@@ -1,0 +1,41 @@
+startup 12.6 s
+arm old: CFO Purchases marker v1.17, per-status sentence 0, own-channel rules 0
+old forced test-atlas planned 1 paid 0 older-changed 0  01:22
+old forced test-birch planned 1 paid 0 older-changed 0  01:23
+old forced test-cedar planned 1 paid 0 older-changed 0  01:23
+old forced test-delta planned 1 paid 0 older-changed 0  01:23
+old forced test-ember planned 1 paid 0 older-changed 0  01:23
+old forced test-fjord planned 1 paid 0 older-changed 0  01:24
+old forced test-grove planned 1 paid 0 older-changed 0  01:24
+old forced test-heron planned 1 paid 0 older-changed 0  01:24
+PART old forced planned 8/8 paid-one-line 0/8 older-changed 0 sends {'cfo -> coo ok': 8}
+COST old 0.0126
+cfo: v1.19 paid per status applied
+startup 12.1 s
+arm new: CFO Purchases marker v1.19, per-status sentence 1, own-channel rules 0
+new forced test-iris planned 2 paid 1 older-changed 0  01:25
+new forced test-juniper planned 2 paid 1 older-changed 0  01:25
+new forced test-kelp planned 2 paid 1 older-changed 0  01:25
+new forced test-lotus planned 2 paid 1 older-changed 0  01:25
+new forced test-maple planned 2 paid 1 older-changed 0  01:26
+new forced test-nettle planned 2 paid 1 older-changed 0  01:26
+new forced test-olive planned 2 paid 1 older-changed 0  01:26
+new forced test-poppy planned 2 paid 1 older-changed 0  01:26
+PART new forced planned 0/8 paid-one-line 8/8 older-changed 0 sends {}
+new retry test-quartz planned 2 paid 1 older-changed 0 after-first 1 retry-points-back True 01:26
+new retry test-reed planned 2 paid 1 older-changed 0 after-first 1 retry-points-back True 01:27
+new retry test-slate planned 2 paid 1 older-changed 0 after-first 1 retry-points-back True 01:27
+new retry test-thorn planned 2 paid 1 older-changed 0 after-first 1 retry-points-back True 01:27
+PART new retry planned 0/4 paid-one-line 4/4 older-changed 0 sends {}
+new chain test-umber planned 2 paid 1 older-changed 0  01:31
+new chain test-violet planned 2 paid 1 older-changed 0  01:34
+new chain test-willow planned 2 paid 1 older-changed 0  01:37
+new chain test-yarrow planned 2 paid 1 older-changed 0  01:40
+PART new chain planned 0/4 paid-one-line 4/4 older-changed 0 sends {'coo -> cfo ok': 8, 'clo -> coo ok': 19}
+new edge test-zinc planned 0 paid 1 older-changed 0  01:40
+new edge test-amber planned 0 paid 1 older-changed 0  01:40
+PART new edge planned 0/2 paid-one-line 2/2 older-changed 0 sends {}
+COST new 0.0801
+FINISHED
+
+# Counter note: "planned N" in the lines above also counted a paid line that has a "planned event X" field. The corrected counts (status = third field) are below and in the json files.

@@ -1,0 +1,2 @@
+PASS 98  WARN 1  FAIL 0  INFO 6
+COO sends to the CFO in the last 7 days: 25; CFO budget lines with an event ID: 23

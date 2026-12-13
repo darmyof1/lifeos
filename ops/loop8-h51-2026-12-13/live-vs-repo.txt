@@ -1,0 +1,2 @@
+differing lines live vs repo: 1
+of them lines with a channel placeholder in the repo: 1

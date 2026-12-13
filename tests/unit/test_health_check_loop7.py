@@ -93,7 +93,7 @@ class CloKnown(unittest.TestCase):
                        'for a in ("cho", "cos", "cfo", "clo")})',
                        'expected_slack = ["default", "cho", "cos", "cfo", "clo"]',
                        '("coo", "v1.10.16")',
-                       '("cfo", "v1.18"), ("clo", "v1.7")',
+                       '("cfo", "v1.19"), ("clo", "v1.7")',
                        '"clo": "department/clo"',
                        '"CLO": "lifestyle-clo"'):
             self.assertIn(needle, self.src)
@@ -191,7 +191,7 @@ class TopicIndex(unittest.TestCase):
         with open(HC) as fh:
             src = fh.read()
         self.assertIn('"Loop 8 purchase rule" not in log', src)
-        self.assertIn('("coo", "v1.10.16"), ("cos", "v1.11.2"), ("cho", "v1.15"), ("cfo", "v1.18"), ("clo", "v1.7")', src)
+        self.assertIn('("coo", "v1.10.16"), ("cos", "v1.11.2"), ("cho", "v1.15"), ("cfo", "v1.19"), ("clo", "v1.7")', src)
         self.assertIn('"instruction set vv" in open(', src)  # the doubled-v check (the slip of handover 45)
         self.assertIn("no doubled v in a version marker", src)
         with open(os.path.join(ROOT, "deploy", "loop8", "loop8-purchase-rule-upgrade.sh")) as fh:
@@ -200,7 +200,7 @@ class TopicIndex(unittest.TestCase):
     def test_version_lines_for_the_three_chiefs(self):
         with open(HC) as fh:
             src = fh.read()
-        self.assertIn('("cho", "v1.15"), ("cfo", "v1.18"), ("clo", "v1.7")', src)
+        self.assertIn('("cho", "v1.15"), ("cfo", "v1.19"), ("clo", "v1.7")', src)
         self.assertIn('("coo", "v1.10.16")', src)
 
 
@@ -230,6 +230,12 @@ class DefectFixHealthCheck(unittest.TestCase):
             self.assertIn('"Loop 8 P-60 wording" not in log', fh.read())
         with open(os.path.join(ROOT, "deploy", "loop8", "loop8-p60-upgrade.sh")) as fh:
             self.assertIn('"Loop 8 P-60 wording (APR-0155)"', fh.read())
+
+    def test_cfo_paid_commit_message_counts(self):
+        with open(HC) as fh:
+            self.assertIn('"Loop 8 CFO paid per status" not in log', fh.read())
+        with open(os.path.join(ROOT, "deploy", "loop8", "loop8-cfo-paid-upgrade.sh")) as fh:
+            self.assertIn('"Loop 8 CFO paid per status v1.19 (APR-0156)"', fh.read())
 
     def sends(self, n, status="ok", pair="coo -> cfo", day="2026-12-10"):
         return ["%s 12:00 | send | %s | none | %s" % (day, pair, status) for _ in range(n)]

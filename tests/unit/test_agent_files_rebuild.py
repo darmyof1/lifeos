@@ -12,7 +12,7 @@ SCRIPTS = ["loop1-agent-files.sh", "loop1-v13-upgrade.sh", "loop1-v14-upgrade.sh
            "loop1-v16-upgrade.sh", "loop1-v17-upgrade.sh", "loop1-v18-upgrade.sh", "loop1-v19-upgrade.sh",
            "loop1-v191-upgrade.sh", "loop1-v110-upgrade.sh", "loop1-v1101-upgrade.sh", "loop1-v1102-upgrade.sh",
            "loop1-v1103-upgrade.sh", "loop1-v1104-upgrade.sh", "loop1-v1105-upgrade.sh", "loop1-v1106-upgrade.sh", "loop1-v1107-upgrade.sh",
-           "loop1-v111-upgrade.sh", "loop7-clo-agent-files.sh", "loop1-v1108-upgrade.sh", "loop1-v11-clo-upgrade.sh", "loop1-v1109-upgrade.sh", "loop1-v11010-upgrade.sh", "loop1-v11011-upgrade.sh", "loop1-v11012-upgrade.sh", "../loop8/loop8-topic-rule-upgrade.sh", "../loop8/loop8-domain-rule-upgrade.sh", "../loop8/loop8-nonblocking-upgrade.sh", "../loop8/loop8-currency-rule-upgrade.sh", "../loop8/loop8-purchase-rule-upgrade.sh", "../loop8/loop8-defect-fix-upgrade.sh", "../loop8/loop8-cfo-reply-upgrade.sh", "../loop8/loop8-p60-upgrade.sh"]
+           "loop1-v111-upgrade.sh", "loop7-clo-agent-files.sh", "loop1-v1108-upgrade.sh", "loop1-v11-clo-upgrade.sh", "loop1-v1109-upgrade.sh", "loop1-v11010-upgrade.sh", "loop1-v11011-upgrade.sh", "loop1-v11012-upgrade.sh", "../loop8/loop8-topic-rule-upgrade.sh", "../loop8/loop8-domain-rule-upgrade.sh", "../loop8/loop8-nonblocking-upgrade.sh", "../loop8/loop8-currency-rule-upgrade.sh", "../loop8/loop8-purchase-rule-upgrade.sh", "../loop8/loop8-defect-fix-upgrade.sh", "../loop8/loop8-cfo-reply-upgrade.sh", "../loop8/loop8-p60-upgrade.sh", "../loop8/loop8-cfo-paid-upgrade.sh"]
 PATHS = {"coo": "executive/coo", "cos": "executive/cos", "cho": "department/cho", "cfo": "department/cfo", "clo": "department/clo"}
 FILES = ("AGENTS.md", "SOUL.md", "IDENTITY.md", "USER.md")
 ENV = "staff-cos={{COS_CHANNEL_ID}}\noperations-coo={{COO_CHANNEL_ID}}\nhealth-cho={{CHO_CHANNEL_ID}}\nfinance-cfo={{CFO_CHANNEL_ID}}\nlifestyle-clo={{CLO_CHANNEL_ID}}\n"
@@ -265,7 +265,8 @@ class AgentFilesRebuild(unittest.TestCase):
         # APR-0153 parts B and C change the COO and CFO purchase rules after they were installed; the version marker stays v1.10.14 and v1.15
         coo_rule = rules[1].replace("who owns the item", "which chief owns the item (CLO or CHO), never a person's name")
         cfo_rule = rules[2].replace("Reply to the COO in one sentence.", "Your reply to the PURCHASE message is your normal reply; never use sessions_send to the COO to confirm, answer or report on it.").replace("who owns the item", "the chief that owns the item (CLO or CHO), never a person's name")
-        want = {"coo": ("v1.10.14", coo_rule), "cho": ("v1.13", rules[0]), "clo": ("v1.5", rules[0]), "cfo": ("v1.17", cfo_rule)}
+        cfo_rule = cfo_rule.replace("When a planned purchase is paid, append a new paid line that names the event ID of the planned line.", "When a planned purchase is paid, append a new paid line that names the event ID of the planned line. The rule that an event ID already handled is not written again counts per event ID and status. A PURCHASE marked paid is new even when its event ID is the one of a planned line you already wrote: append the paid line. Skip a PURCHASE only when a line with the same event ID and the same status already exists, and then reply with the earlier result.")  # APR-0156
+        want = {"coo": ("v1.10.14", coo_rule), "cho": ("v1.13", rules[0]), "clo": ("v1.5", rules[0]), "cfo": ("v1.19", cfo_rule)}
         for a, (ver, rule) in want.items():
             with self.subTest(agent=a):
                 with open(os.path.join(self.w, a, "AGENTS.md")) as fh:
@@ -404,7 +405,9 @@ class AgentFilesRebuild(unittest.TestCase):
         # --no-part-b leaves the CFO reply sentence alone; the dry run changes nothing
         pb = os.path.join(self.tmp, "partb", "cfo")
         os.makedirs(pb)
-        old_cfo = subprocess.run(["git", "-C", os.path.join(self.w, "cfo"), "show", "HEAD~3:AGENTS.md"], capture_output=True, text=True).stdout
+        cfo_git = ["git", "-C", os.path.join(self.w, "cfo")]
+        fix = subprocess.run(cfo_git + ["log", "-1", "--format=%H", "--grep=Loop 8 defect fix"], capture_output=True, text=True).stdout.strip()
+        old_cfo = subprocess.run(cfo_git + ["show", fix + "~1:AGENTS.md"], capture_output=True, text=True).stdout
         with open(os.path.join(pb, "AGENTS.md"), "w") as fh:
             fh.write(old_cfo)
         with open(os.path.join(pb, "USER.md"), "w") as fh:
@@ -441,7 +444,11 @@ class AgentFilesRebuild(unittest.TestCase):
         self.assertNotIn("instruction set vv", now)
         r = subprocess.run(cfo_git + ["show", "--name-only", "--pretty=", rev], capture_output=True, text=True)
         self.assertEqual(r.stdout.split(), ["AGENTS.md"])
-        r = subprocess.run(["bash", script], env=env, capture_output=True, text=True)
+        at_rev = os.path.join(self.tmp, "reply-at-rev", "cfo")  # P-61 (APR-0156) moves the marker on later, so the second run is checked on the file as that script left it
+        os.makedirs(at_rev)
+        with open(os.path.join(at_rev, "AGENTS.md"), "w") as fh:
+            fh.write(now)
+        r = subprocess.run(["bash", script], env=dict(env, LOOP1_WORKSPACES=os.path.dirname(at_rev)), capture_output=True, text=True)
         self.assertEqual(r.returncode, 0)
         self.assertIn("already has the reply sentence", r.stdout)
         # an older file: stop, nothing changed
@@ -510,6 +517,34 @@ class AgentFilesRebuild(unittest.TestCase):
         self.assertIn("would change", r.stdout)
         with open(os.path.join(mix, "cho", "AGENTS.md")) as fh:
             self.assertNotIn("Record it like any other item", fh.read())
+
+    def test_cfo_paid_upgrade_exact_sentence_second_run_old_version_and_only_one_line(self):
+        script = os.path.join(ROOT, "deploy", "loop8", "loop8-cfo-paid-upgrade.sh")
+        env = dict(os.environ, HOME=self.home, PATH=self.bin + os.pathsep + os.environ["PATH"])
+        cfo_git = ["git", "-C", os.path.join(self.w, "cfo")]
+        rev = subprocess.run(cfo_git + ["log", "-1", "--format=%H", "--grep=Loop 8 CFO paid per status v1.19 (APR-0156)"], capture_output=True, text=True).stdout.strip()
+        self.assertTrue(rev)
+        old = subprocess.run(cfo_git + ["show", rev + "~1:AGENTS.md"], capture_output=True, text=True).stdout
+        now = subprocess.run(cfo_git + ["show", rev + ":AGENTS.md"], capture_output=True, text=True).stdout
+        anchor = "When a planned purchase is paid, append a new paid line that names the event ID of the planned line."
+        new_s = "The rule that an event ID already handled is not written again counts per event ID and status. A PURCHASE marked paid is new even when its event ID is the one of a planned line you already wrote: append the paid line. Skip a PURCHASE only when a line with the same event ID and the same status already exists, and then reply with the earlier result."
+        self.assertEqual(now, old.replace(anchor, anchor + " " + new_s).replace("- Purchases (P-57, instruction set v1.17):", "- Purchases (P-57, instruction set v1.19):"))
+        self.assertEqual(now.count(new_s), 1)
+        self.assertNotIn("instruction set vv", now)
+        r = subprocess.run(cfo_git + ["show", "--name-only", "--pretty=", rev], capture_output=True, text=True)
+        self.assertEqual(r.stdout.split(), ["AGENTS.md"])
+        r = subprocess.run(["bash", script], env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("already on v1.19", r.stdout)
+        d = os.path.join(self.tmp, "paid-old", "cfo")
+        os.makedirs(d)
+        with open(os.path.join(d, "AGENTS.md"), "w") as fh:
+            fh.write("- Purchases (P-57, instruction set v1.17): x " + anchor + "\n- Test items (instruction set v1.16): x\n")
+        r = subprocess.run(["bash", script], env=dict(env, LOOP1_WORKSPACES=os.path.dirname(d)), capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("not on the expected old version", r.stdout)
+        with open(os.path.join(d, "AGENTS.md")) as fh:
+            self.assertNotIn("counts per event ID and status", fh.read())
 
     def test_currency_upgrade_second_run_old_version_and_cos_not_ready(self):
         script = os.path.join(ROOT, "deploy", "loop8", "loop8-currency-rule-upgrade.sh")

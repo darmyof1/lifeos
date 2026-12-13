@@ -1,0 +1,48 @@
+{
+ "runs": [
+  {
+   "item": "test-umber",
+   "planned_lines": 1,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-umber | planned | about 80 DOP | CLO | coo-20261213-0128 | loop51-new-chain-1a-clo-01",
+    "2026-12-13 | test-umber | paid | 80 DOP | CLO | planned event loop51-new-chain-1a-clo-01 | coo-20261213-0129 | loop51-new-chain-1b-clo-01"
+   ],
+   "older_lines_changed": []
+  },
+  {
+   "item": "test-violet",
+   "planned_lines": 1,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-violet | planned | about 80 DOP | CLO | coo-20261213-0131 | loop51-new-chain-2a-clo-01",
+    "2026-12-13 | test-violet | paid | 80 DOP | CLO | planned event loop51-new-chain-2a-clo-01 | coo-20261213-0132 | loop51-new-chain-2b-clo-01"
+   ],
+   "older_lines_changed": []
+  },
+  {
+   "item": "test-willow",
+   "planned_lines": 1,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-willow | planned | about 80 DOP | CLO | coo-20261213-0134 | loop51-new-chain-3a-clo-01",
+    "2026-12-13 | test-willow | paid | 80 DOP | CLO | planned event loop51-new-chain-3a-clo-01 | coo-20261213-0135 | loop51-new-chain-3b-clo-01"
+   ],
+   "older_lines_changed": []
+  },
+  {
+   "item": "test-yarrow",
+   "planned_lines": 1,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-yarrow | planned | about 80 DOP | CLO | coo-20261213-0137 | loop51-new-chain-4a-clo-01",
+    "2026-12-13 | test-yarrow | paid | 80 DOP | CLO | planned event loop51-new-chain-4a-clo-01 | coo-20261213-0138 | loop51-new-chain-4a-clo-01"
+   ],
+   "older_lines_changed": []
+  }
+ ],
+ "sends": {
+  "coo -> cfo ok": 8,
+  "clo -> coo ok": 19
+ }
+}

@@ -1,0 +1,2 @@
+cfo/budget.md :: 2026-12-13 | Purchase: test-lamp5 | paid | DOP 80 | owner: CLO | paid update of planned event: loop51-live-lamp5-a-clo-01 | run: loop51-live-lamp5-b | event: loop51-live-lamp5-b-clo-01
+clo/lifestyle.md :: 2026-12-13 — test-lamp5 | paid purchase | 80 DOP | planned purchase event ID: loop51-live-lamp5-a-clo-01 | run ID: loop51-live-lamp5-b | event ID: loop51-live-lamp5-b-clo-01

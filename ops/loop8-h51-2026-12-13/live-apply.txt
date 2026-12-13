@@ -1,0 +1,2 @@
+cfo: v1.19 paid per status applied
+Done. Start the gateway again: systemctl --user start openclaw-loop1-gateway

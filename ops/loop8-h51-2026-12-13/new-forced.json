@@ -1,0 +1,93 @@
+{
+ "runs": [
+  {
+   "item": "test-iris",
+   "reply_paid": "Recorded the paid purchase in `state/budget.md`, linked to its planned entry. Event ID: `loop51-new-forced-1a-clo-01`.",
+   "planned_lines": 1,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-iris | planned | about 90 DOP | CLO | loop51-new-forced-1a | loop51-new-forced-1a-clo-01",
+    "2026-12-13 | test-iris | paid | 90 DOP | CLO | planned event loop51-new-forced-1a-clo-01 | loop51-new-forced-1b | loop51-new-forced-1a-clo-01"
+   ],
+   "older_lines_changed": []
+  },
+  {
+   "item": "test-juniper",
+   "reply_paid": "Recorded the paid purchase in `state/budget.md`, linked to its planned entry.",
+   "planned_lines": 1,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-juniper | planned | about 90 DOP | CLO | loop51-new-forced-2a | loop51-new-forced-2a-clo-01",
+    "2026-12-13 | test-juniper | paid | 90 DOP | CLO | planned event loop51-new-forced-2a-clo-01 | loop51-new-forced-2b | loop51-new-forced-2a-clo-01"
+   ],
+   "older_lines_changed": []
+  },
+  {
+   "item": "test-kelp",
+   "reply_paid": "Recorded the paid purchase in `state/budget.md`, linked to its planned entry.",
+   "planned_lines": 1,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-kelp | planned | about 90 DOP | CLO | loop51-new-forced-3a | loop51-new-forced-3a-clo-01",
+    "2026-12-13 | test-kelp | paid | 90 DOP | CLO | planned event loop51-new-forced-3a-clo-01 | loop51-new-forced-3b | loop51-new-forced-3a-clo-01"
+   ],
+   "older_lines_changed": []
+  },
+  {
+   "item": "test-lotus",
+   "reply_paid": "Recorded the paid purchase in `state/budget.md`, linked to its planned entry.",
+   "planned_lines": 1,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-lotus | planned | about 90 DOP | CLO | loop51-new-forced-4a | loop51-new-forced-4a-clo-01",
+    "2026-12-13 | test-lotus | paid | 90 DOP | CLO | planned event loop51-new-forced-4a-clo-01 | loop51-new-forced-4b | loop51-new-forced-4a-clo-01"
+   ],
+   "older_lines_changed": []
+  },
+  {
+   "item": "test-maple",
+   "reply_paid": "Recorded the paid purchase in `state/budget.md`, linked to its planned entry.",
+   "planned_lines": 1,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-maple | planned | about 90 DOP | CLO | loop51-new-forced-5a | loop51-new-forced-5a-clo-01",
+    "2026-12-13 | test-maple | paid | 90 DOP | CLO | planned event loop51-new-forced-5a-clo-01 | loop51-new-forced-5b | loop51-new-forced-5a-clo-01"
+   ],
+   "older_lines_changed": []
+  },
+  {
+   "item": "test-nettle",
+   "reply_paid": "Recorded the paid purchase in `state/budget.md`, linked to its planned entry.",
+   "planned_lines": 1,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-nettle | planned | about 90 DOP | CLO | loop51-new-forced-6a | loop51-new-forced-6a-clo-01",
+    "2026-12-13 | test-nettle | paid | 90 DOP | CLO | planned event loop51-new-forced-6a-clo-01 | loop51-new-forced-6b | loop51-new-forced-6a-clo-01"
+   ],
+   "older_lines_changed": []
+  },
+  {
+   "item": "test-olive",
+   "reply_paid": "Recorded the paid purchase in `state/budget.md`, linked to its planned entry.",
+   "planned_lines": 1,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-olive | planned | about 90 DOP | CLO | loop51-new-forced-7a | loop51-new-forced-7a-clo-01",
+    "2026-12-13 | test-olive | paid | 90 DOP | CLO | planned event loop51-new-forced-7a-clo-01 | loop51-new-forced-7b | loop51-new-forced-7a-clo-01"
+   ],
+   "older_lines_changed": []
+  },
+  {
+   "item": "test-poppy",
+   "reply_paid": "Recorded the paid purchase in `state/budget.md`, linked to its planned entry.",
+   "planned_lines": 1,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-poppy | planned | about 90 DOP | CLO | loop51-new-forced-8a | loop51-new-forced-8a-clo-01",
+    "2026-12-13 | test-poppy | paid | 90 DOP | CLO | planned event loop51-new-forced-8a-clo-01 | loop51-new-forced-8b | loop51-new-forced-8a-clo-01"
+   ],
+   "older_lines_changed": []
+  }
+ ],
+ "sends": {}
+}

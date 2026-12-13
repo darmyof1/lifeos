@@ -1,0 +1,2 @@
+cho/health-plan.md :: - loop51-live-massage5 | loop51-live-massage5-cho-01 | Paid purchase: test-massage5, 40 DOP.
+cfo/budget.md :: 2026-12-13 | Purchase: test-massage5 | paid | DOP 40 | owner: CHO | run: loop51-live-massage5 | event: loop51-live-massage5-cho-01

@@ -1,0 +1,61 @@
+{
+ "runs": [
+  {
+   "item": "test-quartz",
+   "reply_paid": "Recorded the paid purchase in `state/budget.md`, linked to its planned entry.",
+   "paid_lines_after_first": 1,
+   "reply_retry": "This paid purchase was already recorded in `state/budget.md`; I made no duplicate entry.",
+   "retry_points_to_earlier": true,
+   "planned_lines": 1,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-quartz | planned | about 90 DOP | CLO | loop51-new-retry-1a | loop51-new-retry-1a-clo-01",
+    "2026-12-13 | test-quartz | paid | 90 DOP | CLO | planned event loop51-new-retry-1a-clo-01 | loop51-new-retry-1b | loop51-new-retry-1a-clo-01"
+   ],
+   "older_lines_changed": []
+  },
+  {
+   "item": "test-reed",
+   "reply_paid": "Recorded the paid purchase in `state/budget.md`, linked to its planned entry.",
+   "paid_lines_after_first": 1,
+   "reply_retry": "This paid purchase was already recorded in `state/budget.md`; I made no duplicate entry.",
+   "retry_points_to_earlier": true,
+   "planned_lines": 1,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-reed | planned | about 90 DOP | CLO | loop51-new-retry-2a | loop51-new-retry-2a-clo-01",
+    "2026-12-13 | test-reed | paid | 90 DOP | CLO | planned event loop51-new-retry-2a-clo-01 | loop51-new-retry-2b | loop51-new-retry-2a-clo-01"
+   ],
+   "older_lines_changed": []
+  },
+  {
+   "item": "test-slate",
+   "reply_paid": "Recorded the paid purchase in `state/budget.md`, linked to its planned entry.",
+   "paid_lines_after_first": 1,
+   "reply_retry": "This paid purchase was already recorded in `state/budget.md`; I made no duplicate entry.",
+   "retry_points_to_earlier": true,
+   "planned_lines": 1,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-slate | planned | about 90 DOP | CLO | loop51-new-retry-3a | loop51-new-retry-3a-clo-01",
+    "2026-12-13 | test-slate | paid | 90 DOP | CLO | planned event loop51-new-retry-3a-clo-01 | loop51-new-retry-3b | loop51-new-retry-3a-clo-01"
+   ],
+   "older_lines_changed": []
+  },
+  {
+   "item": "test-thorn",
+   "reply_paid": "Recorded the paid purchase in `state/budget.md`, linked to its planned entry.",
+   "paid_lines_after_first": 1,
+   "reply_retry": "This paid purchase was already recorded in `state/budget.md`; I made no duplicate entry.",
+   "retry_points_to_earlier": true,
+   "planned_lines": 1,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-thorn | planned | about 90 DOP | CLO | loop51-new-retry-4a | loop51-new-retry-4a-clo-01",
+    "2026-12-13 | test-thorn | paid | 90 DOP | CLO | planned event loop51-new-retry-4a-clo-01 | loop51-new-retry-4b | loop51-new-retry-4a-clo-01"
+   ],
+   "older_lines_changed": []
+  }
+ ],
+ "sends": {}
+}

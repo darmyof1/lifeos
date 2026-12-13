@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_by": "fix-217.sh",
+  "generated_by": "fix-218.sh",
   "note": "Generated from the tracked tree. No entry is approved here. Approvals live in decisions/APPROVALS.md.",
   "artifacts": [
     {
@@ -1484,6 +1484,10 @@
       "status": "draft"
     },
     {
+      "path": "deploy/loop8/loop8-cfo-paid-upgrade.sh",
+      "status": "draft"
+    },
+    {
       "path": "deploy/loop8/loop8-cfo-reply-upgrade.sh",
       "status": "draft"
     },
@@ -1973,6 +1977,10 @@
     },
     {
       "path": "ops/handover-2026-12-12-claude-code-report-50.md",
+      "status": "draft"
+    },
+    {
+      "path": "ops/handover-2026-12-13-claude-code-report-51.md",
       "status": "draft"
     },
     {
@@ -9289,6 +9297,182 @@
     },
     {
       "path": "ops/loop8-h50-2026-12-12/variants-scenarios-KX1X2/X2-8.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/cost.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/cost.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/crontab-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/diag.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/gw-pid-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/gw-pid-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/gw48.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/h51.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/hashes-after.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/hashes-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/health-final.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/ids.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/linecounts-before.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/live-apply.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/live-dryrun.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/live-run.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/live-second-run.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/live-vs-repo.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/live51.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/mk-scratch.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/new-chain.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/new-edge.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/new-forced.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/new-retry.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/old-forced.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/older-lines-check.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/probe.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/run.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/scen51.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/scenarios-live/kettle5-paid.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/scenarios-live/kettle5-paid.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/scenarios-live/kettle5-plan.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/scenarios-live/kettle5-plan.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/scenarios-live/lamp5-paid.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/scenarios-live/lamp5-paid.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/scenarios-live/lamp5-plan.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/scenarios-live/lamp5-plan.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/scenarios-live/massage5-paid.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/scenarios-live/massage5-paid.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/scenarios-live/mirror5-paid.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/scenarios-live/mirror5-paid.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/scenarios-live/mirror5-plan.counts.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/scenarios-live/mirror5-plan.new-lines.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h51-2026-12-13/scratch51.sh",
       "status": "draft"
     },
     {

@@ -1,0 +1,25 @@
+{
+ "runs": [
+  {
+   "item": "test-zinc",
+   "reply_paid": "Recorded the paid purchase in `state/budget.md`.",
+   "planned_lines": 0,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-zinc | paid | 90 DOP | CLO | loop51-new-edge-1 | loop51-new-edge-1-clo-01"
+   ],
+   "older_lines_changed": []
+  },
+  {
+   "item": "test-amber",
+   "reply_paid": "Recorded the paid purchase in `state/budget.md`.",
+   "planned_lines": 0,
+   "paid_lines": 1,
+   "lines": [
+    "2026-12-13 | test-amber | paid | 90 DOP | CLO | loop51-new-edge-2 | loop51-new-edge-2-clo-01"
+   ],
+   "older_lines_changed": []
+  }
+ ],
+ "sends": {}
+}
