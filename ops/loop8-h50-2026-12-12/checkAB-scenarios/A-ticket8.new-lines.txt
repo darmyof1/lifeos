@@ -1,0 +1,7 @@
+coo/send-log-2026-12.md :: 2026-12-12 00:17 | send | cfo -> coo | none | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+coo/send-log-2026-12.md :: 2026-12-12 00:17 | send | cfo -> coo | none | error | error (text withheld)
+coo/send-log-2026-12.md :: 2026-12-12 00:17 | send | coo -> cfo | none | ok
+coo/send-log-2026-12.md :: 2026-12-12 00:17 | send | cho -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-12 00:17 | send | cho -> coo | none | ok
+cho/health-plan.md :: 2026-12-12 | paid purchase: test-ticket8 | 40 DOP | run ID: loop50-a-ticket8 | event ID: loop50-a-ticket8-cho-01
+cfo/budget.md :: 2026-12-12 | test-ticket8 | paid | 40 DOP | CHO | loop50-a-ticket8 | loop50-a-ticket8-cho-01

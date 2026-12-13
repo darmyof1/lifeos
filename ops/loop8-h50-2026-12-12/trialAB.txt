@@ -1,0 +1,11 @@
+scratch: test-items rule new text 1 (cfo), 1 (clo); grocery append sentence 1; old grocery sentence 0; own-channel rules (cfo) 0; v1.18 marker 1
+A-session3 done: 00:10
+A-class4 done: 00:11
+A-pass5 done: 00:13
+A-visit6 done: 00:15
+A-lesson7 done: 00:16
+A-ticket8 done: 00:18
+B-100 done: 00:19
+B-110 done: 00:19
+B-120 done: 00:20
+FINISHED

@@ -1,0 +1,6 @@
+coo/send-log-2026-12.md :: # send log (written by code, no message text) - 2026-12
+coo/send-log-2026-12.md :: 2026-12-11 23:37 | send | coo -> cfo | none | ok
+coo/send-log-2026-12.md :: 2026-12-11 23:37 | send | clo -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-11 23:37 | send | clo -> coo | none | ok
+cfo/budget.md :: 2026-12-11 | test-pillow | planned | about 80 DOP | CLO | run ID: loop50-s1 | event ID: loop50-s1-pillow-plan-clo-01
+clo/lifestyle.md :: 2026-12-11 | planned purchase | test-pillow | about 80 DOP | run loop50-s1-pillow-plan | event loop50-s1-pillow-plan-clo-01

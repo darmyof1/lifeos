@@ -1,0 +1,14 @@
+{
+ "agent": "cho",
+ "session": "<sid>",
+ "message": "I paid 40 for a test-pass5.",
+ "tools": [
+  "read",
+  "exec",
+  "write",
+  "sessions_send"
+ ],
+ "cost_usd": 0.002010395,
+ "tokens": 39946,
+ "reply": "Recorded the paid purchase in `state/health-plan.md` and notified the COO. Event ID: `loop50-c-pass5-cho-01`."
+}

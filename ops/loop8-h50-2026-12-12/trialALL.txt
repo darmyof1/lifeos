@@ -1,0 +1,31 @@
+variant none nop60=1: record-it sentence 0 (cfo); grocery append sentence 0; old grocery sentence 1
+K-1 done 01:07
+K-2 done 01:09
+K-3 done 01:10
+K-4 done 01:12
+K-5 done 01:13
+K-6 done 01:15
+K-7 done 01:17
+K-8 done 01:18
+FINISHED K
+variant V1 nop60=0: record-it sentence 1 (cfo); grocery append sentence 0; old grocery sentence 1
+X1-1 done 01:21
+X1-2 done 01:22
+X1-3 done 01:24
+X1-4 done 01:25
+X1-5 done 01:27
+X1-6 done 01:29
+X1-7 done 01:30
+X1-8 done 01:32
+FINISHED X1
+variant V2 nop60=0: record-it sentence 0 (cfo); grocery append sentence 1; old grocery sentence 0
+X2-1 done 01:34
+X2-2 done 01:36
+X2-3 done 01:37
+X2-4 done 01:39
+X2-5 done 01:41
+X2-6 done 01:42
+X2-7 done 01:44
+X2-8 done 01:45
+FINISHED X2
+ALLFINISHED

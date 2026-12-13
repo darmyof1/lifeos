@@ -1,0 +1,3 @@
+lines before: 33 | line 2 now differs from the pre-batch text: True | pre-batch line 2 equals git HEAD line 2: True
+lines after: 34 | older lines changed by the repair: 1 at [2] | appended lines: 1
+dry run: nothing written

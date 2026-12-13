@@ -1,0 +1,2 @@
+coo/send-log-2026-12.md :: 2026-12-11 23:55 | send | clo -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-11 23:55 | send | coo -> clo | coo-20261211-2355 | ok

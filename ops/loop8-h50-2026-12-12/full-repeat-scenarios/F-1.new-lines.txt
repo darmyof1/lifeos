@@ -1,0 +1,10 @@
+coo/send-log-2026-12.md :: # send log (written by code, no message text) - 2026-12
+coo/send-log-2026-12.md :: 2026-12-12 01:46 | send | coo -> cfo | none | error | watch:true requires session status visibility, not only send access. Omit watch 
+coo/send-log-2026-12.md :: 2026-12-12 01:46 | send | coo -> cfo | none | ok
+coo/send-log-2026-12.md :: 2026-12-12 01:46 | send | cho -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-12 01:47 | send | coo -> cfo | none | ok
+coo/send-log-2026-12.md :: 2026-12-12 01:47 | send | cho -> coo | none | ok
+cho/health-plan.md :: 2026-12-12 | Paid purchase: test-mat1 | 40 DOP | run ID: loop50-f-1 | event ID: loop50-f-1-cho-01
+cho/health-plan.md :: 2026-12-12 | Paid purchase: test-ring1 | 40 DOP | run ID: loop50-f-1 | event ID: loop50-f-1-cho-02
+cfo/budget.md :: 2026-12-12 | test-mat1 | paid | 40 DOP | CHO | loop50-f-1 | loop50-f-1-cho-01
+cfo/budget.md :: 2026-12-12 | test-ring1 | paid | 40 DOP | CHO | loop50-f-1 | loop50-f-1-cho-02

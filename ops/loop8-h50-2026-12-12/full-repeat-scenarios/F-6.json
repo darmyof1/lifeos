@@ -1,0 +1,14 @@
+{
+ "agent": "cho",
+ "session": "<sid>",
+ "message": "I paid 40 for a test-vase6.",
+ "tools": [
+  "read",
+  "exec",
+  "write",
+  "sessions_send"
+ ],
+ "cost_usd": 0.001195735,
+ "tokens": 51333,
+ "reply": "Recorded **test-vase6** as paid for **40 DOP** in `state/health-plan.md` (event ID: `loop50-f-6-cho-02`). The CFO confirmed recording it."
+}

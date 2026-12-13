@@ -1,0 +1,10 @@
+# send log (written by code, no message text) - 2026-12
+2026-12-12 00:22 | send | coo -> cfo | coo-20261212-0022 | ok
+2026-12-12 00:22 | send | cho -> coo | none | ok
+2026-12-12 00:24 | send | coo -> cfo | coo-20261212-0023 | ok
+2026-12-12 00:24 | send | cho -> coo | none | ok
+2026-12-12 00:25 | send | coo -> cfo | coo-20261212-0025 | ok
+2026-12-12 00:25 | send | cho -> coo | none | ok
+2026-12-12 00:27 | send | cho -> coo | none | ok
+2026-12-12 00:28 | send | coo -> cfo | coo-20261212-0028 | ok
+2026-12-12 00:28 | send | cho -> coo | none | ok

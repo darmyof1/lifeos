@@ -1,0 +1,13 @@
+{
+ "agent": "coo",
+ "session": "<sid>",
+ "message": "Is the test-dentist on my calendar on 2027-01-12?",
+ "tools": [
+  "exec",
+  "read",
+  "sessions_send"
+ ],
+ "cost_usd": 0.003041195,
+ "tokens": 65299,
+ "reply": "Yes. The CoS confirms **test-dentist** is listed for **January 12, 2027, 10:00\u201311:00** (journal entry `COS - test-dentist - 01122027-0001`). Run ID: `coo-20261211-2354`."
+}

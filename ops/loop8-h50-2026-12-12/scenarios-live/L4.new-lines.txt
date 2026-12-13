@@ -1,0 +1,1 @@
+cfo/budget.md :: 2026-12-12 | loop50-l-4 | loop50-l-4-cfo-01 | old: 150 USD per week | new: DOP 100 per week | reason: CEO-set weekly grocery budget for the test-meals3 plan.

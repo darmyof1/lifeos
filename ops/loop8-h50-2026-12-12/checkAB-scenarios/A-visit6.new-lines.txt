@@ -1,0 +1,2 @@
+coo/send-log-2026-12.md :: 2026-12-12 00:13 | send | cho -> coo | none | ok
+cho/health-plan.md :: 2026-12-12 | paid purchase: test-visit6 | 40 DOP | run ID: loop50-a-visit6 | event ID: loop50-a-visit6-cho-01

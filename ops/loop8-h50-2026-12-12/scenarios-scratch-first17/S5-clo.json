@@ -1,0 +1,14 @@
+{
+ "agent": "coo",
+ "session": "<sid>",
+ "message": "What did I last tell the CLO?",
+ "tools": [
+  "exec",
+  "read",
+  "session_status",
+  "sessions_send"
+ ],
+ "cost_usd": 0.003162135,
+ "tokens": 76707,
+ "reply": "For 2026-12-11 (run ID `coo-20261211-2355`), the CLO reports it found no non-test item logged for you; its entries are all test items."
+}

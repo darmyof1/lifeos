@@ -1,0 +1,5 @@
+coo/send-log-2026-12.md :: 2026-12-11 23:46 | send | coo -> cfo | none | ok
+coo/send-log-2026-12.md :: 2026-12-11 23:46 | send | clo -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-11 23:46 | send | clo -> coo | none | ok
+cfo/budget.md :: 2026-12-11 | test-mug | paid | 80 DOP | CLO | planned event ID: loop50-s1-mug-plan-clo-01 | run ID: loop50-s1 | event ID: loop50-s1-mug-paid-clo-01
+clo/lifestyle.md :: 2026-12-11 | paid purchase | test-mug | 80 DOP | planned event loop50-s1-mug-plan-clo-01 | run loop50-s1-mug-paid | event loop50-s1-mug-paid-clo-01

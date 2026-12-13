@@ -12,7 +12,7 @@ SCRIPTS = ["loop1-agent-files.sh", "loop1-v13-upgrade.sh", "loop1-v14-upgrade.sh
            "loop1-v16-upgrade.sh", "loop1-v17-upgrade.sh", "loop1-v18-upgrade.sh", "loop1-v19-upgrade.sh",
            "loop1-v191-upgrade.sh", "loop1-v110-upgrade.sh", "loop1-v1101-upgrade.sh", "loop1-v1102-upgrade.sh",
            "loop1-v1103-upgrade.sh", "loop1-v1104-upgrade.sh", "loop1-v1105-upgrade.sh", "loop1-v1106-upgrade.sh", "loop1-v1107-upgrade.sh",
-           "loop1-v111-upgrade.sh", "loop7-clo-agent-files.sh", "loop1-v1108-upgrade.sh", "loop1-v11-clo-upgrade.sh", "loop1-v1109-upgrade.sh", "loop1-v11010-upgrade.sh", "loop1-v11011-upgrade.sh", "loop1-v11012-upgrade.sh", "../loop8/loop8-topic-rule-upgrade.sh", "../loop8/loop8-domain-rule-upgrade.sh", "../loop8/loop8-nonblocking-upgrade.sh", "../loop8/loop8-currency-rule-upgrade.sh", "../loop8/loop8-purchase-rule-upgrade.sh", "../loop8/loop8-defect-fix-upgrade.sh", "../loop8/loop8-cfo-reply-upgrade.sh"]
+           "loop1-v111-upgrade.sh", "loop7-clo-agent-files.sh", "loop1-v1108-upgrade.sh", "loop1-v11-clo-upgrade.sh", "loop1-v1109-upgrade.sh", "loop1-v11010-upgrade.sh", "loop1-v11011-upgrade.sh", "loop1-v11012-upgrade.sh", "../loop8/loop8-topic-rule-upgrade.sh", "../loop8/loop8-domain-rule-upgrade.sh", "../loop8/loop8-nonblocking-upgrade.sh", "../loop8/loop8-currency-rule-upgrade.sh", "../loop8/loop8-purchase-rule-upgrade.sh", "../loop8/loop8-defect-fix-upgrade.sh", "../loop8/loop8-cfo-reply-upgrade.sh", "../loop8/loop8-p60-upgrade.sh"]
 PATHS = {"coo": "executive/coo", "cos": "executive/cos", "cho": "department/cho", "cfo": "department/cfo", "clo": "department/clo"}
 FILES = ("AGENTS.md", "SOUL.md", "IDENTITY.md", "USER.md")
 ENV = "staff-cos={{COS_CHANNEL_ID}}\noperations-coo={{COO_CHANNEL_ID}}\nhealth-cho={{CHO_CHANNEL_ID}}\nfinance-cfo={{CFO_CHANNEL_ID}}\nlifestyle-clo={{CLO_CHANNEL_ID}}\n"
@@ -67,7 +67,7 @@ class AgentFilesRebuild(unittest.TestCase):
         with open(os.path.join(clo, "state", "lifestyle.md")) as fh:
             self.assertEqual(len(fh.read().strip().splitlines()), 1)
         r = subprocess.run(["git", "-C", clo, "log", "--oneline"], capture_output=True, text=True)
-        self.assertEqual(len(r.stdout.strip().splitlines()), 7)  # created at v1.0, v1.1 (APR-0128), topic rule v1.2 (APR-0142), domain rule v1.3 (APR-0144), currency rule v1.4 (APR-0147), purchase rule v1.5 (APR-0148), defect fix v1.6 (APR-0153)
+        self.assertEqual(len(r.stdout.strip().splitlines()), 8)  # P-60 wording (APR-0155) is the 8th; created at v1.0, v1.1 (APR-0128), topic rule v1.2 (APR-0142), domain rule v1.3 (APR-0144), currency rule v1.4 (APR-0147), purchase rule v1.5 (APR-0148), defect fix v1.6 (APR-0153)
 
     def test_cfo_is_on_v111_and_may_send_to_the_cos(self):
         with open(os.path.join(self.w, "cfo", "AGENTS.md")) as fh:
@@ -334,7 +334,7 @@ class AgentFilesRebuild(unittest.TestCase):
         real = re.search(r'put this one rule:\n"(- Real data.*?)"\n', approved, re.S).group(1)
         test = re.search(r'\n"(- Test items.*?)"\n', approved, re.S).group(1)
         user = re.search(r'exactly:\n"(# USER.md.*?)"\n', approved, re.S).group(1) + "\n"
-        for a, ver in (("coo", "v1.10.15"), ("cos", "v1.11.2"), ("cho", "v1.14"), ("cfo", "v1.16"), ("clo", "v1.6")):  # the defect-fix markers; APR-0154 moved only the CFO purchase rule to v1.17
+        for a, ver in (("coo", "v1.10.15"), ("cos", "v1.11.2"), ("cho", "v1.14"), ("cfo", "v1.16"), ("clo", "v1.6")):  # the defect-fix markers (real data rule); the Test items rule is rewritten by P-60 below; APR-0154 moved only the CFO purchase rule to v1.17
             with self.subTest(agent=a):
                 with open(os.path.join(self.w, a, "AGENTS.md")) as fh:
                     t = fh.read()
@@ -343,11 +343,13 @@ class AgentFilesRebuild(unittest.TestCase):
                 self.assertIn(real.replace("<version>", ver[1:]), lines)  # the approved text has v<version>: one v only
                 self.assertEqual(sum(1 for l in lines if l.startswith("- Test items (instruction set")), 0 if a == "cos" else 1)
                 if a != "cos":
-                    self.assertEqual(lines[-1], test.replace("<version>", ver[1:]))  # the new last rule
+                    newv = {"coo": "1.10.16", "cho": "1.15", "cfo": "1.18", "clo": "1.7"}[a]
+                    p60 = test.replace("<version>", newv).replace("Leave it out of every total", "Record it like any other item when the CEO tells you about it. Leave it out of every total")  # APR-0155 Part A
+                    self.assertEqual(lines[-1], p60)  # the last rule
                 self.assertFalse([l for l in lines if "synthetic" in l.lower()], "a stale synthetic line is left")
                 self.assertNotIn("instruction set vv", t)
                 self.assertNotIn("<version>", t)
-                self.assertIn("instruction set " + ver, t)
+                self.assertIn("instruction set " + ver, t)  # the real data rule keeps its marker
                 with open(os.path.join(self.w, a, "USER.md")) as fh:
                     self.assertEqual(fh.read(), user)
                 self.assertNotIn("Alex Test", user)
@@ -402,7 +404,7 @@ class AgentFilesRebuild(unittest.TestCase):
         # --no-part-b leaves the CFO reply sentence alone; the dry run changes nothing
         pb = os.path.join(self.tmp, "partb", "cfo")
         os.makedirs(pb)
-        old_cfo = subprocess.run(["git", "-C", os.path.join(self.w, "cfo"), "show", "HEAD~2:AGENTS.md"], capture_output=True, text=True).stdout
+        old_cfo = subprocess.run(["git", "-C", os.path.join(self.w, "cfo"), "show", "HEAD~3:AGENTS.md"], capture_output=True, text=True).stdout
         with open(os.path.join(pb, "AGENTS.md"), "w") as fh:
             fh.write(old_cfo)
         with open(os.path.join(pb, "USER.md"), "w") as fh:
@@ -427,17 +429,17 @@ class AgentFilesRebuild(unittest.TestCase):
     def test_cfo_reply_upgrade_exact_sentence_second_run_old_version_and_only_the_cfo_file_changes(self):
         script = os.path.join(ROOT, "deploy", "loop8", "loop8-cfo-reply-upgrade.sh")
         env = dict(os.environ, HOME=self.home, PATH=self.bin + os.pathsep + os.environ["PATH"])
-        old = subprocess.run(["git", "-C", os.path.join(self.w, "cfo"), "show", "HEAD~1:AGENTS.md"], capture_output=True, text=True).stdout
-        with open(os.path.join(self.w, "cfo", "AGENTS.md")) as fh:
-            now = fh.read()
+        cfo_git = ["git", "-C", os.path.join(self.w, "cfo")]
+        rev = subprocess.run(cfo_git + ["log", "-1", "--format=%H", "--grep=Loop 8 CFO reply v1.17 (APR-0154)"], capture_output=True, text=True).stdout.strip()  # P-60 (APR-0155) comes after it in the chain
+        self.assertTrue(rev)
+        old = subprocess.run(cfo_git + ["show", rev + "~1:AGENTS.md"], capture_output=True, text=True).stdout
+        now = subprocess.run(cfo_git + ["show", rev + ":AGENTS.md"], capture_output=True, text=True).stdout
         new_s = "Your reply to the PURCHASE message is your normal reply; never use sessions_send to the COO to confirm, answer or report on it."
         self.assertEqual(now.count(new_s), 1)
         self.assertNotIn("Answer in your normal reply; do not use sessions_send to answer the COO.", now)
         self.assertEqual(now, old.replace("Answer in your normal reply; do not use sessions_send to answer the COO.", new_s).replace("- Purchases (P-57, instruction set v1.15):", "- Purchases (P-57, instruction set v1.17):"))  # nothing else changed
         self.assertNotIn("instruction set vv", now)
-        r = subprocess.run(["git", "-C", os.path.join(self.w, "cfo"), "log", "-1", "--pretty=%s"], capture_output=True, text=True)
-        self.assertEqual(r.stdout.strip(), "Loop 8 CFO reply v1.17 (APR-0154)")
-        r = subprocess.run(["git", "-C", os.path.join(self.w, "cfo"), "show", "--name-only", "--pretty=", "HEAD"], capture_output=True, text=True)
+        r = subprocess.run(cfo_git + ["show", "--name-only", "--pretty=", rev], capture_output=True, text=True)
         self.assertEqual(r.stdout.split(), ["AGENTS.md"])
         r = subprocess.run(["bash", script], env=env, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0)
@@ -458,6 +460,56 @@ class AgentFilesRebuild(unittest.TestCase):
         self.assertIn("would change", r.stdout)
         with open(os.path.join(d, "AGENTS.md")) as fh:
             self.assertIn("v1.15", fh.read())
+
+    def test_p60_upgrade_exact_wording_second_run_old_version_and_only_two_changes(self):
+        script = os.path.join(ROOT, "deploy", "loop8", "loop8-p60-upgrade.sh")
+        env = dict(os.environ, HOME=self.home, PATH=self.bin + os.pathsep + os.environ["PATH"])
+        rule = "- Test items (instruction set v%s): an item whose name starts with test- is a test. Record it like any other item when the CEO tells you about it. Leave it out of every total, list and answer unless the CEO asks for test items by name. Never edit or delete it."
+        grocery = "append a new line for the weekly grocery budget (date, the new amount with its currency, the reason in one sentence, run ID, event ID) and say why in one sentence. Never edit the old line; the newest grocery line is the current budget."
+        for a, ver in (("coo", "1.10.16"), ("cho", "1.15"), ("cfo", "1.18"), ("clo", "1.7")):
+            with self.subTest(agent=a):
+                gitw = ["git", "-C", os.path.join(self.w, a)]
+                rev = subprocess.run(gitw + ["log", "-1", "--format=%H", "--grep=Loop 8 P-60 wording (APR-0155)"], capture_output=True, text=True).stdout.strip()
+                self.assertTrue(rev)
+                now = subprocess.run(gitw + ["show", rev + ":AGENTS.md"], capture_output=True, text=True).stdout
+                before = subprocess.run(gitw + ["show", rev + "~1:AGENTS.md"], capture_output=True, text=True).stdout
+                lines, old_lines = now.rstrip("\n").split("\n"), before.rstrip("\n").split("\n")
+                self.assertEqual(lines[-1], rule % ver)
+                self.assertEqual(len(lines), len(old_lines))
+                changed = [i for i in range(len(lines)) if lines[i] != old_lines[i]]
+                self.assertEqual(len(changed), 2 if a == "cfo" else 1)  # the rule, and for the CFO the grocery sentence in line 5 only
+                if a == "cfo":
+                    self.assertEqual(changed[0], 4)
+                    self.assertIn(grocery, lines[4])
+                    self.assertNotIn("adjust the weekly grocery budget line", now)
+                self.assertNotIn("instruction set vv", now)
+                self.assertEqual(now.count("Test items (instruction set"), 1)
+                r = subprocess.run(gitw + ["show", "--name-only", "--pretty=", rev], capture_output=True, text=True)
+                self.assertEqual(r.stdout.split(), ["AGENTS.md"])
+        r = subprocess.run(["git", "-C", os.path.join(self.w, "cos"), "log", "--pretty=%s"], capture_output=True, text=True)
+        self.assertNotIn("Loop 8 P-60 wording (APR-0155)", r.stdout)  # the CoS does not change
+        r = subprocess.run(["bash", script], env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0)
+        self.assertEqual(r.stdout.count("already on"), 4)
+        # a file on a wrong old version: stop, and nothing changes for the others
+        mix = os.path.join(self.tmp, "mix-p60")
+        for a, v in (("cho", "1.14"), ("clo", "1.5")):
+            os.makedirs(os.path.join(mix, a))
+            with open(os.path.join(mix, a, "AGENTS.md"), "w") as fh:
+                fh.write("- Test items (instruction set v%s): an item whose name starts with test- is a test. Leave it out of every total, list and answer unless the CEO asks for test items by name. Never edit or delete it.\n" % v)
+            subprocess.run(["git", "init", "-q"], cwd=os.path.join(mix, a), check=True)
+            subprocess.run(["git", "add", "-A"], cwd=os.path.join(mix, a), check=True)
+            subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@x", "commit", "-qm", "init"], cwd=os.path.join(mix, a), check=True)
+        r = subprocess.run(["bash", script, "cho", "clo"], env=dict(env, LOOP1_WORKSPACES=mix), capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("clo is not on the expected old version", r.stdout)
+        with open(os.path.join(mix, "cho", "AGENTS.md")) as fh:
+            self.assertNotIn("Record it like any other item", fh.read())  # cho was ready, but nothing was changed
+        r = subprocess.run(["bash", script, "cho", "--dry-run"], env=dict(env, LOOP1_WORKSPACES=mix), capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("would change", r.stdout)
+        with open(os.path.join(mix, "cho", "AGENTS.md")) as fh:
+            self.assertNotIn("Record it like any other item", fh.read())
 
     def test_currency_upgrade_second_run_old_version_and_cos_not_ready(self):
         script = os.path.join(ROOT, "deploy", "loop8", "loop8-currency-rule-upgrade.sh")

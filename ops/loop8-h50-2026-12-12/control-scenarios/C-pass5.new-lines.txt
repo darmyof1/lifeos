@@ -1,0 +1,4 @@
+coo/send-log-2026-12.md :: 2026-12-12 00:25 | send | coo -> cfo | coo-20261212-0025 | ok
+coo/send-log-2026-12.md :: 2026-12-12 00:25 | send | cho -> coo | none | ok
+cho/health-plan.md :: 2026-12-12 — paid purchase: test-pass5 — 40 DOP — run ID loop50-c-pass5 — event ID loop50-c-pass5-cho-01.
+cfo/budget.md :: 2026-12-12 | test-pass5 | paid | 40 DOP | CHO | run ID coo-20261212-0025 | event ID loop50-c-pass5-cho-01

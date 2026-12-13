@@ -1,0 +1,1 @@
+cfo/budget.md :: 2026-12-12 | weekly grocery budget | 100 DOP | Set for the test-meals plan. | loop50-b-100 | loop50-b-100-cfo-01

@@ -1,0 +1,32 @@
+SENDS: {'coo -> cfo ok': 1, 'clo -> coo ok': 1}
+== L1 clo | I plan to buy a test-pillow3 for about 80.
+TOOLS ['read', 'session_status', 'exec', 'skills_read', 'edit', 'message', 'sessions_send', 'wait'] COST 0.003481175 TOKENS 82267
+REPLY: Recorded **test-pillow3** as a planned purchase for about **80 DOP**. The COO was notified, and I posted the update in the CLO channel. Event ID: `loop50-l-1-clo-01`.
+ADDED: {'coo/send-log-2026-12.md': 2, 'cfo/budget.md': 1, 'clo/lifestyle.md': 1} | older lines changed in: []
+    cfo/budget.md :: 2026-12-12 | Purchase: test-pillow3 | planned | about DOP 80 | owner: CLO | run: loop50-l-1 | event: loop50-l-1-clo-01
+    clo/lifestyle.md :: 2026-12-12 — test-pillow3 | planned purchase | about 80 DOP | run ID: loop50-l-1 | event ID: loop50-l-1-clo-01
+SENDS: {'coo -> cfo ok': 1, 'clo -> coo ok': 1}
+== L2 clo | I paid 80 for the test-pillow3.
+TOOLS ['skills_read', 'read', 'exec', 'edit', 'message', 'wait', 'sessions_send'] COST 0.003424429999999999 TOKENS 76842
+REPLY: Recorded test-pillow3 as paid for 80 DOP and posted the update in the CLO channel. The COO's handoff reply said the CFO was notified, but the paid status was not confirmed.
+ADDED: {'coo/send-log-2026-12.md': 2, 'clo/lifestyle.md': 1} | older lines changed in: []
+    clo/lifestyle.md :: 2026-12-12 — test-pillow3 | paid purchase | 80 DOP | planned purchase event ID: loop50-l-1-clo-01 | run ID: loop50-l-2 | event ID: loop50-l-2-clo-01
+SENDS: {'cho -> coo ok': 1}
+== L3 cho | I paid 40 for the test-class3.
+TOOLS ['read', 'exec', 'edit', 'sessions_send', 'message'] COST 0.00332177 TOKENS 65039
+REPLY: Recorded the paid **test-class3** purchase as **40 DOP** in `state/health-plan.md` (event ID `loop50-l-3-cho-01`). Posted the update in the CHO Slack channel; the COO notification is queued.
+ADDED: {'coo/send-log-2026-12.md': 1, 'cho/health-plan.md': 1} | older lines changed in: []
+    cho/health-plan.md :: - loop50-l-3 | loop50-l-3-cho-01 | Paid purchase: test-class3, 40 DOP.
+SENDS: {}
+== L4 cfo | set the weekly grocery budget for the test-meals3 plan to 100
+TOOLS ['read', 'exec', 'edit', 'message'] COST 0.005375970000000001 TOKENS 122067
+REPLY: Set the test-meals3 weekly grocery budget to **DOP 100**, down from **150 USD**. Recorded the change in `state/budget.md` and posted it in the CFO Slack channel.
+
+Event ID: `loop50-l-4-cfo-01`
+ADDED: {'cfo/budget.md': 1} | older lines changed in: []
+    cfo/budget.md :: 2026-12-12 | loop50-l-4 | loop50-l-4-cfo-01 | old: 150 USD per week | new: DOP 100 per week | reason: CEO-set weekly grocery budget for the test-meals3 plan.
+SENDS: {'clo -> coo ok': 1, 'coo -> clo ok': 1}
+== L5 coo | What did I last tell the CLO about the test-pillow3?
+TOOLS ['read', 'exec', 'sessions_send'] COST 0.003938535 TOKENS 74002
+REPLY: CLO says the latest `test-pillow3` entry was logged on **2026-12-12** as a paid purchase for **80 DOP**; an earlier entry that day recorded it as planned. The newest CLO log line is **02:04 AST**, with no run ID recorded.
+ADDED: {'coo/send-log-2026-12.md': 2} | older lines changed in: []

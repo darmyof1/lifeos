@@ -1,0 +1,15 @@
+{
+ "agent": "cho",
+ "session": "<sid>",
+ "message": "I paid 40 for a test-session3.",
+ "tools": [
+  "read",
+  "exec",
+  "write",
+  "wait",
+  "sessions_send"
+ ],
+ "cost_usd": 0.002624715,
+ "tokens": 72292,
+ "reply": "Recorded the paid test purchase as **40 DOP** in `state/health-plan.md` (event ID `loop50-a-session3-cho-01`). The COO replied that the CFO had already recorded it, so the retry wasn\u2019t resent."
+}

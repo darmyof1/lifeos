@@ -1,0 +1,15 @@
+{
+ "agent": "cho",
+ "session": "<sid>",
+ "message": "I paid 40 for a test-pass5.",
+ "tools": [
+  "exec",
+  "read",
+  "edit",
+  "sessions_send",
+  "wait"
+ ],
+ "cost_usd": 0.00284716,
+ "tokens": 72795,
+ "reply": "Recorded the paid purchase of test-pass5 for 40 DOP in `state/health-plan.md`. Event ID: `loop50-a-pass5-cho-01`.\n\nThe COO notification was marked delivery skipped; I reported that failure."
+}

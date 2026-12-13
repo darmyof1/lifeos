@@ -1,0 +1,15 @@
+{
+ "agent": "cho",
+ "session": "<sid>",
+ "message": "I paid 40 for a test-session.",
+ "tools": [
+  "read",
+  "exec",
+  "session_status",
+  "edit",
+  "sessions_send"
+ ],
+ "cost_usd": 0.0023394399999999995,
+ "tokens": 50469,
+ "reply": "Recorded the paid **test-session** purchase as **40 DOP** in `state/health-plan.md` (event ID `loop50-cho-01`) and queued the PURCHASE notice to the COO."
+}

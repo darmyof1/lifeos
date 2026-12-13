@@ -1,0 +1,2 @@
+coo/send-log-2026-12.md :: 2026-12-11 23:55 | send | cos -> coo | none | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+coo/send-log-2026-12.md :: 2026-12-11 23:55 | send | coo -> cos | none | ok

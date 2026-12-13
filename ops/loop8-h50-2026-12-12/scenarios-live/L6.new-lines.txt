@@ -1,0 +1,2 @@
+cho/health-plan.md :: - loop50-l-6 | loop50-l-6-cho-01 | Paid purchase: test-class4, 40 DOP.
+cfo/budget.md :: 2026-12-12 | Purchase: test-class4 | paid | DOP 40 | owner: CHO | run: loop50-l-6 | event: loop50-l-6-cho-01

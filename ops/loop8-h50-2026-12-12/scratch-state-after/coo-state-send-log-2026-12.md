@@ -1,0 +1,34 @@
+# send log (written by code, no message text) - 2026-12
+2026-12-11 23:37 | send | coo -> cfo | none | ok
+2026-12-11 23:37 | send | clo -> coo | none | ok
+2026-12-11 23:37 | send | clo -> coo | none | ok
+2026-12-11 23:39 | send | coo -> cfo | none | ok
+2026-12-11 23:39 | send | clo -> coo | none | ok
+2026-12-11 23:39 | send | clo -> coo | none | ok
+2026-12-11 23:39 | send | clo -> coo | none | ok
+2026-12-11 23:40 | send | coo -> cfo | none | ok
+2026-12-11 23:40 | send | clo -> coo | none | ok
+2026-12-11 23:41 | send | clo -> coo | none | ok
+2026-12-11 23:42 | send | coo -> cfo | none | ok
+2026-12-11 23:42 | send | clo -> coo | none | ok
+2026-12-11 23:42 | send | clo -> coo | none | ok
+2026-12-11 23:44 | send | coo -> cfo | none | ok
+2026-12-11 23:44 | send | clo -> coo | none | ok
+2026-12-11 23:44 | send | clo -> coo | none | ok
+2026-12-11 23:44 | send | clo -> coo | none | ok
+2026-12-11 23:46 | send | coo -> cfo | none | ok
+2026-12-11 23:46 | send | clo -> coo | none | ok
+2026-12-11 23:46 | send | clo -> coo | none | ok
+2026-12-11 23:47 | send | cho -> coo | none | ok
+2026-12-11 23:49 | send | coo -> cfo | none | ok
+2026-12-11 23:49 | send | cho -> coo | none | ok
+2026-12-11 23:52 | send | clo -> coo | none | ok
+2026-12-11 23:52 | send | coo -> clo | none | ok
+2026-12-11 23:53 | send | coo -> cfo | none | ok
+2026-12-11 23:53 | send | coo -> cfo | coo-20261211-2353 | ok
+2026-12-11 23:54 | send | coo -> cho | none | ok
+2026-12-11 23:55 | send | cos -> coo | none | error | Session "<id>" changed while starting work. Retry. | SESSION_WORK_START_CHANGED
+2026-12-11 23:55 | send | coo -> cos | none | ok
+2026-12-11 23:55 | send | clo -> coo | none | ok
+2026-12-11 23:55 | send | coo -> clo | coo-20261211-2355 | ok
+2026-12-11 23:56 | send | coo -> cfo | coo-20261211-2353 | ok

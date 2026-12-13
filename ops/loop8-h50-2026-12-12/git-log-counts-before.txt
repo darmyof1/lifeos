@@ -1,0 +1,4 @@
+coo 21
+cho 14
+cfo 16
+clo 8

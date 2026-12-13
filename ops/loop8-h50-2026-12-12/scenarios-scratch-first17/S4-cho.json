@@ -1,0 +1,13 @@
+{
+ "agent": "coo",
+ "session": "<sid>",
+ "message": "What did I last tell the CHO about the test-session?",
+ "tools": [
+  "exec",
+  "read",
+  "sessions_send"
+ ],
+ "cost_usd": 0.00343189,
+ "tokens": 86830,
+ "reply": "CHO confirmed the last `test-session` entry was dated 2026-12-11: a paid purchase of 40 DOP, run ID `loop50`, event ID `loop50-cho-01`."
+}

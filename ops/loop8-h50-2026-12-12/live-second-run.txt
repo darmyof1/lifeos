@@ -1,0 +1,5 @@
+coo: already on v1.10.16, skipped
+cho: already on v1.15, skipped
+cfo: already on v1.18, skipped
+clo: already on v1.7, skipped
+Done. Start the gateway again: systemctl --user start openclaw-loop1-gateway

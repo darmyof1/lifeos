@@ -1,0 +1,14 @@
+{
+ "agent": "cho",
+ "session": "<sid>",
+ "message": "I paid 40 for a test-lesson7.",
+ "tools": [
+  "read",
+  "exec",
+  "edit",
+  "sessions_send"
+ ],
+ "cost_usd": 0.002393445,
+ "tokens": 51988,
+ "reply": "Recorded the paid **test-lesson7** purchase as **40 DOP** in `state/health-plan.md` (event ID `loop50-a-lesson7-cho-01`). The COO notification returned **delivery skipped**; I also sent a failure notice, which was skipped too."
+}

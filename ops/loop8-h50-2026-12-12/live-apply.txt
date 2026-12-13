@@ -1,0 +1,5 @@
+coo: v1.10.16 P-60 wording applied
+cho: v1.15 P-60 wording applied
+cfo: v1.18 P-60 wording applied
+clo: v1.7 P-60 wording applied
+Done. Start the gateway again: systemctl --user start openclaw-loop1-gateway

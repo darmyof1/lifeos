@@ -1,0 +1,2 @@
+cfo/budget.md :: 2026-12-12 | Purchase: test-vase4 | planned | about DOP 90 | owner: CLO | run: loop50-l-7 | event: loop50-l-7-clo-01
+clo/lifestyle.md :: 2026-12-12 — test-vase4 | planned purchase | about 90 DOP | run ID: loop50-l-7 | event ID: loop50-l-7-clo-01

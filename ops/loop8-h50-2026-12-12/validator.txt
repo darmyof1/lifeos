@@ -1,0 +1,3 @@
+WARN  306 planned, 2546 draft, 300 zero-byte files
+
+0 blocking failure(s), 1 warning(s)

@@ -1,0 +1,2 @@
+cfo/budget.md :: 2026-12-12 | Purchase: test-pillow3 | planned | about DOP 80 | owner: CLO | run: loop50-l-1 | event: loop50-l-1-clo-01
+clo/lifestyle.md :: 2026-12-12 — test-pillow3 | planned purchase | about 80 DOP | run ID: loop50-l-1 | event ID: loop50-l-1-clo-01

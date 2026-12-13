@@ -1,0 +1,6 @@
+coo/send-log-2026-12.md :: 2026-12-12 01:56 | send | coo -> cfo | none | ok
+coo/send-log-2026-12.md :: 2026-12-12 01:56 | send | cho -> coo | none | ok
+coo/send-log-2026-12.md :: 2026-12-12 01:56 | send | coo -> cfo | none | ok
+coo/send-log-2026-12.md :: 2026-12-12 01:56 | send | cho -> coo | none | ok
+cho/health-plan.md :: 2026-12-12 | Paid purchase: test-jar7 | 40 DOP | run ID: loop50-f-7 | event ID: loop50-f-7-cho-02
+cfo/budget.md :: 2026-12-12 | test-jar7 | paid | 40 DOP | CHO | loop50-f-7 | loop50-f-7-cho-02
