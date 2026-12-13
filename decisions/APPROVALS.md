@@ -1867,3 +1867,16 @@ Meaning:
 Closes: none
 Changeable: yes. A change is a new APR entry.
 Applies to: agent-files (COO, CHO, CFO, CLO AGENTS.md); deploy/loop8/p60-defect-fix-approved.md; deploy/after-loop7/handover-50-claude-code-vm.md; deploy/loop1/health-check.py
+
+## APR-0156 - P-61: the CFO counts "already handled" per event ID and status (handover 51)
+Status: approved
+Decided by: CEO
+Your answer: "yes" (2026-12-12 23:47), to the sentence and the handover described by the planning chat
+Evidence: ops/handover-2026-12-12-claude-code-report-50-gap1.md; ops/handover-2026-12-12-claude-code-report-50.md (gap 1 live, 2 of 2); deploy/loop8/p61-cfo-paid-per-status-approved.md (exact wording)
+Meaning:
+- In the CFO Purchases rule the "already handled" check (ADR-0018) counts per event ID and status: a PURCHASE marked paid is new even when its event ID is the one of a planned line already written; it is skipped only if a line with the same event ID and the same status exists. CFO v1.19. The COO, CHO, CLO and CoS files do not change.
+- Handover 51 scratch-tests it first (forced condition, retry check, normal chain, order edge) and installs only if the targets are met; one gateway restart. If the tested wording must change, the CEO is asked once more.
+- Measurement batch 1b waits until this is live or decided. Handover 49 waits for batch 1b. The freeze on new topics and rules holds.
+Closes: none
+Changeable: yes. A change is a new APR entry.
+Applies to: agent-files/department/cfo/AGENTS.md; deploy/loop8/p61-cfo-paid-per-status-approved.md; deploy/after-loop7/handover-51-claude-code-vm.md; deploy/loop8/loop8-cfo-paid-upgrade.sh
