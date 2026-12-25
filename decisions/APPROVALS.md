@@ -1894,3 +1894,31 @@ Meaning:
 Closes: none
 Changeable: yes. A change is a new APR entry.
 Applies to: agent-files/executive/coo/AGENTS.md; deploy/loop8/p62-coo-send-call-approved.md; deploy/after-loop7/handover-53-claude-code-vm.md; deploy/loop8/loop8-coo-send-upgrade.sh; deploy/loop1/health-check.py
+
+## APR-0158 - One general bus, scratch build (handover 54); open reading between the CEO's agents
+Status: approved
+Decided by: CEO
+Your answer: "i think I approve the one general bus ... i think is ok that any agent can look at the bus, that no problem, we can lift the privacy restrictions if any" (2026-12-25 01:59); "I approve fro a scratch build as recommended." (2026-12-25 03:12), to the design in design/event-bus.md
+Evidence: design/event-bus.md; ops/real-request-log.md rows 40 to 67; ADR-0018 (a file event bus with a code dispatcher was the Loop 2 target and was never built)
+Meaning:
+- Claude Code builds and tests one general bus in scratch: agents publish structured events, code stores, delivers and writes them. Nothing live changes under this approval.
+- In the bus design any agent may read any event. Writing stays controlled per record type (design section 6). Deletes, the real calendar, secrets and the public-repo rule are unchanged. An agent with web access does not get open reading of the bus.
+- For the scratch build the COO is the front door and code is the dispatcher. APR-0009, ADR-0016 and contracts/identity-access.yaml stay in force for the live system until a live approval changes them.
+- Pass marks are in handover 54. If Step 0 or the pass marks fail, the single-agent option goes back to the CEO. Going live is a separate Class 3 approval per event type.
+- Wording fixes for hand-offs stop after handover 53. Handover 49 is replaced by handover 54.
+Closes: none
+Changeable: yes. A change is a new APR entry.
+Applies to: design/event-bus.md; deploy/after-loop7/handover-54-claude-code-vm.md
+
+## APR-0159 - Health and finance data may go to the cloud model for now
+Status: approved
+Decided by: CEO
+Your answer: "I accept that health and finance data go to cloud model for now, we review this later when everything works." (2026-12-25 03:12)
+Evidence: contracts/policy/privacy.yaml (high privacy: cloud denied); ADR-0003; the gate is in shadow mode and blocks nothing; the five agents run on a cloud model (APR-0052, APR-0073)
+Meaning:
+- A temporary exception to the high-privacy rule of ADR-0003 and contracts/policy/privacy.yaml, for health and finance data in the CEO's own agents on their current cloud model provider. The rule itself is not deleted and the policy file keeps its values.
+- It does not cover passwords, card or account numbers, the public repo, handover packages, or any other provider or service.
+- Review: when the agents work reliably (the bus decision is the first checkpoint).
+Closes: none
+Changeable: yes. A change is a new APR entry.
+Applies to: decisions/adr/ADR-0003-privacy-gate-in-code.md; contracts/policy/privacy.yaml (values unchanged)

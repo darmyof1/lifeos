@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_by": "fix-220.sh",
+  "generated_by": "fix-221.sh",
   "note": "Generated from the tracked tree. No entry is approved here. Approvals live in decisions/APPROVALS.md.",
   "artifacts": [
     {
@@ -936,6 +936,10 @@
       "status": "draft"
     },
     {
+      "path": "deploy/after-loop7/handover-54-claude-code-vm.md",
+      "status": "draft"
+    },
+    {
       "path": "deploy/after-loop7/health-coo-warn-approved.md",
       "status": "draft"
     },
@@ -1613,7 +1617,7 @@
     },
     {
       "path": "design/event-bus.md",
-      "status": "planned"
+      "status": "draft"
     },
     {
       "path": "design/generated/file-matrix.md",

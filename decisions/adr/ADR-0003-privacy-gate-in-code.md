@@ -26,3 +26,6 @@ Privacy wins over complexity. A critical-complexity request with high privacy st
 ## Implementation note (APR-0112, APR-0113)
 Implementation status (2026-11-01): src/lifeos/router/gate.py and tests/unit/test_gate.py exist (APR-0112). The gate is not wired into any model call.
 Built and tested on a scratch folder, not live (2026-11-04, APR-0113): the rules-based prefilter (src/lifeos/router/prefilter.py) and the gating plugin (deploy/loop3/gate-plugin/). Neither is installed in the live gateway.
+
+## Temporary exception (APR-0159, 2026-12-25)
+The CEO accepts that health and finance data go to the agents' current cloud model for now. The gate stays in shadow mode. To be reviewed when the agents work reliably.
