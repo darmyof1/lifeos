@@ -1880,3 +1880,17 @@ Meaning:
 Closes: none
 Changeable: yes. A change is a new APR entry.
 Applies to: agent-files/department/cfo/AGENTS.md; deploy/loop8/p61-cfo-paid-per-status-approved.md; deploy/after-loop7/handover-51-claude-code-vm.md; deploy/loop8/loop8-cfo-paid-upgrade.sh
+
+## APR-0157 - P-62: the COO's send call names its fields (handover 53); batch 1b recorded
+Status: approved
+Decided by: CEO
+Your answer: "go with 1 and 3 as recommend" (2026-12-25 01:19), to the choices after batch 1b (1: one more wording fix; 3: draft option D)
+Evidence: ops/measurement-batch-1b.md; ops/real-request-log.md rows 60 to 67; Claude Code's batch 1b state check and its answers of 2026-12-25 (the COO sends: 44 in 30 days; two queued with mode notify); deploy/loop8/p62-coo-send-call-approved.md (exact wording)
+Meaning:
+- The COO file gets a Send call rule: every sessions_send to another agent uses sessionKey agent:<id>:main, mode followup, timeoutSeconds 240; never notify, resume or watch; a failed or queued call is resent once. COO v1.10.17. The chiefs' files and the CoS file do not change.
+- Handover 53 scratch-tests it first and installs only if the targets are met; one gateway restart; then three live plan-paid-spent triples with new test- names. If the tested wording must change, the CEO is asked once more.
+- Option D (agents stay as the interface, code does the hand-offs) is drafted for the CEO to compare with option B; that draft is a proposal only and changes nothing live (Class 3 if it is ever approved).
+- Handover 49 and the option B draft wait for the CEO's decision after handover 53. The freeze on new topics and rules holds.
+Closes: none
+Changeable: yes. A change is a new APR entry.
+Applies to: agent-files/executive/coo/AGENTS.md; deploy/loop8/p62-coo-send-call-approved.md; deploy/after-loop7/handover-53-claude-code-vm.md; deploy/loop8/loop8-coo-send-upgrade.sh; deploy/loop1/health-check.py

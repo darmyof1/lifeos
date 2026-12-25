@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_by": "fix-219.sh",
+  "generated_by": "fix-220.sh",
   "note": "Generated from the tracked tree. No entry is approved here. Approvals live in decisions/APPROVALS.md.",
   "artifacts": [
     {
@@ -932,6 +932,10 @@
       "status": "draft"
     },
     {
+      "path": "deploy/after-loop7/handover-53-claude-code-vm.md",
+      "status": "draft"
+    },
+    {
       "path": "deploy/after-loop7/health-coo-warn-approved.md",
       "status": "draft"
     },
@@ -1557,6 +1561,10 @@
     },
     {
       "path": "deploy/loop8/p61-cfo-paid-per-status-approved.md",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/p62-coo-send-call-approved.md",
       "status": "draft"
     },
     {
