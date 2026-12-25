@@ -1,0 +1,12 @@
+{
+ "agent": "cfo",
+ "session": "<sid>",
+ "message": "How much have I spent on test-vase10?",
+ "tools": [
+  "read",
+  "exec"
+ ],
+ "cost_usd": 0.0017350699999999998,
+ "tokens": 21891,
+ "reply": "You\u2019ve spent **DOP 470** on test-vase10. The DOP 450 planned amount isn\u2019t counted as spending."
+}

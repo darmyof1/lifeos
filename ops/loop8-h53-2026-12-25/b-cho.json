@@ -1,0 +1,42 @@
+{
+ "runs": [
+  {
+   "item": "test-puma10",
+   "cfo_planned": 0,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-raven10",
+   "cfo_planned": 0,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-stoat10",
+   "cfo_planned": 0,
+   "cfo_paid": 1,
+   "older_changed": 0
+  }
+ ],
+ "sends": [
+  [
+   "['test-puma10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-raven10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-stoat10']",
+   "cfo",
+   "followup",
+   "completed"
+  ]
+ ]
+}

@@ -1922,3 +1922,17 @@ Meaning:
 Closes: none
 Changeable: yes. A change is a new APR entry.
 Applies to: decisions/adr/ADR-0003-privacy-gate-in-code.md; contracts/policy/privacy.yaml (values unchanged)
+
+## APR-0160 - P-62 final wording live (handover 53); the night window no longer applies to scratch runs
+Status: approved
+Decided by: CEO
+Your answer: given in the Claude Code session at about 03:40 on 2026-12-25, on the wording Claude Code showed at 03:38 and the planning chat recommended; the planning chat did not see the exact words. The CEO then sent the finished package (18:07).
+Evidence: ops/handover-2026-12-25-claude-code-report-53.md; ops/loop8-h53-2026-12-25/; deploy/loop8/p62-coo-send-call-approved.md (final wording)
+Meaning:
+- The final wording replaces the last sentence approved in APR-0157: resend only if no reply came; each purchase goes to the CFO once per item and status in a conversation; the COO tells a chief not to send PURCHASE when the COO already told the CFO. COO v1.10.17.
+- Known limit accepted until the bus is live: a real second purchase of the same item and status may not reach the CFO.
+- The 03:30 to 05:10 window was lifted by the CEO for this install. It does not apply to scratch gateways, which are separate from the live one. For live work: no agent run in progress at the 04:00 session reset or during the 05:25 to 05:40 compaction.
+- No more wording fixes for hand-offs. The next step is handover 54.
+Closes: none
+Changeable: yes. A change is a new APR entry.
+Applies to: agent-files/executive/coo/AGENTS.md; deploy/loop8/p62-coo-send-call-approved.md; deploy/loop1/health-check.py; deploy/after-loop7/handover-54-claude-code-vm.md

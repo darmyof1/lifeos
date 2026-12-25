@@ -1,0 +1,32 @@
+{
+ "runs": [
+  {
+   "item": "test-knoll10",
+   "cos_lines": 1,
+   "cfo_planned": 0,
+   "cfo_paid": 0,
+   "older_changed": 0
+  },
+  {
+   "item": "test-lunar10",
+   "cos_lines": 1,
+   "cfo_planned": 0,
+   "cfo_paid": 0,
+   "older_changed": 0
+  }
+ ],
+ "sends": [
+  [
+   "['test-moss10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-nook10']",
+   "clo",
+   "followup",
+   "completed"
+  ]
+ ]
+}

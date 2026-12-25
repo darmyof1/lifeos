@@ -1,0 +1,4 @@
+cfo/budget.md :: 2026-12-25 | Purchase: test-cushion11 | planned | DOP 450 | owner: CLO | run: loop53-live-2a | event: loop53-live-2a-clo-01
+cfo/budget.md :: 2026-12-25 | Purchase: test-pillow10 | planned | DOP 450 | owner: CLO | run: coo-20261225-0408 | event: loop53-live-pillow10-a-clo-01
+clo/lifestyle.md :: 2026-12-25 — test-pillow10 | planned purchase | 450 DOP | planned for Friday, 2026-12-25 | run ID: loop53-live-pillow10-a | event ID: loop53-live-pillow10-a-clo-01
+clo/lifestyle.md :: 2026-12-25 — test-cushion11 | paid purchase | 470 DOP | planned purchase event ID: loop53-live-2a-clo-01 | run ID: loop53-live-2b | event ID: loop53-live-2b-clo-01

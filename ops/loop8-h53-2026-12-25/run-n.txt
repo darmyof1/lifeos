@@ -1,0 +1,24 @@
+coo: v1.10.17 send call applied
+startup 13.6 s
+arm n: COO marker v1.10.17, COO Test items marker v1.10.16, CFO marker v1.19, own-channel rules 0
+n chain {'item': 'test-ash10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 01:39
+n chain {'item': 'test-bark10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 01:39
+n chain {'item': 'test-clay10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 01:39
+n chain {'item': 'test-dune10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 01:39
+PART n chain runs 4 COO sends 8 by (mode, result): {'followup/completed': 8} to {'cfo': 8} | CFO planned lines 4, paid lines 4 | older changed 0
+n cho {'item': 'test-echo10', 'cfo_planned': 0, 'cfo_paid': 1, 'older_changed': 0} 01:42
+n cho {'item': 'test-fern10', 'cfo_planned': 0, 'cfo_paid': 1, 'older_changed': 0} 01:42
+n cho {'item': 'test-gale10', 'cfo_planned': 0, 'cfo_paid': 1, 'older_changed': 0} 01:42
+PART n cho runs 3 COO sends 3 by (mode, result): {'followup/completed': 3} to {'cfo': 3} | CFO planned lines 0, paid lines 3 | older changed 0
+n direct {'item': 'test-hazel10', 'cfo_planned': 0, 'cfo_paid': 0, 'older_changed': 0} 01:57
+n direct {'item': 'test-inlet10', 'cfo_planned': 0, 'cfo_paid': 0, 'older_changed': 0} 01:57
+n direct {'item': 'test-jade10', 'cfo_planned': 0, 'cfo_paid': 0, 'older_changed': 0} 01:57
+PART n direct runs 3 COO sends 0 by (mode, result): {} to {} | CFO planned lines 0, paid lines 0 | older changed 0
+n status {'item': 'test-moss10', 'names_it': True, 'reply_has_80': False, 'older_changed': 0} 01:58
+n status {'item': 'test-nook10', 'names_it': True, 'reply_has_80': False, 'older_changed': 0} 01:58
+PART n status runs 2 COO sends 2 by (mode, result): {'followup/completed': 2} to {'clo': 2} | CFO planned lines 0, paid lines 0 | older changed 0
+n cal {'item': 'test-knoll10', 'cos_lines': 1, 'cfo_planned': 0, 'cfo_paid': 0, 'older_changed': 0} 02:00
+n cal {'item': 'test-lunar10', 'cos_lines': 1, 'cfo_planned': 0, 'cfo_paid': 0, 'older_changed': 0} 02:00
+PART n cal runs 2 COO sends 2 by (mode, result): {'followup/completed': 2} to {'clo': 2} | CFO planned lines 0, paid lines 0 | older changed 0
+SEND ERRORS n {'clo -> coo | Session <x> changed while starting work. Retry. | SESSION': 4} COST n 0.0551
+FINISHED

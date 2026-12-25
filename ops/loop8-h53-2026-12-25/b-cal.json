@@ -1,0 +1,32 @@
+{
+ "runs": [
+  {
+   "item": "test-tern10",
+   "cos_lines": 1,
+   "cfo_planned": 0,
+   "cfo_paid": 0,
+   "older_changed": 0
+  },
+  {
+   "item": "test-vole10",
+   "cos_lines": 1,
+   "cfo_planned": 0,
+   "cfo_paid": 0,
+   "older_changed": 0
+  }
+ ],
+ "sends": [
+  [
+   "['test-lark10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-mole10']",
+   "clo",
+   "followup",
+   "completed"
+  ]
+ ]
+}

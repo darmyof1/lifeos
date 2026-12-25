@@ -1,0 +1,5 @@
+{'item': 'test-owl10', 'cfo_planned': 1, 'cfo_paid': 2, 'older_changed': 0}
+{'item': 'test-pike10', 'cfo_planned': 1, 'cfo_paid': 2, 'older_changed': 0}
+{'item': 'test-quail10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0}
+PART direct2 runs 3 COO sends 13 {'followup/completed': 13} to {'cfo': 8, 'clo': 5}
+COST direct2 0.0134 SEND ERRORS {'clo -> coo | Session <x> changed while starting work. Retry. | SESSION': 6}

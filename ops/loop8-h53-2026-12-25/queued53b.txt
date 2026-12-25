@@ -1,0 +1,12 @@
+== arm b reworded rule, chain, CHO, status, calendar
+  COO sends in the record: 15; by (mode, result): {'followup/completed': 15}
+  sends that returned queued: 0; of those later ran: 0; resent (same target, item, status sent again): 0
+  sends with no result recorded: 0; errors: 0
+  duplicate lines (same item and status again) in the CFO / CLO / CHO files: {'cfo': 0, 'clo': 0, 'cho': 0}
+  PURCHASE messages the CFO received: 11; same item and status received more than once: 0 (extra messages 0)
+== arm c reworded rule, direct route
+  COO sends in the record: 17; by (mode, result): {'followup/completed': 16, 'followup/no result': 1}
+  sends that returned queued: 0; of those later ran: 0; resent (same target, item, status sent again): 0
+  sends with no result recorded: 1; errors: 0
+  duplicate lines (same item and status again) in the CFO / CLO / CHO files: {'cfo': 0, 'clo': 0, 'cho': 0}
+  PURCHASE messages the CFO received: 16; same item and status received more than once: 0 (extra messages 0)

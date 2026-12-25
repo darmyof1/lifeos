@@ -1,0 +1,6 @@
+arm b : COO->CFO sends 11 | (item,status) sent more than once: []
+   of those, CFO lines for the same item and status: []
+   items with 2+ CFO lines of the same status: []
+arm c : COO->CFO sends 16 | (item,status) sent more than once: []
+   of those, CFO lines for the same item and status: []
+   items with 2+ CFO lines of the same status: []

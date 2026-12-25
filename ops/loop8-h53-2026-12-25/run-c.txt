@@ -1,0 +1,14 @@
+coo: v1.10.17 send call applied
+startup 16.1 s
+arm c: COO marker v1.10.17, COO Test items marker v1.10.16, CFO marker v1.19, own-channel rules 0
+c direct {'item': 'test-wolf10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 03:31
+c direct {'item': 'test-yak10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 03:31
+c direct {'item': 'test-zebra10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 03:31
+c direct {'item': 'test-aloe10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 03:31
+c direct {'item': 'test-basil10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 03:31
+c direct {'item': 'test-clover10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 03:31
+c direct {'item': 'test-dill10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 03:31
+c direct {'item': 'test-elm10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 03:31
+PART c direct runs 8 COO sends 17 by (mode, result): {'followup/completed': 16, 'followup/no result': 1} to {'clo': 10, 'cfo': 7} | CFO planned lines 8, paid lines 8 | older changed 0
+SEND ERRORS c {} COST c 0.0331
+FINISHED

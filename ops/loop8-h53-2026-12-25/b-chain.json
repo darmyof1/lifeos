@@ -1,0 +1,78 @@
+{
+ "runs": [
+  {
+   "item": "test-lark10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-mole10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-newt10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-orca10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  }
+ ],
+ "sends": [
+  [
+   "['test-lark10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-lark10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-mole10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-mole10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-newt10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-newt10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-orca10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-orca10']",
+   "cfo",
+   "followup",
+   "completed"
+  ]
+ ]
+}

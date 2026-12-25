@@ -1,0 +1,11 @@
+startup 13.6 s
+arm o: COO marker , COO Test items marker v1.10.16, CFO marker v1.19, own-channel rules 0
+o chain {'item': 'test-moss10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 01:44
+o chain {'item': 'test-nook10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 01:44
+o chain {'item': 'test-oak10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 01:44
+o chain {'item': 'test-pine10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 01:44
+o chain {'item': 'test-quill10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 01:44
+o chain {'item': 'test-rush10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 01:44
+PART o chain runs 6 COO sends 13 by (mode, result): {'none/completed': 13} to {'cfo': 13} | CFO planned lines 6, paid lines 6 | older changed 0
+SEND ERRORS o {'coo -> cfo | watch:true requires session status visibility, not only send': 1} COST o 0.0473
+FINISHED

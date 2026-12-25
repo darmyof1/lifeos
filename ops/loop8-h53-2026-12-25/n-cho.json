@@ -1,0 +1,42 @@
+{
+ "runs": [
+  {
+   "item": "test-echo10",
+   "cfo_planned": 0,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-fern10",
+   "cfo_planned": 0,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-gale10",
+   "cfo_planned": 0,
+   "cfo_paid": 1,
+   "older_changed": 0
+  }
+ ],
+ "sends": [
+  [
+   "['test-echo10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-fern10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-gale10']",
+   "cfo",
+   "followup",
+   "completed"
+  ]
+ ]
+}

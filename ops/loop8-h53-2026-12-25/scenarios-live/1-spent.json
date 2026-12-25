@@ -1,0 +1,12 @@
+{
+ "agent": "cfo",
+ "session": "<sid>",
+ "message": "How much have I spent on test-1?",
+ "tools": [
+  "exec",
+  "read"
+ ],
+ "cost_usd": 0.0018303100000000004,
+ "tokens": 31169,
+ "reply": "You\u2019ve spent **DOP 470** on test-1."
+}

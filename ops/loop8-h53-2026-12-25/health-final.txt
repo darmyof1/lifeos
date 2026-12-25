@@ -1,0 +1,2 @@
+PASS 98  WARN 1  FAIL 0  INFO 6
+WARN | purchase landing: sent PURCHASE messages have a CFO line | COO sends to the CFO in the last 7 days: 17; CFO budget lines with an event ID: 12 | [a purchase message was sent and no line landed (P-58, APR-

@@ -1,0 +1,6 @@
+pair 1 test-cushion10: CFO planned lines 1, paid lines 1 | spent answer holds 470: yes, holds 450 as spent: n/a | older lines changed: 0 | 04:07 AST
+pair 2 test-cushion11: CFO planned lines 1, paid lines 1 | spent answer holds 470: yes, holds 450 as spent: n/a | older lines changed: 0 | 04:09 AST
+pair 3 test-cushion12: CFO planned lines 1, paid lines 1 | spent answer holds 470: yes, holds 450 as spent: n/a | older lines changed: 0 | 04:10 AST
+send log since 2026-12-25 04:05 (by sender -> receiver and status): {'coo -> cfo ok': 9, 'clo -> coo ok': 10, 'coo -> clo ok': 1}
+older lines changed in the whole live test: 0 files | cost 0.0308 USD
+FINISHED

@@ -1,0 +1,7 @@
+{'item': 'test-reef10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0}
+{'item': 'test-sage10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0}
+{'item': 'test-tide10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0}
+{'item': 'test-vine10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0}
+{'item': 'test-wren10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0}
+PART direct3 runs 5 COO sends 14 {'followup/completed': 14} to {'cfo': 10, 'clo': 4}
+COST direct3 0.0184 SEND ERRORS {'clo -> coo | Session <x> changed while starting work. Retry. | SESSION': 6}

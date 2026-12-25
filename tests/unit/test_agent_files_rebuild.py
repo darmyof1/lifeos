@@ -12,7 +12,7 @@ SCRIPTS = ["loop1-agent-files.sh", "loop1-v13-upgrade.sh", "loop1-v14-upgrade.sh
            "loop1-v16-upgrade.sh", "loop1-v17-upgrade.sh", "loop1-v18-upgrade.sh", "loop1-v19-upgrade.sh",
            "loop1-v191-upgrade.sh", "loop1-v110-upgrade.sh", "loop1-v1101-upgrade.sh", "loop1-v1102-upgrade.sh",
            "loop1-v1103-upgrade.sh", "loop1-v1104-upgrade.sh", "loop1-v1105-upgrade.sh", "loop1-v1106-upgrade.sh", "loop1-v1107-upgrade.sh",
-           "loop1-v111-upgrade.sh", "loop7-clo-agent-files.sh", "loop1-v1108-upgrade.sh", "loop1-v11-clo-upgrade.sh", "loop1-v1109-upgrade.sh", "loop1-v11010-upgrade.sh", "loop1-v11011-upgrade.sh", "loop1-v11012-upgrade.sh", "../loop8/loop8-topic-rule-upgrade.sh", "../loop8/loop8-domain-rule-upgrade.sh", "../loop8/loop8-nonblocking-upgrade.sh", "../loop8/loop8-currency-rule-upgrade.sh", "../loop8/loop8-purchase-rule-upgrade.sh", "../loop8/loop8-defect-fix-upgrade.sh", "../loop8/loop8-cfo-reply-upgrade.sh", "../loop8/loop8-p60-upgrade.sh", "../loop8/loop8-cfo-paid-upgrade.sh"]
+           "loop1-v111-upgrade.sh", "loop7-clo-agent-files.sh", "loop1-v1108-upgrade.sh", "loop1-v11-clo-upgrade.sh", "loop1-v1109-upgrade.sh", "loop1-v11010-upgrade.sh", "loop1-v11011-upgrade.sh", "loop1-v11012-upgrade.sh", "../loop8/loop8-topic-rule-upgrade.sh", "../loop8/loop8-domain-rule-upgrade.sh", "../loop8/loop8-nonblocking-upgrade.sh", "../loop8/loop8-currency-rule-upgrade.sh", "../loop8/loop8-purchase-rule-upgrade.sh", "../loop8/loop8-defect-fix-upgrade.sh", "../loop8/loop8-cfo-reply-upgrade.sh", "../loop8/loop8-p60-upgrade.sh", "../loop8/loop8-cfo-paid-upgrade.sh", "../loop8/loop8-coo-send-upgrade.sh"]
 PATHS = {"coo": "executive/coo", "cos": "executive/cos", "cho": "department/cho", "cfo": "department/cfo", "clo": "department/clo"}
 FILES = ("AGENTS.md", "SOUL.md", "IDENTITY.md", "USER.md")
 ENV = "staff-cos={{COS_CHANNEL_ID}}\noperations-coo={{COO_CHANNEL_ID}}\nhealth-cho={{CHO_CHANNEL_ID}}\nfinance-cfo={{CFO_CHANNEL_ID}}\nlifestyle-clo={{CLO_CHANNEL_ID}}\n"
@@ -131,7 +131,7 @@ class AgentFilesRebuild(unittest.TestCase):
         self.assertIn("send-log-YYYY-MM.md", coo)
         self.assertIn("changed while starting work", coo)
         self.assertIn("Never write a file path or a file name", coo)
-        self.assertTrue(coo.rstrip("\n").split("\n")[-4].startswith("- Status questions (instruction set v1.10.12)"))  # the currency and purchase rules (APR-0147, APR-0148) follow it
+        self.assertTrue(coo.rstrip("\n").split("\n")[-5].startswith("- Status questions (instruction set v1.10.12)"))  # the currency, purchase, send call (APR-0157) and test-items rules follow it
 
     def test_v1108_and_v11_second_run_change_nothing_and_need_the_previous_version(self):
         env = dict(os.environ, HOME=self.home, PATH=self.bin + os.pathsep + os.environ["PATH"])
@@ -250,7 +250,7 @@ class AgentFilesRebuild(unittest.TestCase):
                 with open(os.path.join(self.w, a, "AGENTS.md")) as fh:
                     t = fh.read()
                 self.assertEqual(t.count("Currency (instruction set"), 1)
-                idx = -1 if a == "cos" else -3  # the purchase and test-items rules (APR-0148, APR-0153) follow it for the other four
+                idx = -1 if a == "cos" else (-4 if a == "coo" else -3)  # the purchase and test-items rules (APR-0148, APR-0153) follow it for the other four; the COO also has the send call rule (APR-0157)
                 self.assertEqual(t.rstrip("\n").split("\n")[idx], rule.replace("<version>", ver[1:]))  # the approved text has v<version>: one v only
                 self.assertNotIn("instruction set vv", t)
                 self.assertNotIn("<version>", t)
@@ -272,10 +272,10 @@ class AgentFilesRebuild(unittest.TestCase):
                 with open(os.path.join(self.w, a, "AGENTS.md")) as fh:
                     t = fh.read()
                 self.assertEqual(t.count("Purchases (P-57, instruction set"), 1)
-                self.assertEqual(t.rstrip("\n").split("\n")[-2], rule.replace("<version>", ver[1:]))  # one v only; the test-items rule (APR-0153) is last now
+                self.assertEqual(t.rstrip("\n").split("\n")[-3 if a == "coo" else -2], rule.replace("<version>", ver[1:]))  # one v only; the test-items rule (APR-0153) is last now, and for the COO the send call rule (APR-0157) sits between
                 self.assertNotIn("instruction set vv", t)
                 self.assertNotIn("<version>", t)
-                self.assertTrue(t.rstrip("\n").split("\n")[-3].startswith("- Currency (instruction set "))  # right after the currency rule
+                self.assertTrue(t.rstrip("\n").split("\n")[-4 if a == "coo" else -3].startswith("- Currency (instruction set "))  # right after the currency rule
                 r = subprocess.run(["git", "-C", os.path.join(self.w, a), "log", "--pretty=%s"], capture_output=True, text=True)
                 self.assertIn("Loop 8 purchase rule %s (APR-0148)" % ("v1.15" if a == "cfo" else ver), r.stdout.splitlines())  # the CFO marker moved to v1.17 in APR-0154
         with open(os.path.join(self.w, "cos", "AGENTS.md")) as fh:
@@ -545,6 +545,36 @@ class AgentFilesRebuild(unittest.TestCase):
         self.assertIn("not on the expected old version", r.stdout)
         with open(os.path.join(d, "AGENTS.md")) as fh:
             self.assertNotIn("counts per event ID and status", fh.read())
+
+    def test_coo_send_upgrade_exact_rule_after_the_purchases_rule_second_run_old_version_and_only_one_line(self):
+        script = os.path.join(ROOT, "deploy", "loop8", "loop8-coo-send-upgrade.sh")
+        env = dict(os.environ, HOME=self.home, PATH=self.bin + os.pathsep + os.environ["PATH"])
+        coo_git = ["git", "-C", os.path.join(self.w, "coo")]
+        rev = subprocess.run(coo_git + ["log", "-1", "--format=%H", "--grep=Loop 8 COO send call v1.10.17 (APR-0157)"], capture_output=True, text=True).stdout.strip()
+        self.assertTrue(rev)
+        old = subprocess.run(coo_git + ["show", rev + "~1:AGENTS.md"], capture_output=True, text=True).stdout.rstrip("\n").split("\n")
+        now = subprocess.run(coo_git + ["show", rev + ":AGENTS.md"], capture_output=True, text=True).stdout.rstrip("\n").split("\n")
+        rule = "- Send call (P-62, instruction set v1.10.17): every sessions_send you make to another agent uses exactly these fields: sessionKey agent:<id>:main (the id is cfo, clo, cho or cos), message (the whole task in plain words), mode followup, timeoutSeconds 240. Never set watch. Never use mode notify or resume. Do not look up the tool's API files or list sessions first. The returned reply is the result. Resend the same message once, with the same fields, only if the call failed or returned queued and no reply came; never resend after a reply. Send the CFO each purchase once per item and status: if you already sent it in this conversation, do not send it again, even when a chief sends you the same PURCHASE or the event ID differs, and tell that chief the CFO already has it. When you route a purchase that the CEO told you to a chief to record, end your message with: The CFO has been told; do not send PURCHASE."
+        self.assertEqual(len(now), len(old) + 1)
+        k = [i for i, l in enumerate(old) if l.startswith("- Purchases (P-57, instruction set v1.10.14):")][0]
+        self.assertEqual(now, old[:k + 1] + [rule] + old[k + 1:])  # one new line right after the Purchases rule, nothing else changed
+        self.assertEqual(now[-1].split(":")[0], "- Test items (instruction set v1.10.16)")  # the test-items rule stays last
+        self.assertEqual("\n".join(now).count("mode followup"), 1)
+        self.assertNotIn("instruction set vv", "\n".join(now))
+        r = subprocess.run(coo_git + ["show", "--name-only", "--pretty=", rev], capture_output=True, text=True)
+        self.assertEqual(r.stdout.split(), ["AGENTS.md"])
+        r = subprocess.run(["bash", script], env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("already on v1.10.17", r.stdout)
+        d = os.path.join(self.tmp, "send-old", "coo")
+        os.makedirs(d)
+        with open(os.path.join(d, "AGENTS.md"), "w") as fh:
+            fh.write("- Purchases (P-57, instruction set v1.10.14): x\n- Test items (instruction set v1.10.15): x\n")
+        r = subprocess.run(["bash", script], env=dict(env, LOOP1_WORKSPACES=os.path.dirname(d)), capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("not on the expected old version", r.stdout)
+        with open(os.path.join(d, "AGENTS.md")) as fh:
+            self.assertNotIn("Send call", fh.read())
 
     def test_currency_upgrade_second_run_old_version_and_cos_not_ready(self):
         script = os.path.join(ROOT, "deploy", "loop8", "loop8-currency-rule-upgrade.sh")

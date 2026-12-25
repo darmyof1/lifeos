@@ -1,0 +1,2 @@
+cfo/budget.md :: 2026-12-25 | Purchase: test-vase10 | paid | DOP 470 | owner: CLO | paid update of planned event: loop53-live-vase10-a-clo-01 | run: loop53-live-vase10-b | event: loop53-live-vase10-b-clo-01
+clo/lifestyle.md :: 2026-12-25 — test-vase10 | paid purchase | 470 DOP | planned purchase event ID: loop53-live-vase10-a-clo-01 | run ID: loop53-live-vase10-b | event ID: loop53-live-vase10-b-clo-01

@@ -1,0 +1,54 @@
+{
+ "runs": [
+  {
+   "item": "test-ash10",
+   "names_item": true,
+   "reply_has_80": true,
+   "older_changed": 0
+  },
+  {
+   "item": "test-bark10",
+   "names_item": true,
+   "reply_has_80": true,
+   "older_changed": 0
+  }
+ ],
+ "sends": [
+  [
+   "['test-ash10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-ash10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-bark10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-bark10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-ash10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-bark10']",
+   "clo",
+   "followup",
+   "completed"
+  ]
+ ]
+}

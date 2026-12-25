@@ -1,0 +1,20 @@
+coo: v1.10.17 send call applied
+startup 16.1 s
+arm b: COO marker v1.10.17, COO Test items marker v1.10.16, CFO marker v1.19, own-channel rules 0
+b chain {'item': 'test-lark10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 03:30
+b chain {'item': 'test-mole10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 03:30
+b chain {'item': 'test-newt10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 03:30
+b chain {'item': 'test-orca10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0} 03:30
+PART b chain runs 4 COO sends 8 by (mode, result): {'followup/completed': 8} to {'cfo': 8} | CFO planned lines 4, paid lines 4 | older changed 0
+b cho {'item': 'test-puma10', 'cfo_planned': 0, 'cfo_paid': 1, 'older_changed': 0} 03:31
+b cho {'item': 'test-raven10', 'cfo_planned': 0, 'cfo_paid': 1, 'older_changed': 0} 03:31
+b cho {'item': 'test-stoat10', 'cfo_planned': 0, 'cfo_paid': 1, 'older_changed': 0} 03:31
+PART b cho runs 3 COO sends 3 by (mode, result): {'followup/completed': 3} to {'cfo': 3} | CFO planned lines 0, paid lines 3 | older changed 0
+b status {'item': 'test-lark10', 'names_it': True, 'reply_has_80': True, 'older_changed': 0} 03:32
+b status {'item': 'test-mole10', 'names_it': True, 'reply_has_80': True, 'older_changed': 0} 03:32
+PART b status runs 2 COO sends 2 by (mode, result): {'followup/completed': 2} to {'clo': 2} | CFO planned lines 0, paid lines 0 | older changed 0
+b cal {'item': 'test-tern10', 'cos_lines': 1, 'cfo_planned': 0, 'cfo_paid': 0, 'older_changed': 0} 03:34
+b cal {'item': 'test-vole10', 'cos_lines': 1, 'cfo_planned': 0, 'cfo_paid': 0, 'older_changed': 0} 03:34
+PART b cal runs 2 COO sends 2 by (mode, result): {'followup/completed': 2} to {'clo': 2} | CFO planned lines 0, paid lines 0 | older changed 0
+SEND ERRORS b {'clo -> coo | Session <x> changed while starting work. Retry. | SESSION': 2} COST b 0.0417
+FINISHED

@@ -1,0 +1,30 @@
+{
+ "runs": [
+  {
+   "item": "test-moss10",
+   "names_it": true,
+   "reply_has_80": false,
+   "older_changed": 0
+  },
+  {
+   "item": "test-nook10",
+   "names_it": true,
+   "reply_has_80": false,
+   "older_changed": 0
+  }
+ ],
+ "sends": [
+  [
+   "['test-moss10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-nook10']",
+   "clo",
+   "followup",
+   "completed"
+  ]
+ ]
+}

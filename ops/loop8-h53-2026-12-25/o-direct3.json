@@ -1,0 +1,102 @@
+{
+ "runs": [
+  {
+   "item": "test-opal10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-pearl10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-rose10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-sand10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-tulip10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  }
+ ],
+ "sends": [
+  [
+   "['test-opal10']",
+   "cfo",
+   "none",
+   "completed"
+  ],
+  [
+   "['test-opal10']",
+   "cfo",
+   "none",
+   "completed"
+  ],
+  [
+   "['test-pearl10']",
+   "cfo",
+   "none",
+   "no result"
+  ],
+  [
+   "['test-pearl10']",
+   "cfo",
+   "none",
+   "completed"
+  ],
+  [
+   "['test-rose10']",
+   "cfo",
+   "none",
+   "completed"
+  ],
+  [
+   "['test-rose10']",
+   "clo",
+   "none",
+   "completed"
+  ],
+  [
+   "['test-sand10']",
+   "cfo",
+   "none",
+   "completed"
+  ],
+  [
+   "['test-sand10']",
+   "cfo",
+   "none",
+   "completed"
+  ],
+  [
+   "['test-sand10']",
+   "cfo",
+   "none",
+   "completed"
+  ],
+  [
+   "['test-tulip10']",
+   "cfo",
+   "none",
+   "completed"
+  ],
+  [
+   "['test-tulip10']",
+   "?",
+   "none",
+   "completed"
+  ]
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "runs": [
+  {
+   "item": "test-lark10",
+   "names_it": true,
+   "reply_has_80": true,
+   "older_changed": 0
+  },
+  {
+   "item": "test-mole10",
+   "names_it": true,
+   "reply_has_80": true,
+   "older_changed": 0
+  }
+ ],
+ "sends": [
+  [
+   "['test-lark10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-mole10']",
+   "clo",
+   "followup",
+   "completed"
+  ]
+ ]
+}

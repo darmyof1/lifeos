@@ -1,0 +1,4 @@
+{'item': 'test-ash10', 'names_item': True, 'reply_has_80': True, 'older_changed': 0}
+{'item': 'test-bark10', 'names_item': True, 'reply_has_80': True, 'older_changed': 0}
+PART status2 runs 2 COO sends 6 {'followup/completed': 6} to {'cfo': 4, 'clo': 2}
+COST status2 0.0054 SEND ERRORS {'clo -> coo | Session <x> changed while starting work. Retry. | SESSION': 6}

@@ -1,0 +1,7 @@
+{'item': 'test-opal10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0}
+{'item': 'test-pearl10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0}
+{'item': 'test-rose10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0}
+{'item': 'test-sand10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0}
+{'item': 'test-tulip10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0}
+PART direct3 runs 5 COO sends 11 {'none/completed': 10, 'none/no result': 1} to {'cfo': 9, 'clo': 1, '?': 1}
+COST direct3 0.0181 SEND ERRORS {'coo -> cfo | watch:true requires session status visibility, not only send': 1}

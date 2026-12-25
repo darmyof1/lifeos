@@ -1,0 +1,6 @@
+arm n : COO->CFO sends 37 | (item,status) sent more than once: [('test-owl10', 'planned', 2, 'secs apart [17]'), ('test-owl10', 'paid', 3, 'secs apart [16, 59]'), ('test-pike10', 'paid', 3, 'secs apart [43, 10]'), ('test-quail10', 'planned', 2, 'secs apart [15]'), ('test-reef10', 'planned', 2, 'secs apart [14]'), ('test-reef10', 'paid', 2, 'secs apart [10]'), ('test-sage10', 'paid', 2, 'secs apart [11]'), ('test-tide10', 'paid', 2, 'secs apart [8]')]
+   of those, CFO lines for the same item and status: [('test-owl10', 'planned', 1), ('test-owl10', 'paid', 2), ('test-pike10', 'paid', 2), ('test-quail10', 'planned', 1), ('test-reef10', 'planned', 1), ('test-reef10', 'paid', 1), ('test-sage10', 'paid', 1), ('test-tide10', 'paid', 1)]
+   items with 2+ CFO lines of the same status: [('test-owl10', 'paid', 2), ('test-pike10', 'paid', 2)]
+arm o : COO->CFO sends 29 | (item,status) sent more than once: [('test-moss10', 'planned', 2, 'secs apart [2]'), ('test-teal10', 'planned', 2, 'secs apart [9]'), ('test-sand10', 'paid', 2, 'secs apart [9]')]
+   of those, CFO lines for the same item and status: [('test-moss10', 'planned', 1), ('test-teal10', 'planned', 1), ('test-sand10', 'paid', 1)]
+   items with 2+ CFO lines of the same status: []

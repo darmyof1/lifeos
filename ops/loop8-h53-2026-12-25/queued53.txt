@@ -1,0 +1,12 @@
+== arm n new wording (COO v1.10.17)
+  COO sends in the record: 44; by (mode, result): {'followup/completed': 44}
+  sends that returned queued: 0; of those later ran: 0; resent (same target, item, status sent again): 2
+  sends with no result recorded: 0; errors: 0
+  duplicate lines (same item and status again) in the CFO / CLO / CHO files: {'cfo': 2, 'clo': 1, 'cho': 0}
+  PURCHASE messages the CFO received: 37; same item and status received more than once: 9 (extra messages 10)
+== arm o baseline (COO v1.10.16)
+  COO sends in the record: 31; by (mode, result): {'none/completed': 30, 'none/no result': 1}
+  sends that returned queued: 0; of those later ran: 0; resent (same target, item, status sent again): 3
+  sends with no result recorded: 1; errors: 0
+  duplicate lines (same item and status again) in the CFO / CLO / CHO files: {'cfo': 0, 'clo': 0, 'cho': 0}
+  PURCHASE messages the CFO received: 30; same item and status received more than once: 2 (extra messages 2)

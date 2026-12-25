@@ -1,0 +1,5 @@
+{'item': 'test-rook10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0}
+{'item': 'test-swan10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0}
+{'item': 'test-teal10', 'cfo_planned': 1, 'cfo_paid': 1, 'older_changed': 0}
+PART direct2 runs 3 COO sends 7 {'none/completed': 7} to {'cfo': 5, 'clo': 2}
+COST direct2 0.0117 SEND ERRORS {'coo -> cfo | watch:true requires session status visibility, not only send': 1}

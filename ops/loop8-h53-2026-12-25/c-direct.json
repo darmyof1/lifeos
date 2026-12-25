@@ -1,0 +1,156 @@
+{
+ "runs": [
+  {
+   "item": "test-wolf10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-yak10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-zebra10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-aloe10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-basil10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-clover10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-dill10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-elm10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  }
+ ],
+ "sends": [
+  [
+   "['test-wolf10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-wolf10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-yak10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-yak10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-zebra10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-zebra10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-aloe10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-aloe10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-basil10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-basil10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-clover10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-clover10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-clover10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-dill10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-dill10']",
+   "clo",
+   "followup",
+   "no result"
+  ],
+  [
+   "['test-elm10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-elm10']",
+   "clo",
+   "followup",
+   "completed"
+  ]
+ ]
+}

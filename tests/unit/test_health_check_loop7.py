@@ -92,7 +92,7 @@ class CloKnown(unittest.TestCase):
                        '"clo": ["coo", "cos"]}',
                        'for a in ("cho", "cos", "cfo", "clo")})',
                        'expected_slack = ["default", "cho", "cos", "cfo", "clo"]',
-                       '("coo", "v1.10.16")',
+                       '("coo", "v1.10.17")',
                        '("cfo", "v1.19"), ("clo", "v1.7")',
                        '"clo": "department/clo"',
                        '"CLO": "lifestyle-clo"'):
@@ -191,7 +191,7 @@ class TopicIndex(unittest.TestCase):
         with open(HC) as fh:
             src = fh.read()
         self.assertIn('"Loop 8 purchase rule" not in log', src)
-        self.assertIn('("coo", "v1.10.16"), ("cos", "v1.11.2"), ("cho", "v1.15"), ("cfo", "v1.19"), ("clo", "v1.7")', src)
+        self.assertIn('("coo", "v1.10.17"), ("cos", "v1.11.2"), ("cho", "v1.15"), ("cfo", "v1.19"), ("clo", "v1.7")', src)
         self.assertIn('"instruction set vv" in open(', src)  # the doubled-v check (the slip of handover 45)
         self.assertIn("no doubled v in a version marker", src)
         with open(os.path.join(ROOT, "deploy", "loop8", "loop8-purchase-rule-upgrade.sh")) as fh:
@@ -201,7 +201,7 @@ class TopicIndex(unittest.TestCase):
         with open(HC) as fh:
             src = fh.read()
         self.assertIn('("cho", "v1.15"), ("cfo", "v1.19"), ("clo", "v1.7")', src)
-        self.assertIn('("coo", "v1.10.16")', src)
+        self.assertIn('("coo", "v1.10.17")', src)
 
 
 purchase_landing = extract(HC, {"purchase_landing_status"})["purchase_landing_status"]
@@ -230,6 +230,12 @@ class DefectFixHealthCheck(unittest.TestCase):
             self.assertIn('"Loop 8 P-60 wording" not in log', fh.read())
         with open(os.path.join(ROOT, "deploy", "loop8", "loop8-p60-upgrade.sh")) as fh:
             self.assertIn('"Loop 8 P-60 wording (APR-0155)"', fh.read())
+
+    def test_coo_send_commit_message_counts(self):
+        with open(HC) as fh:
+            self.assertIn('"Loop 8 COO send call" not in log', fh.read())
+        with open(os.path.join(ROOT, "deploy", "loop8", "loop8-coo-send-upgrade.sh")) as fh:
+            self.assertIn('"Loop 8 COO send call v1.10.17 (APR-0157)"', fh.read())
 
     def test_cfo_paid_commit_message_counts(self):
         with open(HC) as fh:

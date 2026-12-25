@@ -1,0 +1,102 @@
+{
+ "runs": [
+  {
+   "item": "test-owl10",
+   "cfo_planned": 1,
+   "cfo_paid": 2,
+   "older_changed": 0
+  },
+  {
+   "item": "test-pike10",
+   "cfo_planned": 1,
+   "cfo_paid": 2,
+   "older_changed": 0
+  },
+  {
+   "item": "test-quail10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  }
+ ],
+ "sends": [
+  [
+   "['test-owl10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-owl10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-owl10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-pike10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-pike10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-owl10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-owl10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-owl10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-pike10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-pike10']",
+   "clo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-quail10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-quail10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-quail10']",
+   "cfo",
+   "followup",
+   "completed"
+  ]
+ ]
+}

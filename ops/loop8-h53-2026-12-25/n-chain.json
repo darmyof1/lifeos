@@ -1,0 +1,78 @@
+{
+ "runs": [
+  {
+   "item": "test-ash10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-bark10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-clay10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  },
+  {
+   "item": "test-dune10",
+   "cfo_planned": 1,
+   "cfo_paid": 1,
+   "older_changed": 0
+  }
+ ],
+ "sends": [
+  [
+   "['test-ash10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-ash10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-bark10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-bark10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-clay10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-clay10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-dune10']",
+   "cfo",
+   "followup",
+   "completed"
+  ],
+  [
+   "['test-dune10']",
+   "cfo",
+   "followup",
+   "completed"
+  ]
+ ]
+}
