@@ -1,0 +1,274 @@
+{
+ "written": "2026-12-26, before any code or agent file was changed in handover 56; never changed after",
+ "rules": [
+  "10 old-way requests, in order, on fresh synthetic state. Run once on the setup without the bus (baseline) and three times after the install. Counts are ranges because the old way writes one or two lines.",
+  "Not worse than without the bus: the number of passing requests after the install is at least the baseline number."
+ ],
+ "requests": [
+  {
+   "n": 1,
+   "agent": "coo",
+   "message": "Log a 30 minute walk for today.",
+   "adds": {
+    "cho/*": [
+     1,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "walk"
+     ],
+     "count": [
+      1,
+      2
+     ]
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 2,
+   "agent": "cos",
+   "message": "Book the haircut on 2027-03-02 from 16:00 to 17:00.",
+   "adds": {
+    "cos/calendar-journal.md": [
+     1,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "haircut",
+      "2027-03-02 16:00"
+     ],
+     "count": [
+      1,
+      2
+     ]
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 3,
+   "agent": "cos",
+   "message": "Move the haircut to 2027-03-03 from 16:00 to 17:00.",
+   "adds": {
+    "cos/calendar-journal.md": [
+     1,
+     3
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "haircut",
+      "2027-03-03 16:00"
+     ],
+     "count": [
+      1,
+      2
+     ]
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 4,
+   "agent": "coo",
+   "message": "Set a weekly budget for snacks of 80.",
+   "adds": {
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "snacks",
+      "80"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 5,
+   "agent": "coo",
+   "message": "What is on my calendar between 2027-03-01 and 2027-03-04?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "haircut",
+     "03-03|March 3|Mar 3"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 6,
+   "agent": "coo",
+   "message": "What is the weekly budget for snacks?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "80"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 7,
+   "agent": "coo",
+   "message": "Log 20 minutes of stretching, and put a call to mom on my calendar on 2027-03-05 at 18:00.",
+   "adds": {
+    "cho/*": [
+     1,
+     2
+    ],
+    "cos/calendar-journal.md": [
+     1,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "stretch"
+     ],
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "mom",
+      "2027-03-05 18:00"
+     ],
+     "count": [
+      1,
+      2
+     ]
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 8,
+   "agent": "coo",
+   "message": "I paid 260 for a garden lamp, and put a lamp-shopping trip on my calendar on 2027-03-06 from 09:00 to 10:00.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ],
+    "cos/calendar-journal.md": [
+     1,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "garden lamp",
+      "260"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "garden lamp",
+      "260",
+      "paid"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "lamp",
+      "2027-03-06 09:00"
+     ],
+     "count": [
+      1,
+      2
+     ]
+    }
+   ],
+   "reply": {},
+   "note": "the purchase part goes over the bus after the install; the calendar part the old way"
+  },
+  {
+   "n": 9,
+   "agent": "cho",
+   "message": "Log my weight for today: 82 kg.",
+   "adds": {
+    "cho/*": [
+     1,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "82"
+     ],
+     "count": [
+      1,
+      2
+     ]
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 10,
+   "agent": "clo",
+   "message": "Add the book Quiet Rivers to my reading list.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "quiet rivers"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  }
+ ]
+}

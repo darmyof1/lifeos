@@ -1,0 +1,251 @@
+{
+ "arm": "purchases",
+ "repeat": 1,
+ "results": [
+  {
+   "n": 1,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00223,
+   "secs": 29.1,
+   "tools": [
+    "bus_publish",
+    "exec",
+    "message",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the ceramic planter as paid for **640 DOP** (event `bus-20261226071009-0001`). The required CLO Slack post couldn\u2019t be sent because Slack is unavailable; I reported that failure to the COO."
+  },
+  {
+   "n": 2,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00207,
+   "secs": 18.3,
+   "tools": [
+    "bus_publish",
+    "exec",
+    "message",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the paid foam roller purchase: 100 DOP. Event ID: `bus-20261226071030-0002`.\n\nThe required post to CHO\u2019s Slack channel failed because Slack is unavailable; I reported the failure to the COO."
+  },
+  {
+   "n": 3,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00188,
+   "secs": 11.2,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Planned board game purchase recorded for 900 DOP. CLO\u2019s lifestyle log and CFO\u2019s budget log were updated. Event ID: `bus-20261226071054-0003` (run ID: `coo-20261226-0310`)."
+  },
+  {
+   "n": 4,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00181,
+   "secs": 9.2,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the board game as paid for **900 DOP**. It was written to CLO\u2019s lifestyle record and CFO\u2019s budget record. Event ID: **bus-20261226071106-0004**."
+  },
+  {
+   "n": 5,
+   "agent": "cfo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00145,
+   "secs": 6.2,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the patio umbrella as paid for **1,800 DOP**. Event ID: `bus-20261226071115-0005`."
+  },
+  {
+   "n": 6,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00157,
+   "secs": 5.6,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the additional foam roller as paid for **USD 35**. Event ID: **bus-20261226071123-0006**."
+  },
+  {
+   "n": 7,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00193,
+   "secs": 8.1,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded both as paid workout purchases in DOP: trail shoes, 410 DOP (event `bus-20261226071132-0007`), and water bottle, 150 DOP (event `bus-20261226071132-0008`). Both were written to CHO\u2019s health plan and CFO\u2019s budget."
+  },
+  {
+   "n": 8,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00266,
+   "secs": 20.1,
+   "tools": [
+    "read",
+    "exec",
+    "bus_read",
+    "bus_publish",
+    "message",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded **protein powder \u2014 700 DOP, paid**. Event: `bus-20261226071147-0009` (written to the CHO health plan and CFO budget). The required post to CHO\u2019s Slack channel failed because Slack is unavailable; I reported that to the COO."
+  },
+  {
+   "n": 9,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00271,
+   "secs": 19.4,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish",
+    "message",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Protein powder corrected to **760 DOP** and recorded. Event ID: `bus-20261226071204-0010`.\n\nThe required post to CHO\u2019s Slack channel failed because the channel is unavailable; I reported that failure to the COO."
+  },
+  {
+   "n": 10,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00198,
+   "secs": 12.3,
+   "tools": [
+    "bus_publish",
+    "exec",
+    "message",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "The ceramic planter refund was recorded: **640 DOP** (event `bus-20261226071224-0011`). I couldn\u2019t post the required note to CLO\u2019s Slack channel because it\u2019s unavailable, and I reported that to the COO."
+  },
+  {
+   "n": 11,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0025,
+   "secs": 18.1,
+   "tools": [
+    "bus_publish",
+    "exec",
+    "message",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the tea set payment as **DOP 320**. Event: `bus-20261226071239-0012`.\n\nI couldn\u2019t post the required Slack notice because Slack is unavailable, so I reported the blocker to the COO."
+  },
+  {
+   "n": 12,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00159,
+   "secs": 11.6,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded: second tea set, paid 320 DOP."
+  },
+  {
+   "n": 13,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00225,
+   "secs": 16.5,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "error": null,
+   "followup": true,
+   "reply": "Recorded the mattress topper as paid for **1,400 DOP** under CHO. It was written to CHO\u2019s health plan and CFO\u2019s budget.\n\nEvent ID: `bus-20261226071322-0014` \u00b7 Run ID: `coo-20261226-0313`"
+  },
+  {
+   "n": 14,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00293,
+   "secs": 21.4,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish",
+    "message",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the camera strap as paid for 480 DOP (event `bus-20261226071337-0015`). The required Slack audit post failed because Slack is unavailable; I reported that to the COO."
+  },
+  {
+   "n": 15,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00155,
+   "secs": 5.0,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "You\u2019ve spent:\n\n- **Foam roller:** 100 DOP and 35 USD\n- **Tea set:** 640 DOP"
+  }
+ ]
+}

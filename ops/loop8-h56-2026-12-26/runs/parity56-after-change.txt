@@ -1,0 +1,5 @@
+PASS  parity coo/AGENTS.md (live = repo agent-files/executive/coo/AGENTS.md)          sha256 equal
+PASS  parity cos/AGENTS.md (live = repo agent-files/executive/cos/AGENTS.md)          sha256 equal
+FAIL  parity cho/AGENTS.md (live = repo agent-files/department/cho/AGENTS.md)         live fc54e4e2068e, repo 36b024a081
+PASS  parity cfo/AGENTS.md (live = repo agent-files/department/cfo/AGENTS.md)         sha256 equal
+PASS  parity clo/AGENTS.md (live = repo agent-files/department/clo/AGENTS.md)         sha256 equal

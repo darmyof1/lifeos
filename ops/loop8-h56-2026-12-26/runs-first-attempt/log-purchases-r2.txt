@@ -1,0 +1,16 @@
+01 clo  pass 0.0013 USD  16.3s 
+02 cho  pass 0.0019 USD  15.9s 
+03 coo  pass 0.0028 USD  17.6s 
+04 coo  pass 0.0022 USD  14.0s 
+05 cfo  pass 0.0015 USD   6.5s 
+06 coo  pass 0.0016 USD   7.5s 
+07 coo  pass 0.0019 USD   9.7s 
+08 cho  pass 0.0024 USD  15.8s 
+09 cho  pass 0.0028 USD  19.4s 
+10 clo  pass 0.0031 USD  24.1s 
+11 clo  pass 0.0020 USD  16.3s 
+12 clo  pass 0.0021 USD  16.0s 
+13 coo  fail 0.0014 USD   4.3s 0 added lines in cfo/budget.md hold mattress topper+1400+paid+cho (expected [1, 1]); 0 added lines in cho/* hold mattress topper+1400 (expected [1, 1]); cfo/budget.md gained 0 lines, expected 1 to 1; cho/* gained 0 lines, expected 1 to 1
+14 clo  pass 0.0031 USD  25.1s 
+15 coo  pass 0.0016 USD   5.7s 
+score 14 of 15

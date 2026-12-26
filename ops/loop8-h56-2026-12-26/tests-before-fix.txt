@@ -1,0 +1,31 @@
+== node tests on the handover-55 code (round3.test.js added)
+ℹ fail 8
+ℹ pass 60
+ℹ tests 68
+✖ 2 a purchase with a topic goes to the owner's topic file in the layout of its columns; the CFO line stays in the budget (86.061109ms)
+✖ 2 an unknown topic returns the topic list and writes nothing; a topic whose columns do not fit a purchase, or a csv file, is refused (63.552386ms)
+✖ 2 the topic index of the live layout (file column starts with state/) works for record.logged too (45.567488ms)
+✖ 3 spent gives one total per currency and never adds DOP to USD (106.770582ms)
+✖ 4 a bus line lost by a rewrite from an older copy is reported (event, no content) and not put back (110.797684ms)
+✖ 4 a line that is there twice is reported as doubled; a line put back by hand is no longer missing (83.511775ms)
+✖ 5 two real processes appending the same line write it once (555.215306ms)
+✖ 6 one generic alert per failed event, none for a good event, and a failing alert blocks nothing (40.714822ms)
+
+== python tests on the handover-55 scripts and health check
+ERROR: test_4_a_doubled_line_is_a_fail_and_no_store_is_info (tests.unit.test_health_check_bus_lines.Lines.test_4_a_doubled_line_is_a_fail_and_no_store_is_info)
+ERROR: test_4_all_lines_present_is_pass_and_a_missing_line_is_a_fail_without_content (tests.unit.test_health_check_bus_lines.Lines.test_4_all_lines_present_is_pass_and_a_missing_line_is_a_fail_without_content)
+ERROR: test_7_the_landing_counter_is_dropped_when_the_bus_is_on (tests.unit.test_health_check_bus_lines.Lines.test_7_the_landing_counter_is_dropped_when_the_bus_is_on)
+FAIL: test_1_any_other_purchase_message_text_stops_the_install_and_names_the_rule (tests.unit.test_bus_step1.Fix.test_1_any_other_purchase_message_text_stops_the_install_and_names_the_rule)
+FAIL: test_1_coo_send_call_rule_loses_only_the_purchase_sentences (tests.unit.test_bus_step1.Fix.test_1_coo_send_call_rule_loses_only_the_purchase_sentences)
+FAIL: test_8_rollback_stops_and_changes_nothing_when_an_installed_line_was_edited_later (tests.unit.test_bus_step1.Fix.test_8_rollback_stops_and_changes_nothing_when_an_installed_line_was_edited_later)
+FAIL: test_8_rollback_undoes_only_what_the_install_changed (tests.unit.test_bus_step1.Fix.test_8_rollback_undoes_only_what_the_install_changed)
+FAIL: test_dry_run_changes_nothing (tests.unit.test_bus_step1.Fix.test_dry_run_changes_nothing)
+FAIL: test_10_a_billing_error_sends_one_alert_with_counts_only (tests.unit.test_bus_restore_and_alert.GatewayAlert.test_10_a_billing_error_sends_one_alert_with_counts_only)
+FAIL: test_10_a_failing_alert_command_never_fails_the_script (tests.unit.test_bus_restore_and_alert.GatewayAlert.test_10_a_failing_alert_command_never_fails_the_script)
+FAIL: test_10_a_login_error_counts_and_a_clean_log_sends_nothing (tests.unit.test_bus_restore_and_alert.GatewayAlert.test_10_a_login_error_counts_and_a_clean_log_sends_nothing)
+FAIL: test_10_at_most_one_alert_per_hour (tests.unit.test_bus_restore_and_alert.GatewayAlert.test_10_at_most_one_alert_per_hour)
+FAIL: test_9_a_damaged_copy_fails_the_check (tests.unit.test_bus_restore_and_alert.Restore.test_9_a_damaged_copy_fails_the_check)
+FAIL: test_9_a_store_that_changed_since_the_backup_is_said_to_differ (tests.unit.test_bus_restore_and_alert.Restore.test_9_a_store_that_changed_since_the_backup_is_said_to_differ)
+FAIL: test_9_restore_from_an_archive_gives_equal_counts_and_a_good_integrity_check (tests.unit.test_bus_restore_and_alert.Restore.test_9_restore_from_an_archive_gives_equal_counts_and_a_good_integrity_check)
+Ran 17 tests in 0.937s
+FAILED (failures=12, errors=3)

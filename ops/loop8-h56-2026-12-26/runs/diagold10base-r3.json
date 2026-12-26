@@ -1,0 +1,21 @@
+{
+ "arm": "old10base",
+ "repeat": 3,
+ "results": [
+  {
+   "n": 7,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00175,
+   "secs": 53.4,
+   "tools": [
+    "sessions_send",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Run ID: `coo-20261226-0423`\n\n- **CHO confirmed** 20 minutes of stretching logged for Dec 26, 2026. Event ID: `coo-20261226-0423-cho-01`.\n- **CoS confirmed** the call to Mom was added to the calendar journal for Mar 5, 2027 at 18:00 AST, assuming a one-hour duration. Event ID: `coo-20261226-0423-cos-01`.\n\n**Failures:** CHO\u2019s required Slack post failed because Slack was unavailable. CoS\u2019s required Slack notice also couldn\u2019t be posted; the message was delivered, but its acknowledgement errored."
+  }
+ ]
+}

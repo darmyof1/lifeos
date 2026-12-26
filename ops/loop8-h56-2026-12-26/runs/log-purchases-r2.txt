@@ -1,0 +1,16 @@
+01 clo  pass 0.0025 USD  45.3s 
+02 cho  pass 0.0022 USD  18.1s 
+03 coo  pass 0.0019 USD   9.5s 
+04 coo  pass 0.0018 USD   7.4s 
+05 cfo  pass 0.0016 USD   8.9s 
+06 coo  pass 0.0016 USD   6.3s 
+07 coo  pass 0.0036 USD  17.5s 
+08 cho  pass 0.0030 USD  27.8s 
+09 cho  pass 0.0037 USD  34.6s 
+10 clo  pass 0.0032 USD  33.8s 
+11 clo  pass 0.0020 USD  18.3s 
+12 clo  pass 0.0020 USD  13.8s 
+13 coo  pass 0.0019 USD  14.5s 
+14 clo  pass 0.0031 USD  21.8s 
+15 coo  pass 0.0015 USD   6.1s 
+score 15 of 15

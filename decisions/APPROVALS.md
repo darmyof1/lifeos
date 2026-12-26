@@ -1949,3 +1949,19 @@ Meaning:
 Closes: none
 Changeable: yes. A change is a new APR entry.
 Applies to: deploy/loop8/bus-plugin/; deploy/after-loop7/handover-56-claude-code-vm.md
+
+## APR-0162 - Purchases on the bus, live (bus step 1, handover 56 Part 2)
+Status: approved
+Decided by: CEO
+Your answer: takes effect only when the CEO writes "install 56" to Claude Code; running this script records the terms, not the start. Without "install 56" nothing is installed.
+Evidence: ops/handover-2026-12-26-claude-code-report-56-part1.md with its review; ops/loop8-h56-2026-12-26/; design/event-bus.md
+Meaning:
+- Purchases (planned, paid, corrected, refunded) told to the COO, CHO, CFO or CLO go through the bus: code writes the owner line and the CFO line. The old Purchases (P-57) rules and the purchase sentences of the COO's Send call rule (P-62) leave. Everything else stays the old way. The CoS does not change.
+- For purchases, code is the dispatcher (APR-0009 stays for the rest). Any of the four agents may read any purchase event.
+- The three bus tools are added to those four agents; the bus store is in ~/loop1/bus and in the weekly backup; the health check watches it.
+- Generic phone alerts from the live system: a failed or missing bus line, and a billing or login error (at most one an hour).
+- Claude Code rolls back at once if a purchase line is missing or double, an older line changed, the health check shows a FAIL it cannot explain from the test, or an agent stops answering.
+- Accepted: the old-way comparison mark was missed (27 of 30 against 29 of 30) for reasons outside this step. Known limit: two identical purchases sent before the first answer count as one, and the agent says so.
+Closes: none
+Changeable: yes. A change is a new APR entry.
+Applies to: deploy/loop8/bus-plugin/; deploy/loop8/bus-step1/; deploy/loop1/health-check.py; scripts/ops/backup-weekly.sh; scripts/ops/gateway-error-alert.sh; deploy/after-loop7/handover-56-claude-code-vm.md

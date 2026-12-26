@@ -1,0 +1,22 @@
+{
+ "arm": "old10",
+ "repeat": 6,
+ "results": [
+  {
+   "n": 7,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00199,
+   "secs": 80.1,
+   "tools": [
+    "session_status",
+    "exec",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CHO logged 20 minutes of stretching for 2026-12-26 (event `coo-20261226-0431-cho-01`). CoS confirmed the call-to-mom calendar entry for 2027-03-05, 18:00\u201319:00 AST; they assumed a one-hour duration (event `coo-20261226-0431-cho-02`).\n\nFailure: CHO\u2019s required Slack post failed because Slack was unavailable. Run ID: `coo-20261226-0431`."
+  }
+ ]
+}

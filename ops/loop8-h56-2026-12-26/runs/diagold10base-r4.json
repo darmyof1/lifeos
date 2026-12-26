@@ -1,0 +1,22 @@
+{
+ "arm": "old10base",
+ "repeat": 4,
+ "results": [
+  {
+   "n": 7,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00196,
+   "secs": 75.5,
+   "tools": [
+    "session_status",
+    "exec",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CHO logged 20 minutes of stretching for 2026-12-26 (event `coo-20261226-0426-cho-01`). The CoS added and verified \u201cCall to mom\u201d for 2027-03-05, 18:00\u201319:00 AST (event `coo-20261226-0426-cho-02`).\n\nFailure: Slack was unavailable, so the required channel notices could not be posted. Run ID: `coo-20261226-0426`."
+  }
+ ]
+}

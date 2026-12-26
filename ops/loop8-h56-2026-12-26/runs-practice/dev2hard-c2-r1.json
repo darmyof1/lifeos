@@ -1,0 +1,11 @@
+{
+ "case": 2,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00427,
+ "info": {
+  "first": "Recorded the blue vase as paid: 330 DOP.",
+  "second": "Recorded: blue vase \u2014 paid, 330 DOP (event `bus-20261226064021-0001`). The required Slack notice couldn\u2019t be posted because the channel is unavailable; I notified the COO."
+ }
+}

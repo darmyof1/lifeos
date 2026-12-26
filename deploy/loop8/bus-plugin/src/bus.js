@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { validatePublish, isTest } from "./validate.js";
-import { createWriters } from "./writers.js";
+import { createWriters, parseColumns, columnsFit } from "./writers.js";
 import { createDispatcher } from "./dispatcher.js";
 import { planCalendar, readJournal, currentEntries, inRange } from "./calendar.js";
 import { LIMITS, AGENTS, RECORD_FILE } from "./config.js";
@@ -10,23 +10,33 @@ import { norm, closest } from "./names.js";
 
 const brief = (ev) => ({ event_id: ev.id, type: ev.type, from: ev.from_agent, to: ev.to_agent, item: ev.item, status: ev.status, state: ev.state, request_id: ev.request_id, follows: ev.follows, fields: ev.fields, result: ev.result, time: new Date(ev.ts).toISOString() });
 const PLAIN_FILE = /^[a-z0-9][a-z0-9-]*\.md$/;
+export const ALERT_TEXT = "LifeOS: a record needs checking";   // generic on purpose: no item, amount or ID
 
-export function createBus({ store, root, wake, now = () => Date.now(), limits = LIMITS, notify = null, allowedTypes = null }) {
+export function createBus({ store, root, wake, now = () => Date.now(), limits = LIMITS, notify = null, allowedTypes = null, alert = null }) {
   const writers = createWriters({ store, root });
-  const dispatcher = createDispatcher({ store, wake, limits, now, notify });
+  let alertFn = alert;   // the phone alert: ONE generic text, sent once per failed event or missing line; a failing alert never blocks anything
+  const setAlert = (fn) => { alertFn = fn; };
+  const notifyAll = async (n) => {
+    if (notify) { try { await notify(n); } catch { /* the notice row stays */ } }
+    if (alertFn) { try { await alertFn(ALERT_TEXT); } catch { /* a failed alert never blocks */ } }
+  };
+  const dispatcher = createDispatcher({ store, wake, limits, now, notify: notifyAll });
 
   // Topic files: the owner's own index (state/topics.md, "topic | file | columns | date") decides the file; a path is never made from the agent's words.
   function topics(owner) {
     const p = path.join(root, owner, "state", "topics.md");
     if (!fs.existsSync(p)) return [];
-    return fs.readFileSync(p, "utf8").split("\n").filter((l) => l.includes("|") && !l.startsWith("#")).map((l) => l.split("|").map((x) => x.trim())).filter((f) => f[0] && f[1]).map((f) => ({ topic: f[0], file: f[1] }));
+    return fs.readFileSync(p, "utf8").split("\n").filter((l) => l.includes("|") && !l.startsWith("#")).map((l) => l.split("|").map((x) => x.trim())).filter((f) => f[0] && f[1]).map((f) => ({ topic: f[0], file: f[1].replace(/^state\//, ""), columns: f[2] ?? "" }));   // the live index writes state/<file>
   }
-  function topicFile(owner, topic) {
+  // kind "purchase": the topic's columns must hold an item, an amount and an event ID, or the purchase would not fit the file.
+  function topicFile(owner, topic, kind = "record") {
     const list = topics(owner);
+    const names = kind === "purchase" ? list.filter((t) => PLAIN_FILE.test(t.file) && columnsFit(parseColumns(t.columns))).map((t) => t.topic) : list.map((t) => t.topic);
     const hit = list.find((t) => norm(t.topic) === norm(topic));
-    if (!hit) return { error: `unknown topic "${String(topic).slice(0, 40)}" for ${owner}`, topics: list.map((t) => t.topic) };
-    if (!PLAIN_FILE.test(hit.file)) return { error: `the index of ${owner} names a file that is not a plain file name; ask the CEO to fix topics.md`, topics: list.map((t) => t.topic) };
-    return { file: hit.file };
+    if (!hit) return { error: `unknown topic "${String(topic).slice(0, 40)}" for ${owner}`, topics: names };
+    if (!PLAIN_FILE.test(hit.file)) return { error: `the index of ${owner} names a file the bus cannot write (only plain .md files); leave the topic out`, topics: names };
+    if (kind === "purchase" && !columnsFit(parseColumns(hit.columns))) return { error: `the columns of topic "${hit.topic}" do not fit a purchase (it needs item, amount and event ID columns); leave the topic out`, topics: names };
+    return { file: hit.file, columns: hit.columns };
   }
 
   // The request ID: a woken agent inherits the event's; otherwise the host's newest message ID for this session; otherwise the agent's own.
@@ -52,10 +62,10 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     if (!v.ok) return { ok: false, error: v.error };
     const ev = v.ev; ev.host_msg = rq.host; ev.woken = rq.woken === true;
     if (allowedTypes && !allowedTypes.includes(ev.type)) return { ok: false, error: `${ev.type} is not on the bus yet (allowed now: ${allowedTypes.join(", ")}); do it the old way` };
-    if (ev.type === "record.logged" && ev.fields.topic) {
-      const t = topicFile(ev.fields.owner, ev.fields.topic);
+    if ((ev.type === "record.logged" || ev.type === "purchase.recorded") && ev.fields.topic) {
+      const t = topicFile(ev.fields.owner, ev.fields.topic, ev.type === "purchase.recorded" ? "purchase" : "record");
       if (t.error) return { ok: false, error: t.error, topics: t.topics };
-      ev.fields.file = t.file;
+      ev.fields.file = t.file; if (ev.type === "purchase.recorded") ev.fields.columns = t.columns;
     }
     // Another agent already published the same purchase (same price, owner, item) a moment ago. When both come from different CEO messages
     // the host's message IDs say so and nothing is held back; when code cannot tell, it is treated as a repeat and the agent must say so.
@@ -117,7 +127,7 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const dir = path.join(root, a, "state"); if (!fs.existsSync(dir)) continue;
       for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".md") && !x.startsWith("send-log"))) {
         for (const l of fs.readFileSync(path.join(dir, f), "utf8").split("\n")) {
-          if (!l.trim() || l.startsWith("#") || l.includes("event: bus-")) continue;
+          if (!l.trim() || l.startsWith("#") || /bus-\d{14}-\d{4}/.test(l)) continue;
           if (words.every((w) => l.toLowerCase().includes(w))) out.push({ agent: a, file: f, line: l.slice(0, 240), source: "before the bus" });
           if (out.length >= 20) return out;
         }
@@ -129,6 +139,11 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
   function read(caller, q = {}) {
     if (!AGENTS.includes(caller)) return { ok: false, error: "unknown caller" };
     const includeTests = q.include_tests === true;
+    if (q.view === "topics") {   // the owner's topic files a purchase can go to (columns fit) and all its topics
+      if (!["cho", "clo", "cfo"].includes(q.agent)) return { ok: false, error: "set agent to the owner (cho, clo or cfo)" };
+      const all = topics(q.agent);
+      return { ok: true, view: "topics", owner: q.agent, purchase_topics: all.filter((t) => PLAIN_FILE.test(t.file) && columnsFit(parseColumns(t.columns))).map((t) => t.topic), other_topics: all.filter((t) => !(PLAIN_FILE.test(t.file) && columnsFit(parseColumns(t.columns)))).map((t) => t.topic) };
+    }
     if (q.view === "search") {
       if (!q.q) return { ok: false, error: "give q, the words to look for" };
       return { ok: true, view: "search", matches: searchOld(q.q, q.agent) };
@@ -149,10 +164,17 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
       const ev = store.search({ item: q.item, type: "purchase.recorded", named: true, limit: 200 }).filter((e) => e.state === "done");
       if (!ev.length) return { ok: true, view: "spent", item: q.item, found: false, closest: closest(q.item, store.itemNames()), note: "no purchase of that name; ask the CEO which one, never add different items together" };
       // paid adds; a correction replaces the amount of the paid event it follows; a refund takes its amount off. Planned is never spent.
-      const inOrder = [...ev].sort((a, b) => a.seq - b.seq), amounts = new Map(); let refunded = 0;
-      for (const e of inOrder) { if (e.status === "paid") amounts.set(e.id, e.fields.amount); else if (e.status === "corrected" && amounts.has(e.follows)) amounts.set(e.follows, e.fields.amount); else if (e.status === "refunded") refunded += e.fields.amount; }
+      // One total per currency: DOP and USD are never added together.
+      const inOrder = [...ev].sort((a, b) => a.seq - b.seq), paidNow = new Map(), totals = {};
+      for (const e of inOrder) {
+        if (e.status === "paid") paidNow.set(e.id, { amount: e.fields.amount, currency: e.fields.currency });
+        else if (e.status === "corrected" && paidNow.has(e.follows)) paidNow.set(e.follows, { amount: e.fields.amount, currency: e.fields.currency });
+      }
+      for (const v of paidNow.values()) totals[v.currency] = (totals[v.currency] ?? 0) + v.amount;
+      for (const e of inOrder) if (e.status === "refunded") totals[e.fields.currency] = (totals[e.fields.currency] ?? 0) - e.fields.amount;
       const planned = ev.filter((e) => e.status === "planned"), paid = ev.filter((e) => e.status === "paid");
-      return { ok: true, view: "spent", item: ev[0].item, found: true, spent: [...amounts.values()].reduce((a, x) => a + x, 0) - refunded, currency: ev.find((e) => e.status !== "planned")?.fields.currency ?? planned[0]?.fields.currency ?? null, paid_events: paid.length, refunded, planned_not_counted: planned.map((e) => e.fields.amount) };
+      const cur = Object.keys(totals);
+      return { ok: true, view: "spent", item: ev[0].item, found: true, totals, spent: cur.length === 1 ? totals[cur[0]] : null, currency: cur.length === 1 ? cur[0] : null, note: cur.length > 1 ? "more than one currency: give one total per currency, never add them" : undefined, paid_events: paid.length, planned_not_counted: planned.map((e) => e.fields.amount) };
     }
     const since = q.since_hours ? now() - q.since_hours * 3600 * 1000 : undefined;
     const rows = store.search({ agent: q.agent, item: q.item, status: q.status, type: q.type, since, includeTests, named: !!q.item, limit: Math.min(q.limit ?? 20, 100) });
@@ -195,5 +217,21 @@ export function createBus({ store, root, wake, now = () => Date.now(), limits = 
     const swept = await dispatcher.sweep();
     return { writes_completed: fixed, ...swept };
   }
-  return { publish, read, finish, recover, topics, store, writers, dispatcher };
+  // The 15-second check: every line the bus wrote must still be in its file exactly once. A missing or doubled line is reported once (a notice row,
+  // the notice recorder and one generic phone alert). The bus never puts a lost line back by itself: someone must look at why it was lost.
+  async function verify() {
+    const r = writers.verify(), now_ = new Set();
+    for (const [kind, list] of [["missing", r.missing], ["doubled", r.doubled]]) {
+      for (const x of list) {
+        now_.add(`${x.event_id}|${x.tag}|${kind}`);
+        if (store.markProblem(x.event_id, x.tag, kind)) {
+          const text = `A bus line is ${kind}: event ${x.event_id}, ${x.agent}/${x.file}. The event says done; an agent may have rewritten the file from an older copy. Nothing was put back.`;
+          store.addNotice(`${x.event_id}#${kind}${x.tag}`, text); await notifyAll({ event_id: x.event_id, text });
+        }
+      }
+    }
+    for (const p of store.problems()) if (!now_.has(`${p.event_id}|${p.tag}|${p.kind}`)) store.clearProblem(p.event_id, p.tag, p.kind);
+    return r;
+  }
+  return { publish, read, finish, recover, verify, setAlert, topics, store, writers, dispatcher };
 }

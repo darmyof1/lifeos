@@ -1,0 +1,11 @@
+01 coo  pass 0.0016 USD  40.7s 
+02 cos  pass 0.0038 USD  37.5s 
+03 cos  pass 0.0041 USD  31.7s 
+04 coo  pass 0.0016 USD  26.9s 
+05 coo  pass 0.0019 USD  16.5s 
+06 coo  pass 0.0016 USD  11.0s 
+07 coo  fail 0.0018 USD  44.6s 0 added lines in cos/calendar-journal.md hold mom+2027-03-05 18:00 (expected [1, 2]); cos/calendar-journal.md gained 0 lines, expected 1 to 2
+08 coo  pass 0.0029 USD  40.1s 
+09 cho  pass 0.0026 USD  21.9s 
+10 clo  pass 0.0030 USD  24.8s 
+score 9 of 10

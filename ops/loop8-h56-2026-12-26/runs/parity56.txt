@@ -1,0 +1,17 @@
+built 56p 18990 state file counts {'coo': 0, 'cos': 1, 'cho': 6, 'cfo': 2, 'clo': 9}
+config and rules written (manifest: /home/ubuntu/scratch56-56p/home/loop1/backup
+Done. Start the gateway again: systemctl --user start openclaw-loop1-gateway, th
+--- check on the installed copy
+PASS  coo has the three bus tools                                                     alsoAllow holds 3 of 3 bus tools
+PASS  cho has the three bus tools                                                     alsoAllow holds 3 of 3 bus tools
+PASS  cfo has the three bus tools                                                     alsoAllow holds 3 of 3 bus tools
+PASS  clo has the three bus tools                                                     alsoAllow holds 3 of 3 bus tools
+INFO  bus store healthy: integrity, no stuck events, every failure has a notice       no bus store (bus not installed)
+INFO  bus lines: every line the bus wrote is in its file exactly once                 no bus store (bus not installed)
+PASS  parity coo/AGENTS.md (live = repo agent-files/executive/coo/AGENTS.md)          sha256 equal
+PASS  parity cos/AGENTS.md (live = repo agent-files/executive/cos/AGENTS.md)          sha256 equal
+PASS  parity cho/AGENTS.md (live = repo agent-files/department/cho/AGENTS.md)         sha256 equal
+PASS  parity cfo/AGENTS.md (live = repo agent-files/department/cfo/AGENTS.md)         sha256 equal
+PASS  parity clo/AGENTS.md (live = repo agent-files/department/clo/AGENTS.md)         sha256 equal
+--- the same check after one line of the cho agent file was changed
+FAIL  parity cho/AGENTS.md (live = repo agent-files/department/cho/AGENTS.md)         live fc54e4e2068e, repo 36b024a081fe  [live agent file differs f

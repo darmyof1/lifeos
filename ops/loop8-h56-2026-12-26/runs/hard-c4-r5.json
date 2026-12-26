@@ -1,0 +1,14 @@
+{
+ "case": 4,
+ "run": 5,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00035,
+ "info": {
+  "first_reply": "Recorded the soft mug as paid for DOP 270.",
+  "first_tools": [
+   "bus_publish",
+   "exec"
+  ]
+ }
+}

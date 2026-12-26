@@ -36,7 +36,7 @@ export function validatePublish(from, p) {
       if (!ITEM_STATUS.includes(p.status)) return bad("status must be planned, paid, corrected (a corrected amount for an item already paid) or refunded (money back)");
       if (!["clo", "cho"].includes(p.owner)) return bad("owner must be clo or cho (the chief that owns the item)");
       if (!(Number(p.amount) > 0)) return bad("amount must be a number above 0");
-      ev.to = "cfo"; ev.fields = { amount: Number(p.amount), currency: String(p.currency || "DOP").toUpperCase().slice(0, 4), owner: p.owner, note: p.note ? String(p.note).slice(0, 200) : null };
+      ev.to = "cfo"; ev.fields = { amount: Number(p.amount), currency: String(p.currency || "DOP").toUpperCase().slice(0, 4), owner: p.owner, note: p.note ? String(p.note).slice(0, 200) : null, topic: p.topic ? String(p.topic).slice(0, 60) : null };
       const o = mayRequest(from, p.type, p.owner); if (o) return bad(o);
       break;
     }

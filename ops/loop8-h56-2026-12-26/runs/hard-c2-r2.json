@@ -1,0 +1,11 @@
+{
+ "case": 2,
+ "run": 2,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00389,
+ "info": {
+  "first": "Recorded: **green vase \u2014 paid, 330 DOP**. The required Slack update couldn\u2019t be posted because the channel was unavailable.",
+  "second": "This exact event was already stored from this message, so nothing new was written; the first result stands."
+ }
+}

@@ -5,6 +5,14 @@ import sqlite3
 import tempfile
 import unittest
 
+
+def _rd(p, mode="r"):
+    with open(p, mode, **({} if "b" in mode else {"encoding": "utf-8"})) as f: return f.read()
+
+
+def _wr(p, text, mode="w"):
+    with open(p, mode, encoding="utf-8") as f: f.write(text)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HC = os.path.join(ROOT, "deploy", "loop1", "health-check.py")
 
@@ -51,7 +59,7 @@ class BusStore(unittest.TestCase):
         self.assertEqual(STATUS(COUNTS(p, NOW))[0], "PASS")
 
     def test_damaged_file_fails(self):
-        d = tempfile.mkdtemp(); p = os.path.join(d, "bus.sqlite"); open(p, "w").write("not a database at all")
+        d = tempfile.mkdtemp(); p = os.path.join(d, "bus.sqlite"); _wr(p, "not a database at all")
         self.assertEqual(STATUS(COUNTS(p, NOW))[0], "FAIL")
 
 

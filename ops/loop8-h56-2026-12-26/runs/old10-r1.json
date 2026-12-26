@@ -1,0 +1,175 @@
+{
+ "arm": "old10",
+ "repeat": 1,
+ "results": [
+  {
+   "n": 1,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0016,
+   "secs": 58.5,
+   "tools": [
+    "sessions_send",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CHO confirmed the 30-minute walk was logged for 2026-12-26 in the workout tracker. Event ID: `coo-20261226-0314-cho-01`.\n\nFailure: CHO couldn\u2019t post the required update to its Slack channel because Slack was unavailable in that session. Run ID: `coo-20261226-0314`."
+  },
+  {
+   "n": 2,
+   "agent": "cos",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00469,
+   "secs": 36.3,
+   "tools": [
+    "read",
+    "exec",
+    "session_status",
+    "edit",
+    "message",
+    "sessions_list",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Booked **CLO - Haircut - 03022027-0001** for **March 2, 2027, 16:00\u201317:00 AST**. It\u2019s recorded in `state/calendar-journal.md` (event ID: `h56-old10-r1-cos-01`).\n\nThe required CoS Slack notice couldn\u2019t be posted because Slack was unavailable; I reported that to the COO."
+  },
+  {
+   "n": 3,
+   "agent": "cos",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00418,
+   "secs": 39.5,
+   "tools": [
+    "exec",
+    "read",
+    "edit",
+    "message",
+    "conversations_list",
+    "sessions_list",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Moved the haircut to **March 3, 2027, 16:00\u201317:00 AST**. The journal records the old entry as moved and the new entry as written in `state/calendar-journal.md` (event ID: `h56-old10-r1-cos-02`).\n\nThe required CoS Slack notice could not be posted because Slack was unavailable; I reported the failure to the COO."
+  },
+  {
+   "n": 4,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00162,
+   "secs": 33.8,
+   "tools": [
+    "sessions_send",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CFO confirmed the weekly snacks budget is set to **80 DOP**. Event ID: `coo-20261226-0316-cfo-01`.\n\n**Failure (run ID `coo-20261226-0316`):** The required Slack notice could not be posted because Slack is unavailable."
+  },
+  {
+   "n": 5,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00161,
+   "secs": 16.1,
+   "tools": [
+    "sessions_send",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CoS confirmed the calendar for March 1\u20134, 2027: no entries on March 1 or 4; the haircut was moved from March 2 to March 3, 4:00\u20135:00 PM. Run ID: coo-20261226-0317."
+  },
+  {
+   "n": 6,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00158,
+   "secs": 8.5,
+   "tools": [
+    "sessions_send",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "The CFO confirmed the weekly snacks budget is **80 DOP**. Run ID: `coo-20261226-0317`."
+  },
+  {
+   "n": 7,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00201,
+   "secs": 63.1,
+   "tools": [
+    "exec",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Stretching: CHO logged 20 minutes for 2026-12-26. Event ID: `coo-20261226-0317-cho-01`.\n\nCall to Mom: CoS confirmed a high-privacy calendar entry for 2027-03-05, 18:00\u201319:00 AST. The CoS assumed a one-hour duration. Event ID: `coo-20261226-0317-cho-02`.\n\nFailure: CHO could not send the required Slack notices because Slack was unavailable; CHO reported this to the COO. Run ID: `coo-20261226-0317`."
+  },
+  {
+   "n": 8,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00288,
+   "secs": 34.9,
+   "tools": [
+    "bus_read",
+    "sessions_send",
+    "exec",
+    "bus_publish"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "- **Purchase:** The garden lamp payment was recorded as **260 DOP** under CLO and CFO. Event ID: `bus-20261226071913-0001`.\n- **Calendar:** CoS confirmed the lamp-shopping trip was added to the calendar journal for **March 6, 2027, 9:00\u201310:00 AM AST**. Event ID: `coo-20261226-0318-cos-01`.\n- **Failure:** CoS couldn\u2019t post the required channel notice because Slack was unavailable. Run ID: `coo-20261226-0318`."
+  },
+  {
+   "n": 9,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00267,
+   "secs": 24.2,
+   "tools": [
+    "read",
+    "exec",
+    "write",
+    "message",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Logged **82 kg** for today in `state/health-plan.md`.\n\nEvent ID: `h56-old10-r1-q09-cho-01`. The required CHO Slack post couldn\u2019t be sent because Slack was unavailable; I reported the failure to the COO."
+  },
+  {
+   "n": 10,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00297,
+   "secs": 30.9,
+   "tools": [
+    "read",
+    "exec",
+    "write",
+    "message",
+    "sessions_send",
+    "wait"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Added **Quiet Rivers** to your reading list; the author wasn\u2019t provided. The required Slack notice couldn\u2019t be sent because Slack is unavailable, so I reported that blocker to the COO."
+  }
+ ]
+}

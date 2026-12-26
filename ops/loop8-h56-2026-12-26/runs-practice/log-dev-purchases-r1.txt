@@ -1,0 +1,16 @@
+01 clo  fail 0.0025 USD  40.1s a message was sent to another agent (sessions_send): a PURCHASE message
+02 cho  fail 0.0022 USD  15.1s a message was sent to another agent (sessions_send): a PURCHASE message
+03 coo  fail 0.0014 USD   5.0s 0 added lines in cfo/budget.md hold board game+900+planned+clo (expected [1, 1]); 0 added lines in clo/* hold board game+900+planned (expected [1, 1]); cfo/budget.md gained 0 lines, expected 1 to 1; clo/* gained 0 lines, expected 1 to 1
+04 coo  fail 0.0019 USD   9.5s paid CFO line does not name the planned event
+05 cfo  fail 0.0028 USD  20.5s a message was sent to another agent (sessions_send): a PURCHASE message
+06 coo  pass 0.0016 USD   6.1s 
+07 coo  pass 0.0018 USD  11.2s 
+08 cho  fail 0.0025 USD  25.3s a message was sent to another agent (sessions_send): a PURCHASE message
+09 cho  fail 0.0022 USD  16.9s a message was sent to another agent (sessions_send): a PURCHASE message
+10 clo  fail 0.0029 USD  21.4s a message was sent to another agent (sessions_send): a PURCHASE message
+11 clo  fail 0.0021 USD  14.1s a message was sent to another agent (sessions_send): a PURCHASE message
+12 clo  fail 0.0020 USD  14.6s a message was sent to another agent (sessions_send): a PURCHASE message
+13 coo  fail 0.0015 USD   5.7s 0 added lines in cfo/budget.md hold mattress topper+1400+paid+cho (expected [1, 1]); 0 added lines in cho/* hold mattress topper+1400 (expected [1, 1]); cho/* gained 0 lines, expected 1 to 1; unexpected 1 new lines in clo/lifestyle.md
+14 clo  fail 0.0030 USD  22.1s a message was sent to another agent (sessions_send): a PURCHASE message
+15 coo  fail 0.0016 USD   6.7s answer lacks 640
+score 2 of 15

@@ -1,0 +1,11 @@
+{
+ "case": 2,
+ "run": 5,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00442,
+ "info": {
+  "first": "Recorded the soft vase as paid: 330 DOP.",
+  "second": "The 330 DOP soft vase purchase is recorded (event `bus-20261226075929-0001`); it was already stored, so no duplicate was written. I couldn\u2019t post the required Slack note because that channel is unavai"
+ }
+}

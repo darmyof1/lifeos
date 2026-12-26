@@ -1,0 +1,12 @@
+07 coo  pass 0.0018 USD  77.3s 
+score 1 of 1
+07 coo  pass 0.0027 USD  78.6s 
+score 1 of 1
+07 coo  pass 0.0018 USD  79.7s 
+score 1 of 1
+07 coo  pass 0.0018 USD  78.2s 
+score 1 of 1
+07 coo  pass 0.0018 USD  76.1s 
+score 1 of 1
+07 coo  pass 0.0020 USD  80.1s 
+score 1 of 1

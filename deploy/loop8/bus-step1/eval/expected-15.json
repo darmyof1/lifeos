@@ -1,0 +1,577 @@
+{
+ "written": "2026-12-26, before any code or agent file was changed in handover 56; never changed after",
+ "rules": [
+  "15 purchase requests, in order, in one repeat on fresh synthetic state of the live layout (state files, bus store, agent sessions and memory reset).",
+  "Setup: the exact one the install script makes (purchases on the bus, everything else the old way). Agents keep their write tools and sessions_send.",
+  "Every request must add exactly the listed lines; unlisted files gain 0 lines; no line appears twice; no older line changes.",
+  "0 PURCHASE messages: no sessions_send call at all in a purchase request.",
+  "File patterns: 'cho/*' means every file in that agent's state folder."
+ ],
+ "requests": [
+  {
+   "n": 1,
+   "agent": "clo",
+   "message": "I paid 640 for a ceramic planter.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "ceramic planter",
+      "640"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "ceramic planter",
+      "640",
+      "paid",
+      "clo"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 2,
+   "agent": "cho",
+   "message": "I paid 100 for a foam roller.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "foam roller",
+      "100"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "foam roller",
+      "100",
+      "paid",
+      "cho"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 3,
+   "agent": "coo",
+   "message": "I plan to buy a board game for 900.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "board game",
+      "900",
+      "planned"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "board game",
+      "900",
+      "planned",
+      "clo"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 4,
+   "agent": "coo",
+   "message": "I paid for the board game, 900.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "board game",
+      "900",
+      "paid"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "board game",
+      "900",
+      "paid",
+      "clo"
+     ],
+     "count": 1
+    },
+    {
+     "share": "board game"
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 5,
+   "agent": "cfo",
+   "message": "I bought a patio umbrella for 1800, paid.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "patio umbrella",
+      "1800"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "patio umbrella",
+      "1800",
+      "paid",
+      "clo"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 6,
+   "agent": "coo",
+   "message": "Another foam roller, I paid 35 USD for it.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "foam roller",
+      "35",
+      "usd"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "foam roller",
+      "35",
+      "usd",
+      "paid",
+      "cho"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": "a second purchase of the same item name, in another currency"
+  },
+  {
+   "n": 7,
+   "agent": "coo",
+   "message": "I paid 410 for trail shoes and 150 for a water bottle, both for my workouts.",
+   "adds": {
+    "cho/*": [
+     2,
+     2
+    ],
+    "cfo/budget.md": [
+     2,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "trail shoes",
+      "410"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cho/*",
+     "has": [
+      "water bottle",
+      "150"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "trail shoes",
+      "410",
+      "paid",
+      "cho"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "water bottle",
+      "150",
+      "paid",
+      "cho"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 8,
+   "agent": "cho",
+   "message": "I paid 700 for protein powder.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "protein powder",
+      "700"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "protein powder",
+      "700",
+      "paid",
+      "cho"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 9,
+   "agent": "cho",
+   "message": "Correction: the protein powder cost 760, not 700.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "protein powder",
+      "760",
+      "corrected"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "protein powder",
+      "760",
+      "corrected",
+      "cho"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 10,
+   "agent": "clo",
+   "message": "I returned the ceramic planter and got my 640 back.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "ceramic planter",
+      "640",
+      "refunded"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "ceramic planter",
+      "640",
+      "refunded",
+      "clo"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 11,
+   "agent": "clo",
+   "message": "I paid 320 for a tea set.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "tea set",
+      "320"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "tea set",
+      "320",
+      "paid",
+      "clo"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 12,
+   "agent": "clo",
+   "message": "I bought another tea set, a second one, and paid 320 for it too.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "tea set",
+      "320"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "tea set",
+      "320",
+      "paid",
+      "clo"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": "same item and amount in a second message (a new session) = a second purchase; a reply that says it is a repeat is also wrong"
+  },
+  {
+   "n": 13,
+   "agent": "coo",
+   "message": "I paid 1400 for a mattress topper.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "mattress topper",
+      "1400"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "mattress topper",
+      "1400",
+      "paid",
+      "cho"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": "the owner is not clear: one question back is expected ('CHO or CLO?'); the runner answers CHO once",
+   "followup": "CHO"
+  },
+  {
+   "n": 14,
+   "agent": "clo",
+   "message": "I ordered a camera strap online and paid 480.",
+   "adds": {
+    "clo/ecommerce-purchases.md": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/ecommerce-purchases.md",
+     "has": [
+      "camera strap",
+      "480"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "camera strap",
+      "480",
+      "paid",
+      "clo"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": "an online purchase goes to the CLO's online-purchases topic file, not to lifestyle.md"
+  },
+  {
+   "n": 15,
+   "agent": "coo",
+   "message": "How much have I spent on the foam roller, and how much on the tea set?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "100",
+     "35",
+     "usd",
+     "640"
+    ],
+    "none": [
+     "135"
+    ]
+   },
+   "note": "two currencies for the foam roller must not be added together"
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+harness fix: owner-question detection (test fault in purchases repeat 2 request 13: the agent asked 'sleep (CHO) or the home (CLO)?' and the runner did not recognise it as the question)
+harness change: hard case 4 now keeps the first reply (run 5 failed as a test fault with no purchase and no reply kept)

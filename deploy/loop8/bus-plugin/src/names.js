@@ -1,5 +1,5 @@
 // Ordinary item names: compare ignoring case and extra spaces; when a name is not found, offer the closest ones (never add different items together).
-export const norm = (s) => String(s ?? "").toLowerCase().trim().replace(/\s+/g, " ");
+export const norm = (s) => String(s ?? "").toLowerCase().replace(/\s*\([^)]*\)\s*$/, "").trim().replace(/\s+/g, " ");
 function lev(a, b) {
   const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
   let prev = Array.from({ length: n + 1 }, (_, j) => j);

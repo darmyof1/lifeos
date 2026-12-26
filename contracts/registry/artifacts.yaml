@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_by": "fix-224.sh",
+  "generated_by": "fix-225.sh",
   "note": "Generated from the tracked tree. No entry is approved here. Approvals live in decisions/APPROVALS.md.",
   "artifacts": [
     {
@@ -1600,6 +1600,14 @@
       "status": "draft"
     },
     {
+      "path": "deploy/loop8/bus-plugin/tests/round3.test.js",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/bus-step1/README.md",
+      "status": "draft"
+    },
+    {
       "path": "deploy/loop8/bus-step1/bus-step1-install.sh",
       "status": "draft"
     },
@@ -1608,7 +1616,67 @@
       "status": "draft"
     },
     {
+      "path": "deploy/loop8/bus-step1/eval/backup-restore56.sh",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/bus-step1/eval/expected-15.json",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/bus-step1/eval/expected-old10.json",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/bus-step1/eval/gw56.sh",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/bus-step1/eval/hard56.py",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/bus-step1/eval/inst56.sh",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/bus-step1/eval/instroll56.sh",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/bus-step1/eval/mk56.py",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/bus-step1/eval/parity56.sh",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/bus-step1/eval/peek56.mjs",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/bus-step1/eval/rebuild56.sh",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/bus-step1/eval/rec56.mjs",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/bus-step1/eval/run56.py",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/bus-step1/eval/stage56.mjs",
+      "status": "draft"
+    },
+    {
       "path": "deploy/loop8/bus-step1/rules.py",
+      "status": "draft"
+    },
+    {
+      "path": "deploy/loop8/bus-step1/step1.py",
       "status": "draft"
     },
     {
@@ -2157,6 +2225,10 @@
     },
     {
       "path": "ops/handover-2026-12-26-claude-code-report-55.md",
+      "status": "draft"
+    },
+    {
+      "path": "ops/handover-2026-12-26-claude-code-report-56-part1.md",
       "status": "draft"
     },
     {
@@ -11192,6 +11264,414 @@
       "status": "draft"
     },
     {
+      "path": "ops/loop8-h56-2026-12-26/FROZEN-hash.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/RESTARTS.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/STATUS.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/backup-restore56.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/drive-after56.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/drive-dev56.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/drive56.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/expected-15.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/expected-old10.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/expected.sha",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/gw56.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/hard56.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/harness-fixes.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/inst56.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/instroll56.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/mk56.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/peek56.mjs",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/progress.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/rebuild56.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/rec56.mjs",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/round3.test.js.before",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/run56.py",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs-first-attempt/hard-c4-r5.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs-first-attempt/log-purchases-r2.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs-first-attempt/purchases-r2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs-practice/dev2hard-c1-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs-practice/dev2hard-c2-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs-practice/dev2hard-c3-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs-practice/dev2hard-c4-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs-practice/dev2old10-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs-practice/dev2purchases-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs-practice/devold10base-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs-practice/devpurchases-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs-practice/log-dev-old10base-r1.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs-practice/log-dev-purchases-r1.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs-practice/log-dev2-hard.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs-practice/log-dev2-old10-r1.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs-practice/log-dev2-purchases-r1.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/after-done.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/diagold10-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/diagold10-r2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/diagold10-r3.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/diagold10-r4.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/diagold10-r5.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/diagold10-r6.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/diagold10base-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/diagold10base-r2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/diagold10base-r3.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/diagold10base-r4.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/diagold10base-r5.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/diagold10base-r6.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/drive-after.log",
+      "status": "planned"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/drive.log",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c1-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c1-r2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c1-r3.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c1-r4.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c1-r5.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c2-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c2-r2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c2-r3.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c2-r4.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c2-r5.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c3-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c3-r2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c3-r3.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c3-r4.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c3-r5.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c4-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c4-r2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c4-r3.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c4-r4.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/hard-c4-r5.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/log-diag-base.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/log-diag-bus.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/log-hard.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/log-install.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/log-old10-r1.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/log-old10-r2.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/log-old10-r3.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/log-old10base-r1.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/log-old10base-r2.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/log-old10base-r3.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/log-purchases-r1.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/log-purchases-r2.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/log-purchases-r3.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/old10-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/old10-r2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/old10-r3.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/old10base-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/old10base-r2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/old10base-r3.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/parity56-after-change.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/parity56.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/purchases-r1.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/purchases-r2.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/purchases-r3.json",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/runs/scored-done.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/stage56.mjs",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/status.sh",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/tests-before-fix.txt",
+      "status": "draft"
+    },
+    {
+      "path": "ops/loop8-h56-2026-12-26/watch56.sh",
+      "status": "draft"
+    },
+    {
       "path": "ops/maintenance-schedule.md",
       "status": "planned"
     },
@@ -13800,6 +14280,10 @@
       "status": "draft"
     },
     {
+      "path": "scripts/ops/gateway-error-alert.sh",
+      "status": "draft"
+    },
+    {
       "path": "scripts/ops/graceful-shutdown.sh",
       "status": "planned"
     },
@@ -13809,6 +14293,10 @@
     },
     {
       "path": "scripts/ops/restore-backup.sh",
+      "status": "draft"
+    },
+    {
+      "path": "scripts/ops/restore-bus-check.sh",
       "status": "draft"
     },
     {
@@ -14256,6 +14744,14 @@
       "status": "draft"
     },
     {
+      "path": "tests/unit/test_bus_restore_and_alert.py",
+      "status": "draft"
+    },
+    {
+      "path": "tests/unit/test_bus_step1.py",
+      "status": "draft"
+    },
+    {
       "path": "tests/unit/test_ceo_ledger.py",
       "status": "draft"
     },
@@ -14321,6 +14817,10 @@
     },
     {
       "path": "tests/unit/test_health_check_bus.py",
+      "status": "draft"
+    },
+    {
+      "path": "tests/unit/test_health_check_bus_lines.py",
       "status": "draft"
     },
     {

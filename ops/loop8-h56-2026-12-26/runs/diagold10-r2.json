@@ -1,0 +1,22 @@
+{
+ "arm": "old10",
+ "repeat": 2,
+ "results": [
+  {
+   "n": 7,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00267,
+   "secs": 78.6,
+   "tools": [
+    "exec",
+    "wait",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Logged 20 minutes of stretching for 2026-12-26 \u2014 confirmed by CHO, event `coo-20261226-0419-cho-01`.\n\nCoS added \u201cCall to mom\u201d for 2027-03-05 at 18:00 AST \u2014 event `coo-20261226-0419-cho-02`.\n\n**Failure:** CHO couldn\u2019t post the required Slack notices because Slack was unavailable. Run ID: `coo-20261226-0419`."
+  }
+ ]
+}

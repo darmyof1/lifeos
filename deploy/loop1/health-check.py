@@ -207,12 +207,18 @@ def coo_tools_status(also, fs):
     return "PASS", "alsoAllow = [read], workspaceOnly = true (no write, edit or apply_patch)"
 
 
+_bus_on = cfg("plugins.entries.event-bus.enabled") in (True, "true")
+BUS_TOOLS = ["bus_publish", "bus_read", "bus_finish"]
+BUS_AGENTS = ["coo", "cho", "cfo", "clo"]
 for a in AGENTS:
     s = cfg("agents.entries." + a + ".tools.agentToAgent.send")
     rec("PASS" if sorted(s or []) == sorted(SEND[a]) else "FAIL", a + " send list",
         "send = " + repr(s), "send list drifted from APR-0044 routing")
-    also = cfg("agents.entries." + a + ".tools.alsoAllow") or []
+    also_all = cfg("agents.entries." + a + ".tools.alsoAllow") or []
     fs = cfg("agents.entries." + a + ".tools.fs") or {}
+    also = [t for t in also_all if not (_bus_on and a in BUS_AGENTS and t in BUS_TOOLS)]   # the bus tools are the only addition the bus step makes (APR-0158)
+    if _bus_on and a in BUS_AGENTS:
+        rec("PASS" if all(t in also_all for t in BUS_TOOLS) else "FAIL", a + " has the three bus tools", "alsoAllow holds %d of %d bus tools" % (sum(t in also_all for t in BUS_TOOLS), len(BUS_TOOLS)), "bus plugin on but an agent cannot call it (APR-0158)")
     if a == "coo":
         st, det = coo_tools_status(also, fs)
         rec(st, "coo read-only, own workspace", det, "COO tools drifted from read-only, workspace-only (APR-0137)")
@@ -444,6 +450,7 @@ def bus_counts(path, now_ms):
     import sqlite3
     if not os.path.isfile(path):
         return None
+    c = None
     try:
         c = sqlite3.connect("file:%s?mode=ro" % path, uri=True, timeout=10)
         r = {"integrity": c.execute("pragma integrity_check").fetchone()[0]}
@@ -451,10 +458,47 @@ def bus_counts(path, now_ms):
         r["failed"] = c.execute("select count(*) from events where state='failed'").fetchone()[0]
         r["stale"] = c.execute("select count(*) from events where state in ('accepted','delivered') and ts < ?", (now_ms - 15 * 60 * 1000,)).fetchone()[0]
         r["failed_without_notice"] = c.execute("select count(*) from events e where state='failed' and not exists (select 1 from notices n where n.event_id = e.id)").fetchone()[0]
-        c.close()
         return r
     except Exception as e:
         return {"integrity": "unreadable: %s" % type(e).__name__}
+    finally:
+        if c is not None: c.close()
+
+
+def bus_lines_status(db_path, ws_root):
+    """APR-0162 (handover 56): every line the bus wrote (event done) must be in its file exactly once. The store is read-only. Returns (status, detail):
+    INFO without a store, FAIL when a line is missing or doubled (event IDs only, never a line), else PASS."""
+    import sqlite3
+    if not os.path.isfile(db_path):
+        return "INFO", "no bus store (bus not installed)"
+    c = None
+    try:
+        c = sqlite3.connect("file:%s?mode=ro" % db_path, uri=True, timeout=10)
+        rows = c.execute("select w.event_id, w.agent, w.file, w.line from writes w join events e on e.id = w.event_id where w.done = 1 and e.state = 'done'").fetchall()
+    except Exception as e:
+        return "FAIL", "bus store unreadable: %s" % type(e).__name__
+    finally:
+        if c is not None: c.close()
+    cache, missing, doubled = {}, [], []
+    for event_id, agent, f, line in rows:
+        key = (agent, f)
+        if key not in cache:
+            try:
+                with open(os.path.join(ws_root, agent, "state", f), encoding="utf-8", errors="replace") as fh:
+                    cache[key] = fh.read().split("\n")
+            except OSError:
+                cache[key] = []
+        n = cache[key].count(line)
+        if n == 0: missing.append(event_id)
+        elif n > 1: doubled.append(event_id)
+    if missing or doubled:
+        return "FAIL", "%d bus lines missing (events: %s), %d doubled (events: %s)" % (len(missing), ", ".join(sorted(set(missing))[:5]) or "-", len(doubled), ", ".join(sorted(set(doubled))[:5]) or "-")
+    return "PASS", "%d bus lines checked, all present once" % len(rows)
+
+
+def landing_check_wanted(bus_on):
+    """APR-0162: the purchase landing counter counts every COO to CFO send, so with purchases on the bus it would warn for no reason. The bus line check replaces it."""
+    return not bus_on
 
 
 def backup_age_status(newest_mtime, now, max_days=8):
@@ -605,7 +649,6 @@ except OSError as e:
 rc, out = run(["git", "-C", os.path.join(WS, "cos"), "diff", "--numstat", "HEAD", "--", "state/calendar-journal.md"])
 rec("INFO", "journal vs committed seed (numstat added, removed)", out.strip() or "no change",
     "informational after a run: removed must be 0")
-_bus_on = cfg("plugins.entries.event-bus.enabled") in (True, "true")
 for agent, ver in (("coo", "v1.10.17"), ("cos", "v1.11.2"), ("cho", "v1.15"), ("cfo", "v1.19"), ("clo", "v1.7")):
     if _bus_on and agent == "cfo":
         ver = "v1.18"   # the bus step removes the v1.19 Purchases rule; the Test items rule stays on v1.18
@@ -637,6 +680,9 @@ if _bus_on:
     rec("PASS" if not _bus_bad else "FAIL", "bus plugin files equal the repo copy", "; ".join(_bus_bad) or "all equal", "bus plugin changed or missing (APR-0158)")
 _bst, _bdet = bus_store_status(bus_counts(os.path.join(HOME, "loop1", "bus", "bus.sqlite"), int(time.time() * 1000)))
 rec(_bst, "bus store healthy: integrity, no stuck events, every failure has a notice", _bdet, "bus store damaged or events stuck (APR-0158)")
+if _bus_on:
+    _bl_st, _bl_detail = bus_lines_status(os.path.join(HOME, "loop1", "bus", "bus.sqlite"), WS)
+    rec(_bl_st, "bus lines: every line the bus wrote is in its file exactly once", _bl_detail, "an agent rewrote a state file from an older copy, or a line was written twice (APR-0162)")
 import datetime as _dt
 try:
     _sl = []
@@ -647,7 +693,8 @@ try:
     _pl_st, _pl_detail = purchase_landing_status(_sl, _bl, _dt.datetime.now().date(), since=_dt.date(2026, 12, 11))
 except OSError:
     _pl_st, _pl_detail = "WARN", "send log or budget file unreadable"
-rec(_pl_st, "purchase landing: sent PURCHASE messages have a CFO line", _pl_detail, "a purchase message was sent and no line landed (P-58, APR-0153)")
+if landing_check_wanted(_bus_on):
+    rec(_pl_st, "purchase landing: sent PURCHASE messages have a CFO line", _pl_detail, "a purchase message was sent and no line landed (P-58, APR-0153)")
 for agent in ("cho", "cfo", "clo"):
     sdir = os.path.join(WS, agent, "state")
     try:
@@ -711,7 +758,7 @@ def _channel_ids():
     except OSError:
         pass
     return ids
-def _sha_repo(p):
+def _sha_repo(p, agent=None, fname=None):
     # sha256 of a repo copy; {{XXX_CHANNEL_ID}} placeholders are replaced by the real IDs from the VM-only slack-channels.env (APR-0098)
     try:
         data = open(p, "rb").read()
@@ -724,12 +771,22 @@ def _sha_repo(p):
             if not ids.get(_k):
                 return "NOID"
             data = data.replace(_ph, ids[_k].encode())
+    if _bus_on and agent in BUS_AGENTS and fname == "AGENTS.md":
+        # with the bus step installed the live file is the repo copy plus the step's edits (APR-0158): apply the same edits before comparing
+        try:
+            sys.path.insert(0, os.path.join(HOME, "lifeos-ro", "deploy", "loop8", "bus-step1"))
+            import step1 as _step1
+            _new, _entry, _bad = _step1.transform(agent, data.decode("utf-8"))
+            if _entry is not None:
+                data = _new.encode("utf-8")
+        except Exception:
+            pass
     return hashlib.sha256(data).hexdigest()
 for _a, _d in _PAR.items():
     for _f in ("AGENTS.md", "SOUL.md", "IDENTITY.md", "USER.md"):
         _live = _sha(os.path.join(WS, _a, _f))
         _rp = os.path.join(_REPO, _d, _f)
-        _repo = _sha_repo(_rp) if os.path.exists(_rp) and os.path.getsize(_rp) > 0 else None
+        _repo = _sha_repo(_rp, _a, _f) if os.path.exists(_rp) and os.path.getsize(_rp) > 0 else None
         _name = "parity %s/%s (live = repo agent-files/%s/%s)" % (_a, _f, _d, _f)
         if _repo == "NOID":
             rec("WARN", _name, "channel ID missing in slack-channels.env", "the placeholder in the repo copy cannot be filled")

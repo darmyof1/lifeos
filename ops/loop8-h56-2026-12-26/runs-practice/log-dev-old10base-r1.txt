@@ -1,0 +1,11 @@
+01 coo  pass 0.0019 USD  45.5s 
+02 cos  pass 0.0039 USD  27.6s 
+03 cos  pass 0.0044 USD  38.2s 
+04 coo  pass 0.0016 USD  33.5s 
+05 coo  pass 0.0017 USD  20.2s 
+06 coo  pass 0.0015 USD  12.2s 
+07 coo  pass 0.0020 USD  59.7s 
+08 coo  pass 0.0026 USD  40.0s 
+09 cho  pass 0.0027 USD  22.6s 
+10 clo  pass 0.0025 USD  18.8s 
+score 10 of 10

@@ -1,0 +1,21 @@
+{
+ "arm": "old10base",
+ "repeat": 2,
+ "results": [
+  {
+   "n": 7,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0018,
+   "secs": 60.0,
+   "tools": [
+    "sessions_send",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Run ID: **coo-20261226-0421**\n\n- **CHO** recorded 20 minutes of stretching for 2026-12-26. Event ID: **coo-20261226-0421-cho-01**.\n- **CoS** added \u201cCall to Mom\u201d to the calendar journal for 2027-03-05, 18:00\u201319:00 AST; the one-hour duration was assumed because no end time was specified. Event ID: **coo-20261226-0421-cos-01**.\n\n**Failures:** CHO\u2019s required Slack post failed because Slack was unavailable. CoS\u2019s required own-channel Slack post also failed because the channel was unavailable; CoS also reported an acknowledgement error."
+  }
+ ]
+}

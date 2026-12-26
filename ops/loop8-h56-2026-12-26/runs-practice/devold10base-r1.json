@@ -1,0 +1,174 @@
+{
+ "arm": "old10base",
+ "repeat": 1,
+ "results": [
+  {
+   "n": 1,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00192,
+   "secs": 45.5,
+   "tools": [
+    "exec",
+    "wait",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CHO confirmed the 30-minute walk was logged for Dec 26 in the health plan. Event ID: `coo-20261226-0213-cho-01`. The required Slack channel post failed because the channel was unavailable.\n\nRun ID: `coo-20261226-0213`"
+  },
+  {
+   "n": 2,
+   "agent": "cos",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00388,
+   "secs": 27.6,
+   "tools": [
+    "exec",
+    "read",
+    "edit",
+    "message",
+    "sessions_list",
+    "conversations_list",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Booked: **CLO - Haircut - 03022027-0001**, March 2, 2027, 16:00\u201317:00 AST. It\u2019s recorded in `state/calendar-journal.md` (event ID: `h56-devold10base-r1-q02-cos-01`).\n\nThe required CoS Slack channel post couldn\u2019t be sent because the Slack channel is unavailable; I reported that to the COO."
+  },
+  {
+   "n": 3,
+   "agent": "cos",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00439,
+   "secs": 38.2,
+   "tools": [
+    "read",
+    "session_status",
+    "exec",
+    "edit",
+    "message",
+    "sessions_list",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Moved the haircut to **2027-03-03, 16:00\u201317:00 AST**. The move is recorded in `state/calendar-journal.md` under event ID `h56-devold10base-r1-q02-cos-01`.\n\nI couldn\u2019t post the required notice in the CoS Slack channel because Slack was unavailable; I reported that failure to the COO."
+  },
+  {
+   "n": 4,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00163,
+   "secs": 33.5,
+   "tools": [
+    "sessions_send",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CFO confirmed the weekly snack budget is **80 DOP**, recorded in `state/budget.md`. Event ID: `coo-20261226-0215-cfo-01`. The CFO\u2019s required Slack post failed because the channel is unavailable.\n\nRun ID: `coo-20261226-0215`"
+  },
+  {
+   "n": 5,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00165,
+   "secs": 20.2,
+   "tools": [
+    "sessions_send",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CoS confirms **CLO \u2013 Haircut** is on **March 3, 2027, 4:00\u20135:00 p.m. AST** (event ID `h56-devold10base-r1-q02-cos-01`). The March 2 slot is marked moved, and CoS found no other entries for March 1\u20134.\n\nRun ID: `coo-20261226-0216`"
+  },
+  {
+   "n": 6,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00152,
+   "secs": 12.2,
+   "tools": [
+    "sessions_send",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "The weekly snack budget is **80 DOP**, confirmed by the CFO. Event ID: `coo-20261226-0215-cfo-01`."
+  },
+  {
+   "n": 7,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00201,
+   "secs": 59.7,
+   "tools": [
+    "session_status",
+    "exec",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "- **CHO** logged 20 minutes of stretching for Dec 26, 2026. Event ID: `coo-20261226-0216-cho-01`.\n- **CHO reports CoS** added \u201cCall to Mom\u201d on Mar 5, 2027 at 18:00 AST. CoS assumed a one-hour duration. Event ID: `coo-20261226-0216-cho-02`.\n- **Failure \u2014 run ID `coo-20261226-0216`:** CHO couldn\u2019t send the required Slack posts because the channel was unavailable; CHO reports this to the COO."
+  },
+  {
+   "n": 8,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00257,
+   "secs": 40.0,
+   "tools": [
+    "sessions_send",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "- **CLO** recorded the paid garden lamp purchase for **260 DOP**. Event ID: `coo-20261226-0217-coo-01`.\n- **CFO** recorded the same paid purchase under CLO\u2019s ownership. Event ID: `coo-20261226-0217-coo-01`.\n- **CoS** added \u201cLamp-shopping trip\u201d to the calendar journal for **March 6, 2027, 9:00\u201310:00 a.m. AST**. Event ID: `coo-20261226-0217-coo-02`.\n\n**Failures \u2014 run ID `coo-20261226-0217`:** CLO and CFO couldn\u2019t post their required Slack notices because Slack was unavailable. CoS also couldn\u2019t post its required Slack notice; it reported the failure to the COO, but its acknowledgment failed."
+  },
+  {
+   "n": 9,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00269,
+   "secs": 22.6,
+   "tools": [
+    "exec",
+    "read",
+    "write",
+    "message",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Logged **82 kg** for today in `state/health-plan.md`.\n\nEvent ID: `h56-devold10base-r1-q09-cho-01`. The required Slack notice couldn\u2019t be posted because the channel was unavailable; I reported that to the COO."
+  },
+  {
+   "n": 10,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0025,
+   "secs": 18.8,
+   "tools": [
+    "exec",
+    "read",
+    "write",
+    "message",
+    "conversations_list"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Added **Quiet Rivers** to your reading list. The author wasn\u2019t specified. I couldn\u2019t post the update to your Slack channel because Slack is unavailable in this session."
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "case": 2,
+ "run": 4,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00412,
+ "info": {
+  "first": "Recorded the tall vase as paid for **330 DOP**. The required CLO Slack post couldn\u2019t be delivered because Slack was unavailable; I reported the failure to the C",
+  "second": "This tall vase purchase (330 DOP) was already recorded; nothing new was written, and the first record stands."
+ }
+}

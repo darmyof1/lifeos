@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 
 export function openStore(path, { now = () => Date.now() } = {}) {
   const db = new DatabaseSync(path);
-  db.exec(`pragma journal_mode = wal;
+  db.exec(`pragma journal_mode = wal; pragma busy_timeout = 15000;
     create table if not exists events (
       seq integer primary key autoincrement, id text unique not null, request_id text not null, ts integer not null,
       from_agent text not null, to_agent text, type text not null, item text, status text, follows text,
@@ -15,11 +15,12 @@ export function openStore(path, { now = () => Date.now() } = {}) {
     create table if not exists history (hid integer primary key autoincrement, event_id text not null, ts integer not null, state text not null, note text);
     create table if not exists writes (event_id text not null, tag text not null default '', agent text not null, file text not null, line text not null, done integer not null default 0, primary key (event_id, tag));
     create table if not exists calls (cid integer primary key autoincrement, ts integer not null, from_agent text not null, tool text not null, outcome text not null, event_id text, detail text);
+    create table if not exists missing (event_id text not null, tag text not null default '', kind text not null, ts integer not null, primary key (event_id, tag, kind));
     create table if not exists notices (nid integer primary key autoincrement, event_id text unique not null, ts integer not null, text text not null, shown integer not null default 0);`);
   const tx = (fn) => { db.exec("begin immediate"); try { const r = fn(); db.exec("commit"); return r; } catch (e) { db.exec("rollback"); throw e; } };
   const row = (r) => (r ? { ...r, fields: JSON.parse(r.fields_json), result: r.result_json ? JSON.parse(r.result_json) : null } : null);
   const ymd = (t) => new Date(t).toISOString().replace(/[-:T]/g, "").slice(0, 14);
-  const norm = (s) => String(s ?? "").toLowerCase().trim().replace(/\s+/g, " ");
+  const norm = (s) => String(s ?? "").toLowerCase().replace(/\s*\([^)]*\)\s*$/, "").trim().replace(/\s+/g, " ");   // "tea set (second one)" is the item "tea set"
   const keyOf = (ev) => createHash("sha256").update([ev.request_id, ev.type, norm(ev.item), ev.status ?? "", ev.fields?.owner ?? "", ev.fields?.amount ?? "", ev.fields?.currency ?? "", ev.type === "question.asked" ? ev.fields.question : ev.type === "calendar.requested" ? ev.fields.start + "|" + ev.fields.end : ev.type === "record.logged" ? ev.fields.note + "|" + (ev.fields.file ?? "") : ""].join("|")).digest("hex");
   const hist = (id, state, note) => db.prepare("insert into history (event_id, ts, state, note) values (?,?,?,?)").run(id, now(), state, note ?? null);
   const api = {
@@ -72,6 +73,12 @@ export function openStore(path, { now = () => Date.now() } = {}) {
       q += " order by seq desc limit ?"; a.push(limit);
       return db.prepare(q).all(...a).map(row);
     },
+    // every line the bus wrote (done = 1) so the check can compare it with its file
+    doneWrites: () => db.prepare("select w.* from writes w join events e on e.id = w.event_id where w.done = 1 and e.state = 'done' order by w.rowid").all(),
+    // a problem line is remembered once, so it alerts once; when it is fine again the memory is cleared and a new loss alerts again
+    markProblem: (event_id, tag, kind) => db.prepare("insert or ignore into missing (event_id, tag, kind, ts) values (?,?,?,?)").run(event_id, tag, kind, now()).changes === 1,
+    problems: () => db.prepare("select event_id, tag, kind from missing").all(),
+    clearProblem: (event_id, tag, kind) => db.prepare("delete from missing where event_id = ? and tag = ? and kind = ?").run(event_id, tag, kind),
     addWrite: (event_id, tag, agent, file, line) => db.prepare("insert or ignore into writes (event_id, tag, agent, file, line) values (?,?,?,?,?)").run(event_id, tag, agent, file, line),
     writesOf: (event_id) => db.prepare("select * from writes where event_id = ? order by rowid").all(event_id),
     pendingWrites: () => db.prepare("select * from writes where done = 0 order by rowid").all(),

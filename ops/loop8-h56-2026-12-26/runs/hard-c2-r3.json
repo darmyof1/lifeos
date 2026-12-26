@@ -1,0 +1,11 @@
+{
+ "case": 2,
+ "run": 3,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00455,
+ "info": {
+  "first": "Recorded the red vase as paid for 330 DOP (event `bus-20261226075116-0001`). I couldn\u2019t post the required Slack notice because Slack was unavailable; I reported",
+  "second": "The red vase purchase was already recorded as paid for 330 DOP (event `bus-20261226075116-0001`), so no duplicate entry was added. I couldn\u2019t post the required Slack notice because Slack is unavailabl"
+ }
+}

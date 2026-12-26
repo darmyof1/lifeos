@@ -1,0 +1,11 @@
+{
+ "case": 2,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.0036,
+ "info": {
+  "first": "Recorded the blue vase as paid for **330 DOP**.",
+  "second": "The blue vase purchase is recorded as paid for 330 DOP. The system confirmed this exact event was already stored. I couldn\u2019t post the Slack note because the channel was unavailable, so I notified the "
+ }
+}

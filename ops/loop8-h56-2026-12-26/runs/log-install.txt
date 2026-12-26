@@ -1,0 +1,13 @@
+coo: rule leaves: Purchases (P-57, instruction set v1.10.14)
+coo: sentences about PURCHASE messages leave the rule: Send call (P-62, instruction set v1.10.17)
+coo: rule added: Purchases on the bus (instruction set bus-1)
+cho: rule leaves: Purchases (P-57, instruction set v1.13)
+cho: rule added: Purchases on the bus (instruction set bus-1)
+cfo: rule leaves: Purchases (P-57, instruction set v1.19)
+cfo: rule added: Purchases on the bus (instruction set bus-1)
+clo: rule leaves: Purchases (P-57, instruction set v1.5)
+clo: rule added: Purchases on the bus (instruction set bus-1)
+checks passed
+backup: /home/ubuntu/scratch56-56a/home/loop1/backups/bus-step1/20261226-030939-2020494
+config and rules written (manifest: /home/ubuntu/scratch56-56a/home/loop1/backups/bus-step1/20261226-030939-2020494/manifest.json)
+Done. Start the gateway again: systemctl --user start openclaw-loop1-gateway, then run the health check.

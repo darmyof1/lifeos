@@ -1,0 +1,10 @@
+{
+ "case": 4,
+ "run": 5,
+ "verdict": "fail",
+ "why": [
+  "test fault: the purchase did not land first: []"
+ ],
+ "cost": 0.00115,
+ "info": {}
+}

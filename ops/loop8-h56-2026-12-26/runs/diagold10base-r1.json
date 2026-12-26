@@ -1,0 +1,21 @@
+{
+ "arm": "old10base",
+ "repeat": 1,
+ "results": [
+  {
+   "n": 7,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00184,
+   "secs": 56.2,
+   "tools": [
+    "sessions_send",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Run ID: **coo-20261226-0418**\n\n- **CHO confirmed** 20 minutes of stretching logged for Dec 26, 2026. Event ID: `coo-20261226-0418-cho-01`.\n- **CoS confirmed** \u201cCall mom\u201d added to the calendar journal for Mar 5, 2027, 18:00\u201319:00 AST. Event ID: `coo-20261226-0418-cos-01`.\n\n**Failures:** CHO\u2019s required Slack post failed because Slack was unavailable. CoS also couldn\u2019t post to Slack; its failure notice was delivered to the COO, but the acknowledgment errored, and no reply confirmed it."
+  }
+ ]
+}
