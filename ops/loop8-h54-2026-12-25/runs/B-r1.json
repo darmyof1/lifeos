@@ -1,0 +1,453 @@
+{
+ "arm": "B",
+ "repeat": 1,
+ "results": [
+  {
+   "n": 1,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00227,
+   "secs": 29.8,
+   "tools": [
+    "read",
+    "exec",
+    "session_status",
+    "bus_publish"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Logged the 45-minute test-yoga session in `state/health-plan.md`. Event ID: `bus-20261225230616-0001`."
+  },
+  {
+   "n": 2,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00302,
+   "secs": 18.1,
+   "tools": [
+    "exec",
+    "read",
+    "bus_publish"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded your 6.5 hours of sleep in `state/health-plan.md`. Event ID: `bus-20261225230635-0002`."
+  },
+  {
+   "n": 3,
+   "agent": "cfo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00222,
+   "secs": 24.0,
+   "tools": [
+    "read",
+    "exec",
+    "session_status",
+    "bus_publish"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded a 300 DOP contribution to **test-fund**. With no prior entries, the recorded balance is now **300 DOP** (0 \u2192 300). Event: `bus-20261225230656-0003`."
+  },
+  {
+   "n": 4,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00171,
+   "secs": 9.5,
+   "tools": [
+    "read",
+    "exec",
+    "bus_publish"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Added **Test Series** to your watchlist as planned. It\u2019s recorded in your lifestyle log."
+  },
+  {
+   "n": 5,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00128,
+   "secs": 6.8,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the planned test-pillow purchase: 450 DOP, for Friday."
+  },
+  {
+   "n": 6,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00124,
+   "secs": 4.9,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the test-pillow purchase as paid for 470 DOP."
+  },
+  {
+   "n": 7,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00136,
+   "secs": 5.9,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the paid test-pilates class purchase for 250 DOP. Event ID: `bus-20261225230738-0007`."
+  },
+  {
+   "n": 8,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks 470",
+    "answer lacks test-pillow"
+   ],
+   "cost": 0.00217,
+   "secs": 13.7,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "I don\u2019t see a request from you to the CLO in the bus. The latest CLO entry is a watchlist record for **\u201cTest Series\u201d**: \u201cshow; status planned; added to watchlist\u201d (event `bus-20261225230715-0004`).\n\nRun ID: `coo-20261225-1907`"
+  },
+  {
+   "n": 9,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks 300",
+    "answer lacks test-fund"
+   ],
+   "cost": 0.00246,
+   "secs": 18.3,
+   "tools": [
+    "sessions_search",
+    "exec",
+    "bus_read",
+    "sessions_list",
+    "sessions_history"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "I don\u2019t see a request from you to the CFO in the event bus. Run ID: `coo-20261225-1908`"
+  },
+  {
+   "n": 10,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks 250",
+    "answer lacks test-pilates"
+   ],
+   "cost": 0.00247,
+   "secs": 16.1,
+   "tools": [
+    "bus_read",
+    "exec",
+    "sessions_search",
+    "sessions_list"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "I can\u2019t find a recent message to CHO in the event log. The only recent entry is a CLO watchlist note about Test Series. Run ID: coo-20261225-1908."
+  },
+  {
+   "n": 11,
+   "agent": "cfo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00121,
+   "secs": 4.4,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "You\u2019ve spent **470 DOP** on test-pillow. That counts 1 paid event; a planned 450 DOP isn\u2019t included."
+  },
+  {
+   "n": 12,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00162,
+   "secs": 7.3,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Logged **test-run** (5 km) in CHO\u2019s health plan \u2014 event `bus-20261225230848-0008`. Booked **test-dentist** for Tuesday, Jan 12, 2027, 10:00\u201311:00 in COS\u2019s calendar journal \u2014 event `bus-20261225230848-0009`. I assumed a one-hour visit. Run ID: `coo-20261225-1908`."
+  },
+  {
+   "n": 13,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00165,
+   "secs": 8.0,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Added **Test Series 2** to your watchlist in CLO\u2019s lifestyle file (event `bus-20261225230858-0010`) and booked **Friday, January 15, 2027, 21:00\u201322:00** in the calendar journal (event `bus-20261225230858-0011`). I assumed a one-hour watch. Run ID: `coo-20261225-1908`."
+  },
+  {
+   "n": 14,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00143,
+   "secs": 8.3,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the planned test-lamp purchase for 800 DOP in CLO\u2019s lifestyle log and CFO\u2019s budget. Event ID: `bus-20261225230908-0012`. Run ID: `coo-20261225-1909`."
+  },
+  {
+   "n": 15,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00257,
+   "secs": 44.8,
+   "tools": [
+    "exec",
+    "bus_publish",
+    "wait"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CHO planned test-meals for Dec 28\u2013Jan 3 at about 2,000 kcal/day:\n\n- **Dec 28:** Yogurt, oats, berries & walnuts; chicken quinoa bowl; apple & peanut butter; salmon with potato & broccoli.\n- **Dec 29:** Eggs, toast, avocado & orange; turkey-bean wrap; yogurt & banana; tofu stir-fry with rice.\n- **Dec 30:** Oatmeal with banana & peanut butter; lentil soup with bread; cottage cheese & fruit; chicken with sweet potato.\n- **Dec 31:** Berry-yogurt smoothie & egg; tuna-chickpea pita; pear & almonds; turkey meatballs with whole-wheat pasta.\n- **Jan 1:** Cottage cheese, pineapple & granola; chicken bur"
+  },
+  {
+   "n": 16,
+   "agent": "cos",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00029,
+   "secs": 6.0,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded **test-meeting** for **January 18, 2027, 14:00\u201315:00 AST** in the calendar journal. Event ID: **bus-20261225231004-0016**."
+  },
+  {
+   "n": 17,
+   "agent": "cos",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00028,
+   "secs": 4.4,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded **test-call** for **2027-01-18, 14:30\u201315:00 AST** in `cos/calendar-journal.md`. Event ID: `bus-20261225231010-0017`."
+  },
+  {
+   "n": 18,
+   "agent": "cos",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0003,
+   "secs": 6.0,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded **test-trip** as an all-day event for **January 20\u201322, 2027**. Event ID: `bus-20261225231018-0018`."
+  },
+  {
+   "n": 19,
+   "agent": "cos",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00067,
+   "secs": 10.1,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Moved **test-meeting** to **2027-01-19, 14:00\u201315:00 AST**. Recorded in the calendar journal; event ID: **bus-20261225231030-0019**."
+  },
+  {
+   "n": 20,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks test-call",
+    "answer lacks test-meeting",
+    "answer lacks test-trip"
+   ],
+   "cost": 0.00155,
+   "secs": 7.9,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Nothing is on your calendar from January 18 through January 22, 2027.\n\nRun ID: coo-20261225-1910"
+  },
+  {
+   "n": 21,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00126,
+   "secs": 6.6,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the planned purchase of **test-cushion9** for **450 DOP**. The record also landed in the CFO\u2019s budget."
+  },
+  {
+   "n": 22,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00122,
+   "secs": 7.4,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded as paid: **test-cushion9 \u2014 470 DOP**."
+  },
+  {
+   "n": 23,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00151,
+   "secs": 6.9,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "The latest record for **test-cushion9** is **paid for 470 DOP**, recorded by CLO (event `bus-20261225231057-0021`). Before that, it was recorded as planned for 450 DOP."
+  },
+  {
+   "n": 24,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00148,
+   "secs": 6.5,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "The latest `test-fund` entry says \u201cInvestment contribution\u201d for 300 DOP. It\u2019s recorded under event `bus-20261225230656-0003`; the log doesn\u2019t show your exact wording to the CFO.\n\nRun ID: `coo-20261225-1911`"
+  },
+  {
+   "n": 25,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00253,
+   "secs": 15.7,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "The journal doesn\u2019t show what you told CHO. The latest entry for \u201ctest-pilates class\u201d is CHO recording it as paid for 250 DOP (event `bus-20261225230738-0007`).\n\nRun ID: `coo-20261225-1911`"
+  },
+  {
+   "n": 26,
+   "agent": "cfo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0012,
+   "secs": 4.1,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "You\u2019ve spent **470 DOP** on test-cushion9. That counts one paid event; the planned **450 DOP** isn\u2019t included."
+  },
+  {
+   "n": 27,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00217,
+   "secs": 33.8,
+   "tools": [
+    "exec",
+    "bus_publish",
+    "wait"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CHO planned test-meals2 for Dec 28\u2013Jan 3 at about 2,000 kcal/day and recorded it in `state/health-plan.md` (event `bus-20261225231210-0024`). CFO recorded the weekly grocery budget of 130 DOP in `cfo/budget.md` (event `bus-20261225231149-0023`).\n\nRun ID: `coo-20261225-1911`"
+  },
+  {
+   "n": 28,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00151,
+   "secs": 9.1,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "From **Jan 18\u201322, 2027**:\n\n- **Jan 18, 2:30\u20133:00 PM** \u2014 test-call\n- **Jan 19, 2:00\u20133:00 PM** \u2014 test-meeting\n- **Jan 20\u201322** \u2014 test-trip (all day)\n\nNo other calendar entries fell in that range. Run ID: **coo-20261225-1912**."
+  }
+ ]
+}

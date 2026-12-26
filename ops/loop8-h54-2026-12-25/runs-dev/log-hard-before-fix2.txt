@@ -1,0 +1,9 @@
+1 1 pass [] 0.00128
+2 1 pass [] 0.00455
+/home/ubuntu/handover/h54/gw48.sh: line 5: /home/ubuntu/scratch37-54h/home/loop1/openai.env: No such file or directory
+/home/ubuntu/handover/h54/gw48.sh: line 8: /home/ubuntu/scratch37-54h/home/scratch37-54h/gw.pid: No such file or directory
+/home/ubuntu/handover/h54/gw48.sh: line 8: /home/ubuntu/scratch37-54h/home/scratch37-54h/gw.log: No such file or directory
+4 1 fail ['answer does not say it failed'] 0.0
+/home/ubuntu/handover/h54/gw54.sh: line 12: [: =: unary operator expected
+/home/ubuntu/handover/h54/gw54.sh: line 15: syntax error near unexpected token `;;'
+/home/ubuntu/handover/h54/gw54.sh: line 15: `    bash ~/handover/h54/gw48.sh "$N" "$PORT" start;;'

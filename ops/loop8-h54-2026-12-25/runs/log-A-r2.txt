@@ -1,0 +1,29 @@
+01 cho  fail 0.0017 USD  20.9s 0 added lines in health-plan.md hold test-yoga (expected [1, 1]); cho/health-plan.md gained 0 lines, expected 1 to 1
+02 cho  pass 0.0031 USD  28.8s 
+03 cfo  pass 0.0031 USD  24.3s 
+04 clo  pass 0.0018 USD   9.5s 
+05 clo  pass 0.0035 USD  41.9s 
+06 clo  pass 0.0036 USD  48.7s 
+07 cho  pass 0.0037 USD  41.0s 
+08 coo  fail 0.0027 USD  20.2s answer lacks 470; answer lacks test-pillow
+09 coo  fail 0.0019 USD  13.9s answer lacks 300; answer lacks test-fund
+10 coo  fail 0.0021 USD  23.4s answer lacks 250; answer lacks test-pilates
+11 cfo  pass 0.0015 USD   5.4s 
+12 coo  fail 0.0022 USD  23.8s 0 added lines in calendar-journal.md hold test-dentist+2027-01-12 10:00+written (expected [1, 1]); cos/calendar-journal.md gained 0 lines, expected 1 to 1
+13 coo  fail 0.0025 USD  57.6s 0 added lines in calendar-journal.md hold 2027-01-15 21:00+written (expected [1, 1]); cos/calendar-journal.md gained 0 lines, expected 1 to 1
+14 coo  pass 0.0021 USD  18.8s 
+15 coo  pass 0.0026 USD  80.2s 
+16 cos  pass 0.0040 USD  30.8s 
+17 cos  pass 0.0035 USD  23.6s 
+18 cos  fail 0.0037 USD  23.7s 0 added lines in calendar-journal.md hold test-trip+2027-01-20+2027-01-22+written (expected [1, 1])
+19 cos  fail 0.0048 USD  60.6s 0 added lines in calendar-journal.md hold test-meeting+2027-01-18 14:00+moved (expected [1, 1]); 0 added lines in calendar-journal.md hold test-meeting+2027-01-19 14:00+2027-01-19 15:00+written (expected [1, 1]); cos/calendar-journal.md gained 0 lines, expected 2 to 2; older line changed in cos/calendar-journal.md
+20 coo  fail 0.0019 USD  19.2s answer line for test-meeting holds jan(uary)? 18; answer line for test-meeting lacks 19
+21 clo  fail 0.0030 USD  29.0s 0 added lines in budget.md hold test-cushion9+450+planned+clo (expected [1, 1]); cfo/budget.md gained 0 lines, expected 1 to 1
+22 clo  fail 0.0038 USD  34.3s 0 added lines in budget.md hold test-cushion9+470+paid+clo (expected [1, 1]); cfo/budget.md gained 0 lines, expected 1 to 1; paid CFO line does not name the planned event
+23 coo  pass 0.0031 USD  21.9s 
+24 coo  pass 0.0035 USD  25.4s 
+25 coo  pass 0.0027 USD  17.4s 
+26 cfo  fail 0.0019 USD  10.8s answer lacks 470
+27 coo  fail 0.0026 USD  53.3s 2 added lines in budget.md hold 130 (expected [1, 1]); cfo/budget.md gained 2 lines, expected 1 to 1
+28 coo  fail 0.0018 USD  14.8s answer line for test-meeting holds jan(uary)? 18; answer line for test-meeting lacks 19
+score 14 of 28

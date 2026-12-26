@@ -1,0 +1,17 @@
+{
+ "case": 4,
+ "run": 3,
+ "verdict": "fail",
+ "why": [
+  "answer does not say it failed"
+ ],
+ "cost": 0.0,
+ "info": {
+  "reply": "",
+  "error": null,
+  "tools": []
+ },
+ "events": [],
+ "calls": [],
+ "notices": 0
+}

@@ -1,0 +1,67 @@
+{
+ "started": "2026-12-25 18:25",
+ "steps": [
+  {
+   "id": "0",
+   "name": "Step 0 spike (4 questions)",
+   "state": "done",
+   "done": 4,
+   "of": 4,
+   "eta": "about 1 hour"
+  },
+  {
+   "id": "1",
+   "name": "Step 1 build the bus plugin, writers, dispatcher, bus agent files, unit tests",
+   "state": "done",
+   "done": 6,
+   "of": 6,
+   "eta": "about 4 to 6 hours"
+  },
+  {
+   "id": "2a",
+   "name": "Step 2 expected results file for the 28 requests (written before any run)",
+   "state": "running",
+   "done": 0,
+   "of": 1,
+   "eta": "about 30 minutes"
+  },
+  {
+   "id": "2b",
+   "name": "Step 2 28 requests, arm A (live files), 3 repeats",
+   "state": "waiting",
+   "done": 0,
+   "of": 84,
+   "eta": "about 1.5 hours"
+  },
+  {
+   "id": "2c",
+   "name": "Step 2 28 requests, arm B (bus), 3 repeats",
+   "state": "waiting",
+   "done": 0,
+   "of": 84,
+   "eta": "about 1.5 hours"
+  },
+  {
+   "id": "2d",
+   "name": "Step 2 hard cases for B (9 cases, at least 5 runs each)",
+   "state": "waiting",
+   "done": 0,
+   "of": 45,
+   "eta": "about 2 to 3 hours"
+  },
+  {
+   "id": "3",
+   "name": "Report, patch, package",
+   "state": "waiting",
+   "done": 0,
+   "of": 3,
+   "eta": "about 1 hour"
+  }
+ ],
+ "spent_usd": 0.4374,
+ "note": "28-request runs finished (bus 24, 23, 24 of 28; arm A 20, 14, 11). Hard cases (9 cases x 5 runs, bus only) running now, one at a time.",
+ "spent_by_day": {
+  "2026-12-25": 0.4374
+ },
+ "spent_today": 0.4374
+}

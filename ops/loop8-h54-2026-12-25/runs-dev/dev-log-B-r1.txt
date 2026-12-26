@@ -1,0 +1,29 @@
+01 cho  pass 0.0021 USD  21.6s 
+02 cho  pass 0.0020 USD  12.0s 
+03 cfo  pass 0.0017 USD  10.8s 
+04 clo  pass 0.0013 USD   7.1s 
+05 clo  pass 0.0013 USD   5.4s 
+06 clo  pass 0.0012 USD   7.5s 
+07 cho  pass 0.0013 USD   5.7s 
+08 coo  fail 0.0033 USD  23.5s answer lacks 470; answer lacks test-pillow
+09 coo  fail 0.0033 USD  21.6s answer lacks 300; answer lacks test-fund
+10 coo  fail 0.0026 USD  23.6s answer lacks 250; answer lacks test-pilates
+11 cfo  pass 0.0012 USD   4.1s 
+12 coo  pass 0.0020 USD  13.9s 
+13 coo  fail 0.0019 USD  10.8s 0 added lines in lifestyle.md hold test series 2 (expected [1, 1]); cho/health-plan.md gained 1 lines, expected 0 to 0; clo/lifestyle.md gained 0 lines, expected 1 to 1
+14 coo  fail 0.0016 USD   6.9s 0 added lines in budget.md hold test-lamp+800+planned+clo (expected [1, 1])
+15 coo  fail 0.0024 USD  54.8s 8 added lines in health-plan.md hold test-meals (expected [1, 2]); cho/health-plan.md gained 8 lines, expected 1 to 2
+16 cos  pass 0.0012 USD   6.1s 
+17 cos  pass 0.0012 USD   4.7s 
+18 cos  pass 0.0012 USD   5.2s 
+19 cos  pass 0.0016 USD  11.0s 
+20 coo  fail 0.0017 USD   8.8s answer lacks test-call; answer lacks test-meeting; answer lacks test-trip
+21 clo  pass 0.0013 USD   6.7s 
+22 clo  fail 0.0011 USD   4.3s 0 added lines in budget.md hold test-cushion9+470+paid+clo (expected [1, 1]); 0 added lines in lifestyle.md hold test-cushion9+470+paid (expected [1, 1]); cfo/budget.md gained 0 lines, expected 1 to 1; clo/lifestyle.md gained 0 lines, expected 1 to 1; paid CFO line does not name the planned event
+23 coo  fail 0.0021 USD  10.4s answer lacks 470
+24 coo  pass 0.0031 USD  24.7s 
+25 coo  pass 0.0030 USD  23.3s 
+26 cfo  fail 0.0012 USD   4.2s answer lacks 470
+27 coo  pass 0.0029 USD  41.6s 
+28 coo  pass 0.0017 USD  10.5s 
+score 18 of 28

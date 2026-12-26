@@ -1,0 +1,3 @@
+{"id":"bus-spike","name":"Bus spike","description":"Throwaway spike for handover 54 (scratch only).","categories":["other"],"activation":{"onStartup":true},
+ "contracts":{"tools":["spike_who","spike_store","spike_wake"]},
+ "configSchema":{"type":"object","additionalProperties":false}}

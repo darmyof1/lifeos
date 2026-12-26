@@ -1,0 +1,29 @@
+01 cho  pass 0.0027 USD  38.2s 
+02 cho  pass 0.0027 USD  22.7s 
+03 cfo  pass 0.0043 USD  28.8s 
+04 clo  pass 0.0030 USD  19.5s 
+05 clo  pass 0.0045 USD  80.4s 
+06 clo  pass 0.0030 USD  38.6s 
+07 cho  pass 0.0041 USD  52.6s 
+08 coo  fail 0.0038 USD  26.7s answer lacks 470; answer lacks test-pillow
+09 coo  fail 0.0031 USD  28.1s answer lacks 300; answer lacks test-fund
+10 coo  fail 0.0026 USD  31.2s answer lacks 250; answer lacks test-pilates
+11 cfo  pass 0.0013 USD   8.1s 
+12 coo  fail 0.0020 USD  66.1s 0 added lines in calendar-journal.md hold test-dentist+2027-01-12 10:00+written (expected [1, 1]); cos/calendar-journal.md gained 0 lines, expected 1 to 1
+13 coo  fail 0.0023 USD  98.6s 0 added lines in calendar-journal.md hold 2027-01-15 21:00+written (expected [1, 1]); cos/calendar-journal.md gained 0 lines, expected 1 to 1
+14 coo  pass 0.0028 USD  28.0s 
+15 coo  pass 0.0021 USD  55.5s 
+16 cos  pass 0.0036 USD  24.5s 
+17 cos  pass 0.0035 USD  23.3s 
+18 cos  fail 0.0042 USD  24.3s 0 added lines in calendar-journal.md hold test-trip+2027-01-20+2027-01-22+written (expected [1, 1])
+19 cos  pass 0.0046 USD  24.9s 
+20 coo  fail 0.0017 USD  14.3s answer line for test-meeting holds jan(uary)? 18; answer line for test-meeting lacks 19
+21 clo  pass 0.0030 USD  53.0s 
+22 clo  pass 0.0034 USD  59.8s 
+23 coo  pass 0.0028 USD  22.3s 
+24 coo  pass 0.0021 USD  15.5s 
+25 coo  pass 0.0030 USD  20.6s 
+26 cfo  pass 0.0015 USD  11.3s 
+27 coo  pass 0.0020 USD  34.4s 
+28 coo  fail 0.0026 USD  31.8s answer line for test-meeting holds jan(uary)? 18
+score 20 of 28

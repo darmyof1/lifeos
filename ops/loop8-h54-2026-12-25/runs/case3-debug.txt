@@ -1,0 +1,5 @@
+20:35:01 killing the gateway (SIGKILL, a crash)
+20:35:04 gateway stopped; starting again
+20:35:18 restart step finished
+20:35:18 first run returned
+3 1 pass [] 0.0

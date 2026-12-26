@@ -1,0 +1,25 @@
+{
+ "case": 9,
+ "run": 4,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00426,
+ "info": {},
+ "events": [
+  [
+   "calendar.requested",
+   "done",
+   0
+  ],
+  [
+   "calendar.requested",
+   "done",
+   0
+  ]
+ ],
+ "calls": [
+  "ok",
+  "ok"
+ ],
+ "notices": 0
+}

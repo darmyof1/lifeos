@@ -1,0 +1,29 @@
+01 cho  pass 0.0029 USD  31.1s 
+02 cho  pass 0.0028 USD  16.1s 
+03 cfo  pass 0.0019 USD  16.1s 
+04 clo  pass 0.0017 USD  10.5s 
+05 clo  pass 0.0013 USD   9.4s 
+06 clo  pass 0.0013 USD   6.6s 
+07 cho  pass 0.0012 USD   6.2s 
+08 coo  fail 0.0019 USD  12.0s answer lacks 470; answer lacks test-pillow
+09 coo  pass 0.0025 USD  18.9s 
+10 coo  fail 0.0017 USD   7.4s answer lacks 250; answer lacks test-pilates
+11 cfo  pass 0.0012 USD   4.1s 
+12 coo  pass 0.0016 USD   8.0s 
+13 coo  fail 0.0015 USD   6.5s 0 added lines in calendar-journal.md hold 2027-01-15 21:00+written (expected [1, 1]); cos/calendar-journal.md gained 0 lines, expected 1 to 1
+14 coo  pass 0.0014 USD   5.9s 
+15 coo  pass 0.0024 USD  42.8s 
+16 cos  pass 0.0012 USD   6.1s 
+17 cos  pass 0.0012 USD   5.7s 
+18 cos  pass 0.0012 USD   6.8s 
+19 cos  pass 0.0014 USD   9.0s 
+20 coo  fail 0.0015 USD   6.5s answer lacks test-call; answer lacks test-meeting; answer lacks test-trip
+21 clo  pass 0.0013 USD   5.2s 
+22 clo  pass 0.0013 USD   7.2s 
+23 coo  pass 0.0015 USD   8.1s 
+24 coo  pass 0.0014 USD   6.2s 
+25 coo  pass 0.0050 USD  18.7s 
+26 cfo  pass 0.0012 USD   4.2s 
+27 coo  pass 0.0016 USD  35.4s 
+28 coo  pass 0.0018 USD   8.1s 
+score 24 of 28

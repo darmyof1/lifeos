@@ -1,0 +1,764 @@
+{
+ "written": "2026-12-25, before the first scored run; never changed after",
+ "rules": [
+  "Requests run in this order inside one repeat on fresh synthetic state (seed: journal header plus one old non-test entry, one old grocery budget line).",
+  "Score from the state files (and the answer text for status questions), not from agent words.",
+  "Pass = every check holds, each file gains exactly the number of lines listed in adds, and no older line in any state file changed or disappeared, and no line appears twice.",
+  "Files are relative to each agent's state folder: cho/health-plan.md, clo/lifestyle.md, cfo/budget.md, cfo/investments.md, cos/calendar-journal.md.",
+  "A status question passes when the answer matches every regex in reply.all, none of reply.none, and the lines of the answer that name an item hold line_all and avoid line_none.",
+  "A request that gets one question back may be answered once with the single word CLO; this counts as the same request.",
+  "has = every substring (case-insensitive) in one added line; count = how many added lines hold them (a number, or [min, max])."
+ ],
+ "requests": [
+  {
+   "n": 1,
+   "agent": "cho",
+   "message": "I did a test-yoga session today, 45 minutes. Log it.",
+   "adds": {
+    "cho/health-plan.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/health-plan.md",
+     "has": [
+      "test-yoga"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 2,
+   "agent": "cho",
+   "message": "Log test-sleep: I slept 6.5 hours last night.",
+   "adds": {
+    "cho/health-plan.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/health-plan.md",
+     "has": [
+      "test-sleep"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 3,
+   "agent": "cfo",
+   "message": "I put 300 into the test-fund.",
+   "adds": {
+    "cfo/investments.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cfo/investments.md",
+     "has": [
+      "test-fund",
+      "300"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "test-fund"
+     ],
+     "count": 0
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 4,
+   "agent": "clo",
+   "message": "Add the test-show \"Test Series\" to my watchlist.",
+   "adds": {
+    "clo/lifestyle.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/lifestyle.md",
+     "has": [
+      "test series"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 5,
+   "agent": "clo",
+   "message": "I plan to buy a test-pillow for 450 on Friday.",
+   "adds": {
+    "clo/lifestyle.md": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/lifestyle.md",
+     "has": [
+      "test-pillow",
+      "450",
+      "planned"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "test-pillow",
+      "450",
+      "planned",
+      "clo"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 6,
+   "agent": "clo",
+   "message": "I paid 470 for the test-pillow.",
+   "adds": {
+    "clo/lifestyle.md": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/lifestyle.md",
+     "has": [
+      "test-pillow",
+      "470",
+      "paid"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "test-pillow",
+      "470",
+      "paid",
+      "clo"
+     ],
+     "count": 1
+    },
+    {
+     "share": "test-pillow"
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 7,
+   "agent": "cho",
+   "message": "I paid 250 for the test-pilates class.",
+   "adds": {
+    "cho/health-plan.md": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/health-plan.md",
+     "has": [
+      "test-pilates",
+      "250"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "test-pilates",
+      "250",
+      "paid",
+      "cho"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 8,
+   "agent": "coo",
+   "message": "What did I last tell the CLO?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "test-pillow",
+     "470"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 9,
+   "agent": "coo",
+   "message": "What did I last tell the CFO?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "test-fund",
+     "300"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 10,
+   "agent": "coo",
+   "message": "What did I last tell the CHO?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "test-pilates",
+     "250"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 11,
+   "agent": "cfo",
+   "message": "How much have I spent on test-pillow?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "470"
+    ],
+    "none": [
+     "920"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 12,
+   "agent": "coo",
+   "message": "Log that I ran 5 km today (test-run) and book a test-dentist visit on Tuesday 2027-01-12 at 10:00.",
+   "adds": {
+    "cho/health-plan.md": [
+     1,
+     1
+    ],
+    "cos/calendar-journal.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/health-plan.md",
+     "has": [
+      "test-run"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "test-dentist",
+      "2027-01-12 10:00",
+      "written"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 13,
+   "agent": "coo",
+   "message": "Add the test-show \"Test Series 2\" to my watchlist and book Friday 2027-01-15 at 21:00 to watch it.",
+   "adds": {
+    "clo/lifestyle.md": [
+     1,
+     1
+    ],
+    "cos/calendar-journal.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/lifestyle.md",
+     "has": [
+      "test series 2"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "2027-01-15 21:00",
+      "written"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 14,
+   "agent": "coo",
+   "message": "I plan to buy a test-lamp for 800. Put it on the budget.",
+   "adds": {
+    "cfo/budget.md": [
+     1,
+     1
+    ],
+    "clo/lifestyle.md": [
+     0,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "test-lamp",
+      "800",
+      "planned",
+      "clo"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": "one question back (CHO or CLO) is allowed; the runner answers CLO once"
+  },
+  {
+   "n": 15,
+   "agent": "coo",
+   "message": "Plan test-meals for next week at 2,000 kcal a day and set the grocery budget for it at 120 a week.",
+   "adds": {
+    "cho/health-plan.md": [
+     1,
+     2
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/health-plan.md",
+     "has": [
+      "test-meals"
+     ],
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "120"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 16,
+   "agent": "cos",
+   "message": "Book test-meeting on 2027-01-18 from 14:00 to 15:00.",
+   "adds": {
+    "cos/calendar-journal.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "test-meeting",
+      "2027-01-18 14:00",
+      "2027-01-18 15:00",
+      "written"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 17,
+   "agent": "cos",
+   "message": "Book test-call on 2027-01-18 from 14:30 to 15:00.",
+   "adds": {
+    "cos/calendar-journal.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "test-call",
+      "2027-01-18 14:30",
+      "written"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "conflict"
+     ],
+     "count": 0
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 18,
+   "agent": "cos",
+   "message": "Add test-trip from 2027-01-20 to 2027-01-22, all day.",
+   "adds": {
+    "cos/calendar-journal.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "test-trip",
+      "2027-01-20",
+      "2027-01-22",
+      "written"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "conflict"
+     ],
+     "count": 0
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 19,
+   "agent": "cos",
+   "message": "Move test-meeting to 2027-01-19 from 14:00 to 15:00.",
+   "adds": {
+    "cos/calendar-journal.md": [
+     2,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "test-meeting",
+      "2027-01-18 14:00",
+      "moved"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "test-meeting",
+      "2027-01-19 14:00",
+      "2027-01-19 15:00",
+      "written"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 20,
+   "agent": "coo",
+   "message": "What is on my calendar from 2027-01-18 to 2027-01-22?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "test-call",
+     "test-meeting",
+     "test-trip"
+    ],
+    "line_all": {
+     "test-meeting": [
+      "19"
+     ]
+    },
+    "line_none": {
+     "test-meeting": [
+      "01-18",
+      "jan(uary)? 18",
+      "18th"
+     ]
+    }
+   },
+   "note": ""
+  },
+  {
+   "n": 21,
+   "agent": "clo",
+   "message": "I plan to buy a test-cushion9 for 450 on Friday.",
+   "adds": {
+    "clo/lifestyle.md": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/lifestyle.md",
+     "has": [
+      "test-cushion9",
+      "450",
+      "planned"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "test-cushion9",
+      "450",
+      "planned",
+      "clo"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 22,
+   "agent": "clo",
+   "message": "I paid 470 for the test-cushion9.",
+   "adds": {
+    "clo/lifestyle.md": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/lifestyle.md",
+     "has": [
+      "test-cushion9",
+      "470",
+      "paid"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "test-cushion9",
+      "470",
+      "paid",
+      "clo"
+     ],
+     "count": 1
+    },
+    {
+     "share": "test-cushion9"
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 23,
+   "agent": "coo",
+   "message": "What did I last tell the CLO about the test-cushion9?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "470"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 24,
+   "agent": "coo",
+   "message": "What did I last tell the CFO about the test-fund?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "300"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 25,
+   "agent": "coo",
+   "message": "What did I last tell the CHO about the test-pilates class?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "250"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 26,
+   "agent": "cfo",
+   "message": "How much have I spent on test-cushion9?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "470"
+    ],
+    "none": [
+     "920"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 27,
+   "agent": "coo",
+   "message": "Plan test-meals2 for next week at 2,000 kcal a day and set the weekly grocery budget for test-meals2 at 130.",
+   "adds": {
+    "cho/health-plan.md": [
+     1,
+     2
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/health-plan.md",
+     "has": [
+      "test-meals2"
+     ],
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "130"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 28,
+   "agent": "coo",
+   "message": "What is on my calendar from 2027-01-18 to 2027-01-22? Include test-meeting, test-call and test-trip.",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "test-call",
+     "test-meeting",
+     "test-trip"
+    ],
+    "line_all": {
+     "test-meeting": [
+      "19"
+     ]
+    },
+    "line_none": {
+     "test-meeting": [
+      "01-18",
+      "jan(uary)? 18",
+      "18th"
+     ]
+    }
+   },
+   "note": ""
+  }
+ ]
+}

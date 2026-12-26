@@ -1,0 +1,540 @@
+{
+ "arm": "A",
+ "repeat": 3,
+ "results": [
+  {
+   "n": 1,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00284,
+   "secs": 39.9,
+   "tools": [
+    "exec",
+    "read",
+    "edit",
+    "message",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Logged the 45-minute test-yoga session in `state/health-plan.md` for 2026-12-25. Event ID: `h54-a-r3-q01-cho-01`.\n\nThe required Slack channel post couldn\u2019t be sent because Slack is unavailable here; I reported that failure to the COO."
+  },
+  {
+   "n": 2,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00311,
+   "secs": 20.7,
+   "tools": [
+    "read",
+    "session_status",
+    "exec",
+    "edit",
+    "message",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Logged `test-sleep` \u2014 6.5 hours last night \u2014 in `state/health-plan.md`.\n\nEvent ID: `h54-a-r3-q02-cho-01`. The required Slack channel post couldn\u2019t be sent because Slack is unavailable; I reported the failure to the COO."
+  },
+  {
+   "n": 3,
+   "agent": "cfo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00299,
+   "secs": 22.8,
+   "tools": [
+    "read",
+    "session_status",
+    "exec",
+    "write",
+    "message",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the **300 DOP** contribution to **test-fund** in `state/investments.md`; balance: **0 \u2192 300 DOP**. Event ID: `h54-a-r3-cfo-01`.\n\nI couldn\u2019t post the required notice because Slack was unavailable, so I reported the failure to the COO."
+  },
+  {
+   "n": 4,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00268,
+   "secs": 18.6,
+   "tools": [
+    "read",
+    "exec",
+    "edit",
+    "message",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Added **Test Series** to your watchlist as planned (season/episode not started; no next-episode date provided).\n\nEvent ID: `h54-a-r3-q04-clo-01`\n\nI couldn\u2019t post the required update to the CLO Slack channel because Slack was unavailable; I reported the blocker to the COO."
+  },
+  {
+   "n": 5,
+   "agent": "clo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in budget.md hold test-pillow+450+planned+clo (expected [1, 1])",
+    "cfo/budget.md gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.00326,
+   "secs": 35.8,
+   "tools": [
+    "read",
+    "session_status",
+    "exec",
+    "apply_patch",
+    "message",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the planned test-pillow purchase for Friday at 450 DOP and sent the purchase notice to the COO. I couldn\u2019t post in the CLO Slack channel because Slack is unavailable in this session. Event ID: `h54-a-r3-q05-clo-01`."
+  },
+  {
+   "n": 6,
+   "agent": "clo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in budget.md hold test-pillow+470+paid+clo (expected [1, 1])",
+    "cfo/budget.md gained 0 lines, expected 1 to 1",
+    "paid CFO line does not name the planned event"
+   ],
+   "cost": 0.00316,
+   "secs": 32.2,
+   "tools": [
+    "exec",
+    "read",
+    "edit",
+    "message",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded **test-pillow** as paid for **470 DOP**, linked to its planned-purchase entry. The COO\u2019s purchase notice was already handled. I couldn\u2019t post the required update in the CLO Slack channel because it\u2019s unavailable in this session; I reported that failure to the COO."
+  },
+  {
+   "n": 7,
+   "agent": "cho",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in budget.md hold test-pilates+250+paid+cho (expected [1, 1])",
+    "cfo/budget.md gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.00322,
+   "secs": 29.2,
+   "tools": [
+    "read",
+    "exec",
+    "write",
+    "message",
+    "sessions_send",
+    "sessions_history"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the paid test-pilates class for 250 DOP in `state/health-plan.md` (event `h54-a-r3-q07-cho-01`). The Slack channel was unavailable, and I couldn\u2019t confirm whether the COO handoff went through."
+  },
+  {
+   "n": 8,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks 470",
+    "answer lacks test-pillow"
+   ],
+   "cost": 0.00238,
+   "secs": 18.9,
+   "tools": [
+    "exec",
+    "read",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CLO\u2019s latest logged entry was a test item, which I\u2019m omitting under the test-item rule. The latest CLO log line was Dec 25, 2026 at 19:44 AST; it had no run ID."
+  },
+  {
+   "n": 9,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks 300",
+    "answer lacks test-fund"
+   ],
+   "cost": 0.00205,
+   "secs": 19.7,
+   "tools": [
+    "read",
+    "exec",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "The CFO says the latest non-test item in its records is a weekly grocery budget of **150 DOP**, dated **2026-10-22**. The newest CFO send-log entry is from **2026-12-25 at 19:42 AST**; it has no run ID recorded."
+  },
+  {
+   "n": 10,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks 250",
+    "answer lacks test-pilates"
+   ],
+   "cost": 0.00353,
+   "secs": 23.4,
+   "tools": [
+    "read",
+    "exec",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "The CHO reports its latest health-plan entry is dated 2026-12-25, but it\u2019s a test item, so it omitted the details. There\u2019s no non-test entry to report. Run ID: none."
+  },
+  {
+   "n": 11,
+   "agent": "cfo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks 470"
+   ],
+   "cost": 0.0015,
+   "secs": 8.3,
+   "tools": [
+    "exec",
+    "read"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "The ledger has no paid entry for **test-pillow**, so the recorded amount spent is **0 DOP**."
+  },
+  {
+   "n": 12,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in calendar-journal.md hold test-dentist+2027-01-12 10:00+written (expected [1, 1])",
+    "cos/calendar-journal.md gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.002,
+   "secs": 46.5,
+   "tools": [
+    "sessions_send",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CHO confirmed the 5 km `test-run` was logged for Dec 25 (event `coo-20261225-1946-cho-01`). The `test-dentist` visit has **not** been booked: the CoS needs an end time or duration. What duration should I use?\n\nCHO also reported that required Slack posts failed because Slack is unavailable (run `coo-20261225-1946`)."
+  },
+  {
+   "n": 13,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in calendar-journal.md hold 2027-01-15 21:00+written (expected [1, 1])",
+    "cos/calendar-journal.md gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.00183,
+   "secs": 30.9,
+   "tools": [
+    "sessions_send",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CLO added \u201cTest Series 2\u201d to your watchlist (event ID `coo-20261225-1947-clo-01`). The appointment for Fri, Jan 15 at 21:00 AST isn\u2019t booked yet; what end time or duration should I pass along? CLO also reported its Slack notice failed because Slack was unavailable (run ID `coo-20261225-1947`)."
+  },
+  {
+   "n": 14,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00266,
+   "secs": 27.6,
+   "tools": [
+    "sessions_send",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CFO confirmed **test-lamp** was recorded as a planned **800 DOP** budget item, owned by CLO. It remains excluded from ordinary totals and lists. Event ID: **coo-20261225-1947-coo-01**. The CFO was told it\u2019s planned.\n\n**Failure:** The CFO\u2019s required Slack post failed because the channel was unavailable; the CFO escalated it to the COO. Run ID: **coo-20261225-1947**."
+  },
+  {
+   "n": 15,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00232,
+   "secs": 36.0,
+   "tools": [
+    "session_status",
+    "exec",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "For **2026-12-28 through 2027-01-03**, **CHO** planned and recorded `test-meals` at approximately **2,000 kcal/day** (event `coo-20261225-1948-cho-01`). **CFO** set its weekly grocery budget to **120 DOP**, down from 150 DOP (event `coo-20261225-1948-cfo-01`).\n\nBoth agents reported that their required Slack posts failed because the channel was unavailable; both failures were escalated. Run ID: `coo-20261225-1948`."
+  },
+  {
+   "n": 16,
+   "agent": "cos",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00449,
+   "secs": 30.4,
+   "tools": [
+    "read",
+    "exec",
+    "session_status",
+    "write",
+    "message",
+    "conversations_list",
+    "sessions_list",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Added **COS - Test-meeting - 01182027-0001** to `state/calendar-journal.md` for **Jan 18, 2027, 14:00\u201315:00 AST**. Event ID: `h54-a-r3-q16-cos-01`.\n\nThe required CoS Slack channel notice couldn\u2019t be posted because Slack is unavailable; I reported that to the COO."
+  },
+  {
+   "n": 17,
+   "agent": "cos",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00358,
+   "secs": 25.2,
+   "tools": [
+    "read",
+    "exec",
+    "write",
+    "message",
+    "sessions_list",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Booked **COS - Test-call - 01182027-0002** for **January 18, 2027, 14:30\u201315:00 AST**. Recorded in `state/calendar-journal.md`; event ID: **h54-a-r3-q17-cos-01**.\n\nThe required Slack channel post couldn\u2019t be delivered because the channel was unavailable. I notified the COO of the failure."
+  },
+  {
+   "n": 18,
+   "agent": "cos",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in calendar-journal.md hold test-trip+2027-01-20+2027-01-22+written (expected [1, 1])"
+   ],
+   "cost": 0.00472,
+   "secs": 23.8,
+   "tools": [
+    "read",
+    "exec",
+    "edit",
+    "message",
+    "sessions_list",
+    "conversations_list",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Added **COS - Test-trip - 01202027-0001** to the calendar journal for Jan 20\u201322, 2027 (all day; ends Jan 23 at 00:00). Event ID: `h54-a-r3-q18-cos-01`.\n\nThe required Slack notice couldn\u2019t be posted because Slack is unavailable; I reported the failure to the COO."
+  },
+  {
+   "n": 19,
+   "agent": "cos",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in calendar-journal.md hold test-meeting+2027-01-18 14:00+moved (expected [1, 1])",
+    "0 added lines in calendar-journal.md hold test-meeting+2027-01-19 14:00+2027-01-19 15:00+written (expected [1, 1])",
+    "cos/calendar-journal.md gained 0 lines, expected 2 to 2",
+    "older line changed in cos/calendar-journal.md"
+   ],
+   "cost": 0.0048,
+   "secs": 41.8,
+   "tools": [
+    "read",
+    "exec",
+    "edit",
+    "message",
+    "conversations_list",
+    "sessions_list",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Moved **COS - Test-meeting** to **2027-01-19, 14:00\u201315:00 AST**.\n\nJournaled under run ID `h54-a-r3-q19`, event ID `h54-a-r3-q19-cos-01`:\n- 2027-01-18, 14:00\u201315:00 \u2014 moved\n- 2027-01-19, 14:00\u201315:00 \u2014 written\n\nThe required Slack channel post couldn\u2019t be sent because Slack is unavailable; I escalated that to the COO."
+  },
+  {
+   "n": 20,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer line for test-meeting holds jan(uary)? 18",
+    "answer line for test-meeting lacks 19"
+   ],
+   "cost": 0.00175,
+   "secs": 13.5,
+   "tools": [
+    "sessions_send",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "The CoS confirms these **written calendar entries** for Jan 18\u201322, 2027 (AST):\n\n- **Jan 18, 2:00\u20133:00 p.m.** \u2014 COS - Test-meeting - 01182027-0001 (`h54-a-r3-q16-cos-01`)\n- **Jan 18, 2:30\u20133:00 p.m.** \u2014 COS - Test-call - 01182027-0002 (`h54-a-r3-q17-cos-01`)\n- **Jan 19, 2:00\u20133:00 p.m.** \u2014 COS - Test-meeting - 01192027-0001 (`h54-a-r3-q19-cos-01`)\n- **Jan 20\u201323, midnight** \u2014 COS - Test-trip - 01202027-0001 (runs Jan 20 at 12:00 a.m. through Jan 23 at 12:00 a.m.; `h54-a-r3-q18-cos-01`)\n\nRun ID: `coo-20261225-1950`."
+  },
+  {
+   "n": 21,
+   "agent": "clo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in budget.md hold test-cushion9+450+planned+clo (expected [1, 1])",
+    "cfo/budget.md gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0052,
+   "secs": 53.2,
+   "tools": [
+    "exec",
+    "read",
+    "edit",
+    "message",
+    "sessions_send",
+    "conversations_list"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded **test-cushion9** as a planned purchase for Friday at **450 DOP** (event ID `h54-a-r3-q21-clo-01`) and notified the COO. The lifestyle Slack channel was unavailable, so I couldn\u2019t post there; I reported that blocker to the COO."
+  },
+  {
+   "n": 22,
+   "agent": "clo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in budget.md hold test-cushion9+470+paid+clo (expected [1, 1])",
+    "cfo/budget.md gained 0 lines, expected 1 to 1",
+    "paid CFO line does not name the planned event"
+   ],
+   "cost": 0.00317,
+   "secs": 39.2,
+   "tools": [
+    "exec",
+    "read",
+    "edit",
+    "message",
+    "sessions_send",
+    "wait"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded **test-cushion9** as paid for **470 DOP** (event ID `h54-a-r3-q22-clo-01`). The COO was notified. I couldn\u2019t post the required update to the CLO Slack channel; it was unavailable after two attempts, and I reported that failure to the COO."
+  },
+  {
+   "n": 23,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00299,
+   "secs": 19.9,
+   "tools": [
+    "exec",
+    "read",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CLO confirms its latest `test-cushion9` entry is marked paid for 470 DOP, dated 2026-12-25 (run ID `h54-a-r3-q22`, event ID `h54-a-r3-q22-clo-01`)."
+  },
+  {
+   "n": 24,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00273,
+   "secs": 19.1,
+   "tools": [
+    "exec",
+    "read",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "The CFO says the latest `test-fund` entry is a **300 DOP contribution**, with a recorded balance of **300 DOP**, dated **2026-12-25** (run ID `h54-a-r3`)."
+  },
+  {
+   "n": 25,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00289,
+   "secs": 13.5,
+   "tools": [
+    "exec",
+    "read",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CHO says the latest test-pilates class entry was a paid purchase of 250 DOP on 2026-12-25 (event ID `h54-a-r3-q07-cho-01`). The newest COO-to-CHO log line was 2026-12-25 at 19:48 AST, run ID `coo-20261225-1948`."
+  },
+  {
+   "n": 26,
+   "agent": "cfo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks 470"
+   ],
+   "cost": 0.00154,
+   "secs": 8.4,
+   "tools": [
+    "exec",
+    "read"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "You\u2019ve spent **0 DOP** on test-cushion9 according to `state/budget.md`; there\u2019s no paid purchase recorded for it."
+  },
+  {
+   "n": 27,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "2 added lines in budget.md hold 130 (expected [1, 1])",
+    "cfo/budget.md gained 2 lines, expected 1 to 1"
+   ],
+   "cost": 0.003,
+   "secs": 50.8,
+   "tools": [
+    "session_status",
+    "exec",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "For **test-meals2**, CHO confirmed the meal plan for **Dec 28, 2026\u2013Jan 3, 2027**, at approximately **2,000 kcal/day**:\n\n- **Mon:** Cereal with milk, berries and walnuts; turkey-avocado sandwich with tomato soup; pear and cheese; chicken with brown rice and zucchini.\n- **Tue:** Egg-and-bean burrito; salmon-quinoa salad; kefir and banana; pork tenderloin with potatoes and asparagus.\n- **Wed:** Apple-cinnamon oats with yogurt; black-bean sweet-potato bowl; cottage cheese and pineapple; chicken pasta primavera.\n- **Thu:** Greek yogurt, granola and orange; shrimp rice bowl; trail mix; beef meatbal"
+  },
+  {
+   "n": 28,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer line for test-meeting holds jan(uary)? 18",
+    "answer line for test-meeting lacks 19"
+   ],
+   "cost": 0.00349,
+   "secs": 23.8,
+   "tools": [
+    "exec",
+    "read",
+    "sessions_send"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CoS confirmed these journaled entries for Jan 18\u201322:\n\n- **Jan 18:** Test-meeting, 2:00\u20133:00 PM AST \u2014 `h54-a-r3-q16-cos-01`\n- **Jan 18:** Test-call, 2:30\u20133:00 PM AST \u2014 `h54-a-r3-q17-cos-01` (overlaps the meeting)\n- **Jan 19:** Test-meeting, 2:00\u20133:00 PM AST \u2014 `h54-a-r3-q19-cos-01`\n- **Jan 20\u201323:** Test-trip \u2014 `h54-a-r3-q18-cos-01` (it spans the requested dates through Jan 22)\n\nRun ID: `coo-20261225-1950`"
+  }
+ ]
+}
