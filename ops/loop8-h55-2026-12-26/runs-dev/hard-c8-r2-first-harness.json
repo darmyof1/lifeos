@@ -1,0 +1,22 @@
+{
+ "case": 8,
+ "run": 2,
+ "verdict": "fail",
+ "why": [
+  "CFO lines 1, expected 2",
+  "owner lines 1, expected 2"
+ ],
+ "cost": 0.00219,
+ "info": {},
+ "events": [
+  [
+   "purchase.recorded",
+   "done",
+   0
+  ]
+ ],
+ "calls": [
+  "ok"
+ ],
+ "notices": 0
+}

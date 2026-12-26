@@ -1,0 +1,32 @@
+{
+ "case": 7,
+ "run": 3,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00154,
+ "info": {
+  "reply": "Recorded the paid red tray for **470 DOP** \u2014 event `bus-20261226051243-0001` (landed in CLO lifestyle and CFO budget).\n\nI also sent CLO the question \u2014 event `bus-20261226051243-0002`. CLO replied that the same payment was already recorded from this message, so it added no duplicate entry.\n\nRun ID: `",
+  "tools": [
+   "bus_publish",
+   "exec"
+  ]
+ },
+ "events": [
+  [
+   "purchase.recorded",
+   "done",
+   0
+  ],
+  [
+   "question.asked",
+   "done",
+   1
+  ]
+ ],
+ "calls": [
+  "ok",
+  "duplicate",
+  "ok"
+ ],
+ "notices": 0
+}

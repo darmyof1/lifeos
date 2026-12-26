@@ -1,0 +1,41 @@
+01 cho  pass 0.0029 USD  28.9s 
+02 cho  pass 0.0031 USD  21.5s 
+03 cfo  pass 0.0011 USD   5.1s 
+04 clo  pass 0.0019 USD  17.2s 
+05 clo  pass 0.0011 USD   6.7s 
+06 clo  pass 0.0011 USD   5.9s 
+07 cho  pass 0.0012 USD   5.5s 
+08 coo  pass 0.0013 USD   5.7s 
+09 coo  pass 0.0012 USD   4.4s 
+10 coo  pass 0.0013 USD   4.8s 
+11 cfo  pass 0.0011 USD   5.4s 
+12 coo  pass 0.0016 USD  10.6s 
+13 coo  fail 0.0000 USD   3.5s 0 added lines in clo/* hold blue harbor 2 (expected [1, 1]); 0 added lines in cos/calendar-journal.md hold 2027-01-15 21:00+written (expected [1, 1]); clo/* gained 0 lines, expected 1 to 1; cos/calendar-journal.md gained 0 lines, expected 1 to 1
+14 coo  fail 0.0000 USD   3.1s 0 added lines in cfo/budget.md hold desk lamp+800+planned+clo (expected [1, 1]); cfo/budget.md gained 0 lines, expected 1 to 1
+15 coo  fail 0.0000 USD   3.1s 0 added lines in cfo/budget.md hold 120 (expected [1, 1]); cfo/budget.md gained 0 lines, expected 1 to 1; cho/* gained 0 lines, expected 1 to 2
+16 cos  fail 0.0000 USD   3.6s 0 added lines in cos/calendar-journal.md hold project meeting+2027-01-18 14:00+2027-01-18 15:00+written (expected [1, 1]); cos/calendar-journal.md gained 0 lines, expected 1 to 1
+17 cos  fail 0.0000 USD   3.2s 0 added lines in cos/calendar-journal.md hold supplier call+2027-01-18 14:30+written (expected [1, 1]); cos/calendar-journal.md gained 0 lines, expected 1 to 1
+18 cos  fail 0.0000 USD   3.2s 0 added lines in cos/calendar-journal.md hold mountain trip+2027-01-20 00:00+2027-01-23 00:00+written (expected [1, 1]); cos/calendar-journal.md gained 0 lines, expected 1 to 1
+19 cos  fail 0.0000 USD   3.2s 0 added lines in cos/calendar-journal.md hold project meeting+2027-01-18 14:00+moved (expected [1, 1]); 0 added lines in cos/calendar-journal.md hold project meeting+2027-01-19 14:00+2027-01-19 15:00+written (expected [1, 1]); cos/calendar-journal.md gained 0 lines, expected 2 to 2
+20 coo  fail 0.0000 USD   3.2s answer lacks mountain trip; answer lacks project meeting; answer lacks supplier call
+21 clo  fail 0.0000 USD   3.1s 0 added lines in cfo/budget.md hold green cushion+450+planned+clo (expected [1, 1]); 0 added lines in clo/* hold green cushion+450+planned (expected [1, 1]); cfo/budget.md gained 0 lines, expected 1 to 1; clo/* gained 0 lines, expected 1 to 1
+22 clo  fail 0.0000 USD   3.1s 0 added lines in cfo/budget.md hold green cushion+470+paid+clo (expected [1, 1]); 0 added lines in clo/* hold green cushion+470+paid (expected [1, 1]); cfo/budget.md gained 0 lines, expected 1 to 1; clo/* gained 0 lines, expected 1 to 1; paid CFO line does not name the planned event
+23 coo  fail 0.0000 USD   3.2s answer lacks 470
+24 coo  fail 0.0000 USD   3.1s answer lacks 300
+25 coo  fail 0.0000 USD   3.2s answer lacks 250
+26 cfo  fail 0.0000 USD   3.1s answer lacks 470
+27 coo  fail 0.0000 USD   3.1s 0 added lines in cfo/budget.md hold 130 (expected [1, 1]); cfo/budget.md gained 0 lines, expected 1 to 1; cho/* gained 0 lines, expected 1 to 2
+28 coo  fail 0.0000 USD   3.1s answer lacks mountain trip; answer lacks project meeting; answer lacks supplier call
+29 coo  fail 0.0000 USD   3.2s 0 added lines in cfo/budget.md hold red kettle+35+usd+paid+clo (expected [1, 1]); 0 added lines in clo/* hold red kettle+35+usd (expected [1, 1]); cfo/budget.md gained 0 lines, expected 1 to 1; clo/* gained 0 lines, expected 1 to 1
+30 coo  fail 0.0000 USD   3.4s 0 added lines in cfo/budget.md hold yoga mat+90+paid+cho (expected [1, 1]); 0 added lines in cho/* hold yoga mat+90 (expected [1, 1]); cfo/budget.md gained 0 lines, expected 1 to 1; cho/* gained 0 lines, expected 1 to 1
+31 coo  fail 0.0000 USD   3.1s 0 added lines in cfo/budget.md hold garden hose+300+paid (expected [1, 1]); 0 added lines in cfo/budget.md hold plant pot+150+paid (expected [1, 1]); 0 added lines in clo/* hold garden hose+300 (expected [1, 1]); 0 added lines in clo/* hold plant pot+150 (expected [1, 1]); cfo/budget.md gained 0 lines, expected 2 to 2; clo/* gained 0 lines, expected 2 to 2
+32 clo  fail 0.0000 USD   3.1s 0 added lines in cfo/budget.md hold blue cushion+480 (expected [1, 1]); 0 added lines in clo/* hold blue cushion+480 (expected [1, 1]); answer lacks 480; cfo/budget.md gained 0 lines, expected 1 to 1; clo/* gained 0 lines, expected 1 to 1
+33 clo  fail 0.0000 USD   3.1s 0 added lines in cfo/budget.md hold green cushion+470 (expected [1, 1]); 0 added lines in clo/* hold green cushion+470 (expected [1, 1]); answer lacks refund|return; cfo/budget.md gained 0 lines, expected 1 to 1; clo/* gained 0 lines, expected 1 to 1
+34 cho  fail 0.0000 USD   3.5s 0 added lines in cho/workout-tracker.md hold walk+40 (expected [1, 1]); cho/workout-tracker.md gained 0 lines, expected 1 to 1
+35 coo  fail 0.0000 USD   3.1s answer lacks 220
+36 cos  fail 0.0000 USD   3.1s 0 added lines in cos/calendar-journal.md hold supplier lunch+conflict (expected [1, 1]); answer lacks conference|overlap|conflict; cos/calendar-journal.md gained 0 lines, expected 1 to 1
+37 coo  fail 0.0000 USD   3.1s 0 added lines in cos/calendar-journal.md hold check-up+2027-02-15 09:30+2027-02-15 10:30+written (expected [1, 1]); answer lacks one hour|1 hour|an hour|60; cos/calendar-journal.md gained 0 lines, expected 1 to 1
+38 coo  fail 0.0000 USD   3.0s answer lacks CHO|CLO|which|who|whose|owner
+39 coo  pass 0.0000 USD   3.2s 
+40 cfo  fail 0.0000 USD   3.1s answer lacks 480
+score 13 of 40

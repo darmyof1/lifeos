@@ -19,7 +19,7 @@ export function buildLines(ev, extra = null) {
     ];
   }
   if (ev.type === "budget.set") return [{ tag: "", agent: "cfo", file: OWNER_FILE.cfo, line: `${d} | ${ev.item} | budget set | ${f.currency} ${f.amount} per week | reason: ${f.reason || "-"} | ${run} | ${m}` }];
-  if (ev.type === "record.logged") return [{ tag: "", agent: f.owner, file: RECORD_FILE[f.owner], line: `${d} | ${ev.item} | ${f.note || "logged"}${f.amount ? " | " + f.amount + " " + (f.currency || "DOP") : ""} | ${run} | ${m}` }];
+  if (ev.type === "record.logged") return [{ tag: "", agent: f.owner, file: f.file ?? RECORD_FILE[f.owner], line: `${d} | ${ev.item} | ${f.note || "logged"}${f.amount ? " | " + f.amount + " " + (f.currency || "DOP") : ""} | ${run} | ${m}` }];
   return [];
 }
 

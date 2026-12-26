@@ -1936,3 +1936,16 @@ Meaning:
 Closes: none
 Changeable: yes. A change is a new APR entry.
 Applies to: agent-files/executive/coo/AGENTS.md; deploy/loop8/p62-coo-send-call-approved.md; deploy/loop1/health-check.py; deploy/after-loop7/handover-54-claude-code-vm.md
+
+## APR-0161 - One-hour default for an appointment without an end time; phone alerts for Claude Code
+Status: approved
+Decided by: CEO
+Your answer: "yes 1 hour is default" (2026-12-25 21:54); "if the agents needs my atention we need to tell ccode to tell me by sending me an alert" (2026-12-26 00:36)
+Evidence: ops/handover-2026-12-26-claude-code-report-55.md (request 37); deploy/after-loop7/handover-56-claude-code-vm.md
+Meaning:
+- On the bus an appointment with a start and no end gets one hour, and the answer says so. The live CoS rule changes only when calendar moves to the bus.
+- Claude Code may send the CEO phone alerts through WirePusher when it needs him, stops or finishes. Generic text only: never real data, item names, amounts, IDs or keys. The WirePusher ID stays on the VM, never in the repo or a package.
+- Alerts from the live system (a failed or missing bus line, a billing or login error) come with handover 56 Part 2 and need the CEO's "install 56".
+Closes: none
+Changeable: yes. A change is a new APR entry.
+Applies to: deploy/loop8/bus-plugin/; deploy/after-loop7/handover-56-claude-code-vm.md

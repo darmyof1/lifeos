@@ -46,6 +46,13 @@ trap cleanup EXIT
 chmod 700 "$TMP"
 mkdir "$TMP/src" || die "temp"
 for a in $AGENTS; do cp -a "$WS/$a" "$TMP/src/$a" || die "copy of $a failed"; done
+# The bus store (APR-0158): a consistent copy made with the SQLite backup call (the gateway may be writing), plus the notice file. Absent before the bus is installed.
+BUSDIR="${LOOP1_BUS_DIR:-$HOME/loop1/bus}"
+if [ -f "$BUSDIR/bus.sqlite" ]; then
+  mkdir -p "$TMP/src/bus" || die "temp"
+  python3 -c "import sqlite3,sys; s=sqlite3.connect('file:'+sys.argv[1]+'?mode=ro',uri=True); d=sqlite3.connect(sys.argv[2]); s.backup(d); d.close(); s.close()" "$BUSDIR/bus.sqlite" "$TMP/src/bus/bus.sqlite" || die "bus store backup failed"
+  [ -f "$BUSDIR/notices.jsonl" ] && cp -a "$BUSDIR/notices.jsonl" "$TMP/src/bus/notices.jsonl"
+fi
 python3 - "$CFG" "$TMP/src/openclaw.json" <<'PY' || die "could not make the token-free config"
 import json, re, sys
 c = json.load(open(sys.argv[1]))

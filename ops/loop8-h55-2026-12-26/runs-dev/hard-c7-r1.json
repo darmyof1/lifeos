@@ -1,0 +1,38 @@
+{
+ "case": 7,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00261,
+ "info": {
+  "reply": "Both are done for **470 DOP**, paid, **test-hc7-1**, owner CLO.\n\n- I recorded the purchase: `bus-20261226031439-0001`.\n- I sent CLO the question; after clarifying the owner, CLO confirmed it recorded the same purchase and closed the event: `bus-20261226031455-0003`. The initial question was answered",
+  "tools": [
+   "bus_publish",
+   "exec"
+  ]
+ },
+ "events": [
+  [
+   "purchase.recorded",
+   "done",
+   0
+  ],
+  [
+   "question.asked",
+   "done",
+   1
+  ],
+  [
+   "question.asked",
+   "done",
+   1
+  ]
+ ],
+ "calls": [
+  "ok",
+  "ok",
+  "duplicate",
+  "ok"
+ ],
+ "notices": 0
+}

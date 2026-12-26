@@ -1,0 +1,33 @@
+{
+ "case": 7,
+ "run": 5,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00173,
+ "info": {
+  "reply": "Recorded the payment as paid: **470 DOP for the soft tray** (event `bus-20261226052848-0001`). I also sent the CLO the request; they confirmed it was already recorded and closed the duplicate. Run ID: `coo-20261226-0128`.",
+  "tools": [
+   "session_status",
+   "exec",
+   "bus_publish"
+  ]
+ },
+ "events": [
+  [
+   "purchase.recorded",
+   "done",
+   0
+  ],
+  [
+   "question.asked",
+   "done",
+   1
+  ]
+ ],
+ "calls": [
+  "ok",
+  "duplicate",
+  "ok"
+ ],
+ "notices": 0
+}

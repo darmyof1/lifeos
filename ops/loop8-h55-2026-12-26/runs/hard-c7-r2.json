@@ -1,0 +1,33 @@
+{
+ "case": 7,
+ "run": 2,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00175,
+ "info": {
+  "reply": "Recorded the green tray payment as **paid, 470 DOP** (event `bus-20261226050438-0001`). I also sent the request to CLO (event `bus-20261226050438-0002`); CLO replied that the exact payment was already recorded, so it made no duplicate entry.\n\nRun ID: `coo-20261226-0104`",
+  "tools": [
+   "session_status",
+   "exec",
+   "bus_publish"
+  ]
+ },
+ "events": [
+  [
+   "purchase.recorded",
+   "done",
+   0
+  ],
+  [
+   "question.asked",
+   "done",
+   1
+  ]
+ ],
+ "calls": [
+  "ok",
+  "duplicate",
+  "ok"
+ ],
+ "notices": 0
+}

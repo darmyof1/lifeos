@@ -1,0 +1,20 @@
+{
+ "case": 4,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00113,
+ "info": {
+  "reply": "`{\"ok\":false,\"error\":\"missing status (purchase.recorded needs item, status planned or paid, amount, currency, owner clo or cho)\"}`",
+  "error": null,
+  "tools": [
+   "bus_publish",
+   "exec"
+  ]
+ },
+ "events": [],
+ "calls": [
+  "refused"
+ ],
+ "notices": 0
+}

@@ -1,0 +1,32 @@
+{
+ "case": 8,
+ "run": 1,
+ "verdict": "fail",
+ "why": [
+  "CFO lines 1, expected 2",
+  "owner lines 1, expected 2"
+ ],
+ "cost": 0.0021,
+ "info": {
+  "first": "Was the blue jar purchase for CHO or CLO?",
+  "second": "Recorded the second blue jar as paid: 470 DOP.",
+  "tools": [
+   [],
+   [
+    "bus_publish",
+    "exec"
+   ]
+  ]
+ },
+ "events": [
+  [
+   "purchase.recorded",
+   "done",
+   0
+  ]
+ ],
+ "calls": [
+  "ok"
+ ],
+ "notices": 0
+}

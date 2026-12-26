@@ -1,0 +1,15 @@
+6 1 pass [] 0.0036
+6 2 pass [] 0.00368
+6 3 pass [] 0.0035
+6 4 pass [] 0.00352
+6 5 fail ['soft bench has 0 lines in lifestyle.md', 'soft bench has 0 lines in budget.md', '2 stored events'] 0.00337
+8 1 fail ['CFO lines 1, expected 2', 'owner lines 1, expected 2'] 0.0021
+8 2 fail ['CFO lines 0, expected 2', 'owner lines 0, expected 2'] 0.00196
+8 3 pass [] 0.00239
+8 4 pass [] 0.00247
+8 5 fail ['CFO lines 1, expected 2', 'owner lines 1, expected 2'] 0.00214
+9 1 pass [] 0.00383
+9 2 pass [] 0.00368
+9 3 fail ['answer lists the old time'] 0.00371
+9 4 pass [] 0.00369
+9 5 fail ['answer lists the old time'] 0.00385

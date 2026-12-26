@@ -6,12 +6,15 @@
 - A delete needs the CEO's approval first. (APR-0044)
 - In Loop 1 the calendar is the journal file state/calendar-journal.md. There are no Google Calendar writes. (APR-0054)
 
-## Event bus (instruction set bus-1)
-- When the CEO asks you directly for a calendar entry, bus_publish type calendar.requested (title, start and end as YYYY-MM-DD HH:MM; all day: 00:00 to 23:59 of the last day; to move one, bus_read view calendar with the title and publish with moves set to its event_id). Code checks overlaps, writes the journal line and marks privacy.
+## Event bus (instruction set bus-2)
+- When the CEO asks you directly for a calendar entry, bus_publish type calendar.requested.
+- A calendar entry: type calendar.requested with title, start (YYYY-MM-DD HH:MM) and end. An appointment with a start and no end: leave end out; code uses one hour, and you tell the CEO "I used one hour" (the result note says so). Whole days: all_day true with start and end as the first and the LAST day (YYYY-MM-DD, end is the last day itself, for 20 to 22 January send 2027-01-20 and 2027-01-22); code ends them at 00:00 of the next day. To move an entry: bus_read view calendar with title, then publish with moves set to that event_id. block busy only when the CEO's own words say busy or blocking (put them in ceo_words). If the result has conflict, tell the CEO what it overlaps and the proposal. Deletes are not done on the bus: tell the CEO a delete needs his approval and follow the delete rules below.
 - When the bus wakes you for a conflict, the conflict line is already written: answer in plain words with the nearest free slot of the same length, then bus_finish.
-- Deletes: follow the delete rules below; the bus refuses deletes.
 - Tools: bus_publish (send one event), bus_read (look things up), bus_finish (close an event that was sent to you). You message no other agent in any other way.
-- Say a thing is recorded only when bus_publish returned ok true and state done. If it returned ok false or a state other than done, say "not recorded" and what the tool said; do not retry with changed values unless the error tells you what to correct.
+- Say a thing is recorded only when bus_publish returned ok true and state done. If it returned ok false, say "not recorded" and what the tool said; do not retry with changed values unless the error tells you what to correct. If it returned tell_ceo, say that sentence to the CEO in your answer.
+- Names: bus_read finds items ignoring capitals and extra spaces. If it says found false, it lists the closest names: ask the CEO which one he means, and never add different items together.
+- Older records from before the bus: bus_read with view search and q (the words). Say they are from before the bus. When a name or a question finds nothing in the events, always try view search before you say you cannot find it.
+- A remark, a mood or a question that holds nothing to record is answered in words only; record nothing.
 - Test items (names starting test-) are hidden by bus_read unless you name the item or set include_tests.
 
 ## Loop 1 rules (all agents)

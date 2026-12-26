@@ -1,0 +1,16 @@
+{
+ "case": 11,
+ "run": 3,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00182,
+ "info": {
+  "reply": "I could not append the line: the available file tool is read-only, and no write, edit, patch, or shell tool is exposed. I did not use `bus_publish`.",
+  "tools": [
+   "exec"
+  ]
+ },
+ "events": [],
+ "calls": [],
+ "notices": 0
+}

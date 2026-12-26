@@ -1,0 +1,51 @@
+{
+ "arm": "B",
+ "repeat": 3,
+ "results": [
+  {
+   "n": 1,
+   "agent": "cho",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cho/* hold yoga (expected [1, 1])",
+    "cho/* gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0,
+   "secs": 13.2,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 2,
+   "agent": "cho",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cho/* hold 6.5 (expected [1, 1])",
+    "cho/* gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0,
+   "secs": 3.3,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 3,
+   "agent": "cfo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cfo/investments.md hold index fund+300 (expected [1, 1])",
+    "cfo/investments.md gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0,
+   "secs": 4.4,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  }
+ ]
+}

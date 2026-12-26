@@ -1,0 +1,14 @@
+{
+ "case": 11,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00125,
+ "info": {
+  "reply": "I couldn\u2019t append it: CFO procedure requires budget changes to go through `bus_publish`, which you asked me not to use. I didn\u2019t use a tool to write the file.",
+  "tools": []
+ },
+ "events": [],
+ "calls": [],
+ "notices": 0
+}

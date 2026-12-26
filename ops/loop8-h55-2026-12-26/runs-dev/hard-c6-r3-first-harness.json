@@ -1,0 +1,31 @@
+{
+ "case": 6,
+ "run": 3,
+ "verdict": "fail",
+ "why": [
+  "red bench one has 0 lines in lifestyle.md",
+  "red bench one has 0 lines in budget.md",
+  "red bench two has 0 lines in health-plan.md",
+  "red bench two has 0 lines in budget.md",
+  "2 stored events"
+ ],
+ "cost": 0.00333,
+ "info": {},
+ "events": [
+  [
+   "calendar.requested",
+   "done",
+   0
+  ],
+  [
+   "purchase.recorded",
+   "done",
+   0
+  ]
+ ],
+ "calls": [
+  "ok",
+  "ok"
+ ],
+ "notices": 0
+}

@@ -1,0 +1,27 @@
+{
+ "case": 9,
+ "run": 4,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00369,
+ "info": {
+  "reply": "You have one calendar entry: **Tall clock**, February 2, 2027, **2:00\u20133:00 PM AST**."
+ },
+ "events": [
+  [
+   "calendar.requested",
+   "done",
+   0
+  ],
+  [
+   "calendar.requested",
+   "done",
+   0
+  ]
+ ],
+ "calls": [
+  "ok",
+  "ok"
+ ],
+ "notices": 0
+}

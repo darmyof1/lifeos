@@ -13,18 +13,27 @@ export function readJournal(root) {
     return { name: f[0], start: f[1], end: f[2], status: f[3], run: f[4], event: f[5], by: f[6], detail: f[7] ?? "", raw: l };
   });
 }
-const sameDay = (a, b) => a.slice(0, 10) === b.slice(0, 10);
 const overlaps = (aS, aE, bS, bE) => aS < bE && bS < aE;
 export function journalLine({ name, start, end, status, run, event, by, detail }) { return [name, start, end, status, run, event, by, detail].filter((x, i) => i < 7 || x).join(" | "); }
 
-// Entries that are current: latest status per (name,start) chain is written or pushed, and the entry is not the target of a later "moves=" detail.
+// Entries that are current: written or pushed, not replaced by a later "moved" line (new lines carry moves=; old CoS lines have only a
+// moved line with the old name and start), not deleted.
 export function currentEntries(rows) {
-  const moved = new Set();
-  for (const r of rows) { const m = /moves=([^;\s]+)/.exec(r.detail); if (m) moved.add(m[1]); }
-  const last = new Map();
-  for (const r of rows) last.set(r.event, r);
-  return rows.filter((r) => ["written", "pushed"].includes(r.status) && !moved.has(r.event) && last.get(r.event).status !== "deleted")
-    .filter((r, i, arr) => arr.findIndex((x) => x.event === r.event && x.start === r.start) === i);
+  const movedById = new Set();
+  for (const r of rows) { const m = /moves=([^;\s]+)/.exec(r.detail); if (m) movedById.add(m[1]); }
+  return rows.filter((r, i) => {
+    if (!["written", "pushed"].includes(r.status)) return false;
+    if (movedById.has(r.event)) return false;
+    if (rows.slice(i + 1).some((x) => x.status === "moved" && x.name === r.name && x.start === r.start)) return false; // old moved entries without a moves mark
+    if (rows.slice(i + 1).some((x) => x.status === "deleted" && x.name === r.name && x.start === r.start)) return false;
+    return true;
+  });
+}
+const addDay = (s, n) => { const d = new Date(s + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+// Entries that touch the days from..to (whole time range of the entry, not only its start day).
+export function inRange(rows, from, to) {
+  const lo = (from ?? "0000-01-01") + " 00:00", hi = addDay(to ?? "9999-12-30", 1) + " 00:00";
+  return rows.filter((r) => r.start < hi && (r.end > lo || r.start >= lo));
 }
 
 // Returns { lines: [{tag,agent,file,line}], conflict: null | {with} }
@@ -43,7 +52,7 @@ export function planCalendar(ev, root) {
     out.push({ tag: ".1", agent, file, line: journalLine({ name: old.name, start: old.start, end: old.end, status: "moved", run, event, by, detail: detail([`moves=${f.moves}`]) }) });
   }
   const others = currentEntries(rows).filter((r) => !f.moves || r.event !== f.moves);
-  const clash = others.find((r) => /block=busy/.test(r.detail) && sameDay(r.start, f.start) && overlaps(f.start, f.end, r.start, r.end));
+  const clash = others.find((r) => /block=busy/.test(r.detail) && overlaps(f.start, f.end, r.start, r.end));
   if (clash) {
     out.push({ tag: ".2", agent, file, line: journalLine({ name: f.title, start: f.start, end: f.end, status: "conflict", run, event, by, detail: detail([`reason=overlaps ${clash.name}`]) }) });
     return { lines: out, conflict: { with: clash.name } };

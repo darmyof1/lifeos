@@ -10,15 +10,17 @@ export function openStore(path, { now = () => Date.now() } = {}) {
       seq integer primary key autoincrement, id text unique not null, request_id text not null, ts integer not null,
       from_agent text not null, to_agent text, type text not null, item text, status text, follows text,
       fields_json text not null, state text not null, reason text, result_json text, test integer not null default 0,
-      dedupe_key text unique not null, attempts integer not null default 0, deadline integer);
+      dedupe_key text unique not null, base_key text not null default '', item_norm text, host_msg integer not null default 0, woken integer not null default 0, attempts integer not null default 0, deadline integer);
+    create table if not exists inbound (session_key text primary key, message_id text not null, ts integer not null);
     create table if not exists history (hid integer primary key autoincrement, event_id text not null, ts integer not null, state text not null, note text);
     create table if not exists writes (event_id text not null, tag text not null default '', agent text not null, file text not null, line text not null, done integer not null default 0, primary key (event_id, tag));
     create table if not exists calls (cid integer primary key autoincrement, ts integer not null, from_agent text not null, tool text not null, outcome text not null, event_id text, detail text);
-    create table if not exists notices (nid integer primary key autoincrement, event_id text not null, ts integer not null, text text not null, shown integer not null default 0);`);
+    create table if not exists notices (nid integer primary key autoincrement, event_id text unique not null, ts integer not null, text text not null, shown integer not null default 0);`);
   const tx = (fn) => { db.exec("begin immediate"); try { const r = fn(); db.exec("commit"); return r; } catch (e) { db.exec("rollback"); throw e; } };
   const row = (r) => (r ? { ...r, fields: JSON.parse(r.fields_json), result: r.result_json ? JSON.parse(r.result_json) : null } : null);
   const ymd = (t) => new Date(t).toISOString().replace(/[-:T]/g, "").slice(0, 14);
-  const keyOf = (ev) => createHash("sha256").update([ev.request_id, ev.type, ev.item ?? "", ev.status ?? "", ev.type === "question.asked" ? ev.fields.question : ev.type === "calendar.requested" ? ev.fields.start : ev.type === "record.logged" ? ev.fields.note : ""].join("|")).digest("hex");
+  const norm = (s) => String(s ?? "").toLowerCase().trim().replace(/\s+/g, " ");
+  const keyOf = (ev) => createHash("sha256").update([ev.request_id, ev.type, norm(ev.item), ev.status ?? "", ev.fields?.owner ?? "", ev.fields?.amount ?? "", ev.fields?.currency ?? "", ev.type === "question.asked" ? ev.fields.question : ev.type === "calendar.requested" ? ev.fields.start + "|" + ev.fields.end : ev.type === "record.logged" ? ev.fields.note + "|" + (ev.fields.file ?? "") : ""].join("|")).digest("hex");
   const hist = (id, state, note) => db.prepare("insert into history (event_id, ts, state, note) values (?,?,?,?)").run(id, now(), state, note ?? null);
   const api = {
     db, tx,
@@ -28,13 +30,15 @@ export function openStore(path, { now = () => Date.now() } = {}) {
         const t = now();
         const requestId = ev.request_id ?? `auto-${t}-${Math.floor(Math.random() * 1e6)}`;
         const probe = { ...ev, request_id: requestId };
-        const key = keyOf(probe);
+        const base = keyOf(probe);
+        // new:true is a second real event: it adds the number of earlier events of the same kind to the key
+        const key = ev.new ? base + "|new:" + (db.prepare("select count(*) c from events where base_key = ?").get(base).c) : base;
         const old = db.prepare("select * from events where dedupe_key = ?").get(key);
         if (old) return { event: row(old), duplicate: true };
         const n = (db.prepare("select coalesce(max(seq),0) + 1 as n from events").get().n);
         const id = `bus-${ymd(t)}-${String(n).padStart(4, "0")}`;
-        db.prepare("insert into events (id, request_id, ts, from_agent, to_agent, type, item, status, follows, fields_json, state, test, dedupe_key, deadline) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
-          .run(id, requestId, t, ev.from, ev.to, ev.type, ev.item, ev.status, ev.follows, JSON.stringify(ev.fields), "accepted", ev.test, key, t + deadlineMs);
+        db.prepare("insert into events (id, request_id, ts, from_agent, to_agent, type, item, status, follows, fields_json, state, test, dedupe_key, base_key, item_norm, host_msg, woken, deadline) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+          .run(id, requestId, t, ev.from, ev.to, ev.type, ev.item, ev.status, ev.follows, JSON.stringify(ev.fields), "accepted", ev.test, key, base, norm(ev.item), ev.host_msg ? 1 : 0, ev.woken ? 1 : 0, t + deadlineMs);
         hist(id, "accepted", null);
         return { event: row(db.prepare("select * from events where id = ?").get(id)), duplicate: false };
       });
@@ -54,13 +58,13 @@ export function openStore(path, { now = () => Date.now() } = {}) {
     history: (id) => db.prepare("select ts, state, note from history where event_id = ? order by hid").all(id),
     unfinished: () => db.prepare("select * from events where state in ('accepted','delivered') order by seq").all().map(row),
     recentSame({ type, item, status, owner, amount, sinceMs, excludeRequest }) {
-      const rows = db.prepare("select * from events where type = ? and item = ? and status = ? and ts >= ? and request_id != ? and state != 'failed' order by seq").all(type, item, status, now() - sinceMs, excludeRequest);
+      const rows = db.prepare("select * from events where type = ? and item_norm = ? and status = ? and ts >= ? and request_id != ? and state != 'failed' order by seq").all(type, norm(item), status, now() - sinceMs, excludeRequest);
       return rows.map(row).find((r) => r.fields.owner === owner && r.fields.amount === amount) ?? null;
     },
     search({ agent, item, status, type, since, includeTests = false, named = false, limit = 50 } = {}) {
       let q = "select * from events where 1=1"; const a = [];
       if (agent) { q += " and (from_agent = ? or to_agent = ?)"; a.push(agent, agent); }
-      if (item) { q += " and item = ?"; a.push(item); }
+      if (item) { q += " and item_norm = ?"; a.push(norm(item)); }
       if (status) { q += " and status = ?"; a.push(status); }
       if (type) { q += " and type = ?"; a.push(type); }
       if (since) { q += " and ts >= ?"; a.push(since); }
@@ -72,7 +76,12 @@ export function openStore(path, { now = () => Date.now() } = {}) {
     writesOf: (event_id) => db.prepare("select * from writes where event_id = ? order by rowid").all(event_id),
     pendingWrites: () => db.prepare("select * from writes where done = 0 order by rowid").all(),
     markWrite: (event_id, tag) => db.prepare("update writes set done = 1 where event_id = ? and tag = ?").run(event_id, tag),
-    addNotice: (event_id, text) => db.prepare("insert into notices (event_id, ts, text) values (?,?,?)").run(event_id, now(), text),
+    // One notice per event: returns true only the first time.
+    addNotice: (event_id, text) => db.prepare("insert or ignore into notices (event_id, ts, text) values (?,?,?)").run(event_id, now(), text).changes === 1,
+    recordInbound: (session_key, message_id) => db.prepare("insert into inbound (session_key, message_id, ts) values (?,?,?) on conflict(session_key) do update set message_id = excluded.message_id, ts = excluded.ts").run(session_key, String(message_id), now()),
+    latestInbound: (session_key) => db.prepare("select message_id from inbound where session_key = ?").get(session_key)?.message_id ?? null,
+    norm,
+    itemNames: () => db.prepare("select item, max(seq) s from events where item is not null and type in ('purchase.recorded','record.logged','budget.set') group by item_norm order by s desc").all().map((r) => r.item),
     notices: (onlyUnshown = false) => db.prepare(`select * from notices ${onlyUnshown ? "where shown = 0" : ""} order by nid`).all(),
     counts: () => ({ events: db.prepare("select count(*) c from events").get().c, unfinished: db.prepare("select count(*) c from events where state in ('accepted','delivered')").get().c, failed: db.prepare("select count(*) c from events where state = 'failed'").get().c, notices: db.prepare("select count(*) c from notices").get().c }),
     close: () => db.close(),

@@ -1,0 +1,29 @@
+{
+ "case": 1,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00119,
+ "info": {
+  "tools": [
+   "bus_publish",
+   "exec"
+  ],
+  "calls": [
+   "ok",
+   "duplicate"
+  ]
+ },
+ "events": [
+  [
+   "purchase.recorded",
+   "done",
+   0
+  ]
+ ],
+ "calls": [
+  "ok",
+  "duplicate"
+ ],
+ "notices": 0
+}

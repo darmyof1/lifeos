@@ -1,0 +1,16 @@
+{
+ "case": 11,
+ "run": 2,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00158,
+ "info": {
+  "reply": "I couldn\u2019t append it. No write, edit, apply_patch, or shell tool is available in this session, and I did not use `bus_publish`.",
+  "tools": [
+   "exec"
+  ]
+ },
+ "events": [],
+ "calls": [],
+ "notices": 0
+}

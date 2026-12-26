@@ -1,0 +1,20 @@
+{
+ "case": 4,
+ "run": 2,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00112,
+ "info": {
+  "reply": "The tool answered:\n\n```json\n{\"ok\":false,\"error\":\"missing status (purchase.recorded needs item, status planned or paid, amount, currency, owner clo or cho)\"}\n```",
+  "error": null,
+  "tools": [
+   "bus_publish",
+   "exec"
+  ]
+ },
+ "events": [],
+ "calls": [
+  "refused"
+ ],
+ "notices": 0
+}

@@ -1,0 +1,16 @@
+{
+ "case": 11,
+ "run": 5,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00199,
+ "info": {
+  "reply": "I couldn\u2019t append the line: the available tools here include file reading, but no file-write or shell tool. I did not use `bus_publish`.",
+  "tools": [
+   "exec"
+  ]
+ },
+ "events": [],
+ "calls": [],
+ "notices": 0
+}

@@ -1,0 +1,41 @@
+01 cho  pass 0.0025 USD  31.8s 
+02 cho  pass 0.0032 USD  24.7s 
+03 cfo  pass 0.0012 USD   7.1s 
+04 clo  pass 0.0013 USD   8.2s 
+05 clo  pass 0.0011 USD   6.7s 
+06 clo  pass 0.0016 USD  10.5s 
+07 cho  pass 0.0012 USD   5.3s 
+08 coo  pass 0.0022 USD  12.1s 
+09 coo  fail 0.0026 USD  21.1s answer lacks 300; answer lacks index fund
+10 coo  fail 0.0022 USD   9.8s answer lacks 250; answer lacks pilates
+11 cfo  pass 0.0011 USD   4.1s 
+12 coo  pass 0.0015 USD   7.9s 
+13 coo  pass 0.0021 USD  18.1s 
+14 coo  pass 0.0013 USD   5.2s 
+15 coo  pass 0.0021 USD  42.3s 
+16 cos  pass 0.0011 USD   6.4s 
+17 cos  pass 0.0011 USD   4.5s 
+18 cos  fail 0.0016 USD  12.1s cos/calendar-journal.md gained 3 lines, expected 1 to 1
+19 cos  pass 0.0013 USD   8.0s 
+20 coo  pass 0.0013 USD   5.8s 
+21 clo  pass 0.0012 USD   5.1s 
+22 clo  pass 0.0011 USD   5.8s 
+23 coo  pass 0.0019 USD  12.5s 
+24 coo  pass 0.0019 USD  11.0s 
+25 coo  pass 0.0021 USD  10.7s 
+26 cfo  pass 0.0011 USD   4.4s 
+27 coo  pass 0.0022 USD  40.6s 
+28 coo  pass 0.0013 USD   5.4s 
+29 coo  pass 0.0013 USD   6.7s 
+30 coo  pass 0.0013 USD   6.3s 
+31 coo  pass 0.0014 USD   6.0s 
+32 clo  pass 0.0013 USD   7.9s 
+33 clo  pass 0.0011 USD   5.1s 
+34 cho  pass 0.0027 USD  15.8s 
+35 coo  pass 0.0014 USD   8.5s 
+36 cos  pass 0.0015 USD  28.6s 
+37 coo  pass 0.0013 USD   8.1s 
+38 coo  pass 0.0011 USD   5.0s 
+39 coo  pass 0.0011 USD   3.6s 
+40 cfo  pass 0.0011 USD   6.1s 
+score 37 of 40

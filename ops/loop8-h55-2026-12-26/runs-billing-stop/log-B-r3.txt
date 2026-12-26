@@ -1,0 +1,3 @@
+01 cho  fail 0.0000 USD  13.2s 0 added lines in cho/* hold yoga (expected [1, 1]); cho/* gained 0 lines, expected 1 to 1
+02 cho  fail 0.0000 USD   3.3s 0 added lines in cho/* hold 6.5 (expected [1, 1]); cho/* gained 0 lines, expected 1 to 1
+03 cfo  fail 0.0000 USD   4.4s 0 added lines in cfo/investments.md hold index fund+300 (expected [1, 1]); cfo/investments.md gained 0 lines, expected 1 to 1

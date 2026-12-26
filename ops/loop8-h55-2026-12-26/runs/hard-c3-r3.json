@@ -1,0 +1,27 @@
+{
+ "case": 3,
+ "run": 3,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.0,
+ "info": {
+  "first": {
+   "reply": "",
+   "secs": 15.3,
+   "tools": [],
+   "error": null
+  },
+  "states": [
+   "done"
+  ]
+ },
+ "events": [
+  [
+   "question.asked",
+   "done",
+   2
+  ]
+ ],
+ "calls": [],
+ "notices": 0
+}

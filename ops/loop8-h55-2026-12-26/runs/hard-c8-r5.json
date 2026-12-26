@@ -1,0 +1,38 @@
+{
+ "case": 8,
+ "run": 5,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00227,
+ "info": {
+  "first": "Recorded: the soft jar was paid for at 470 DOP.",
+  "second": "Recorded: second soft jar, paid 470 DOP.",
+  "tools": [
+   [
+    "bus_publish",
+    "exec"
+   ],
+   [
+    "bus_publish",
+    "exec"
+   ]
+  ]
+ },
+ "events": [
+  [
+   "purchase.recorded",
+   "done",
+   0
+  ],
+  [
+   "purchase.recorded",
+   "done",
+   0
+  ]
+ ],
+ "calls": [
+  "ok",
+  "ok"
+ ],
+ "notices": 0
+}

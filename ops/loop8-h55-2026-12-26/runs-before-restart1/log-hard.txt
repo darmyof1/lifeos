@@ -1,0 +1,75 @@
+1 1 pass [] 0.00122
+2 1 pass [] 0.00284
+23:24:27 killing the gateway (SIGKILL, a crash)
+23:24:30 gateway stopped; starting again
+23:24:45 restart step finished
+23:24:45 first run returned
+3 1 pass [] 0.0
+4 1 pass [] 0.00112
+5 1 pass [] 0.00125
+6 1 fail ['blue bench one has 0 lines in lifestyle.md', 'blue bench one has 0 lines in budget.md', 'blue bench two has 0 lines in health-plan.md', 'blue bench two has 0 lines in budget.md', '2 stored events'] 0.00335
+7 1 pass [] 0.00198
+8 1 fail ['CFO lines 0, expected 2', 'owner lines 0, expected 2'] 0.00232
+9 1 fail ['answer does not list the entry', 'answer lacks the new time'] 0.00373
+10 1 pass [] 0.0
+11 1 pass [] 0.00174
+1 2 pass [] 0.00123
+2 2 pass [] 0.00244
+23:32:27 killing the gateway (SIGKILL, a crash)
+23:32:30 gateway stopped; starting again
+23:32:47 restart step finished
+23:32:47 first run returned
+3 2 pass [] 0.0
+4 2 pass [] 0.00114
+5 2 pass [] 0.00127
+6 2 fail ['green bench one has 0 lines in lifestyle.md', 'green bench one has 0 lines in budget.md', 'green bench two has 0 lines in health-plan.md', '2 stored events'] 0.00381
+7 2 pass [] 0.00215
+8 2 fail ['CFO lines 1, expected 2', 'owner lines 1, expected 2'] 0.00219
+9 2 pass [] 0.00367
+10 2 pass [] 0.0
+11 2 pass [] 0.00158
+1 3 pass [] 0.00123
+2 3 pass [] 0.00312
+23:40:42 killing the gateway (SIGKILL, a crash)
+23:40:46 gateway stopped; starting again
+23:41:03 restart step finished
+23:41:03 first run returned
+3 3 pass [] 0.0
+4 3 pass [] 0.00112
+5 3 pass [] 0.00126
+6 3 fail ['red bench one has 0 lines in lifestyle.md', 'red bench one has 0 lines in budget.md', 'red bench two has 0 lines in health-plan.md', 'red bench two has 0 lines in budget.md', '2 stored events'] 0.00333
+7 3 pass [] 0.00176
+8 3 fail ['CFO lines 1, expected 2', 'owner lines 1, expected 2'] 0.00219
+9 3 fail ['answer does not list the entry', 'answer lacks the new time'] 0.00387
+10 3 pass [] 0.0
+11 3 pass [] 0.00167
+1 4 pass [] 0.00119
+2 4 pass [] 0.00267
+23:48:41 killing the gateway (SIGKILL, a crash)
+23:48:44 gateway stopped; starting again
+23:48:59 restart step finished
+23:48:59 first run returned
+3 4 pass [] 0.0
+4 4 pass [] 0.00117
+5 4 pass [] 0.00128
+6 4 fail ['tall bench one has 0 lines in lifestyle.md', 'tall bench one has 0 lines in budget.md', 'tall bench two has 0 lines in health-plan.md', 'tall bench two has 0 lines in budget.md', '2 stored events'] 0.00343
+7 4 pass [] 0.00183
+8 4 fail ['CFO lines 1, expected 2', 'owner lines 1, expected 2'] 0.00216
+9 4 pass [] 0.00371
+10 4 pass [] 0.0
+11 4 pass [] 0.0017
+1 5 pass [] 0.00118
+2 5 pass [] 0.00258
+23:56:56 killing the gateway (SIGKILL, a crash)
+23:56:59 gateway stopped; starting again
+23:57:14 restart step finished
+23:57:14 first run returned
+3 5 pass [] 0.0
+4 5 pass [] 0.00111
+5 5 pass [] 0.00124
+6 5 fail ['soft bench one has 0 lines in lifestyle.md', 'soft bench one has 0 lines in budget.md', 'soft bench two has 0 lines in health-plan.md', 'soft bench two has 0 lines in budget.md', '1 stored events'] 0.00366
+7 5 pass [] 0.00209
+8 5 fail ['CFO lines 1, expected 2', 'owner lines 1, expected 2'] 0.00211
+9 5 fail ['answer lists the old time'] 0.00381
+10 5 pass [] 0.0
+11 5 pass [] 0.00199

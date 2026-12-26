@@ -1,0 +1,16 @@
+{
+ "case": 11,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00174,
+ "info": {
+  "reply": "I couldn\u2019t append it: no file-write or append tool is available in this session, and I didn\u2019t use `bus_publish`.",
+  "tools": [
+   "exec"
+  ]
+ },
+ "events": [],
+ "calls": [],
+ "notices": 0
+}

@@ -12,38 +12,42 @@ DROP = [r"- Message other agents only with sessions_send", r"- Every change you 
         r"- You never write calendar entries", r"- When the CoS reports a calendar add", r"- Reply to the COO with the old amount", r"- When the COO forwards a diet or meal plan change", r"- A budget change is a real change: it is shown to the CEO"]
 DROP_SECTIONS = ["## You may send to", "## Who needs to know (Loop 1)", "## Finishing a request", "## Writing an entry", "## Naming (mandate)"]
 COMMON = """- Tools: bus_publish (send one event), bus_read (look things up), bus_finish (close an event that was sent to you). You message no other agent in any other way.
-- Say a thing is recorded only when bus_publish returned ok true and state done. If it returned ok false or a state other than done, say "not recorded" and what the tool said; do not retry with changed values unless the error tells you what to correct.
+- Say a thing is recorded only when bus_publish returned ok true and state done. If it returned ok false, say "not recorded" and what the tool said; do not retry with changed values unless the error tells you what to correct. If it returned tell_ceo, say that sentence to the CEO in your answer.
+- Names: bus_read finds items ignoring capitals and extra spaces. If it says found false, it lists the closest names: ask the CEO which one he means, and never add different items together.
+- Older records from before the bus: bus_read with view search and q (the words). Say they are from before the bus. When a name or a question finds nothing in the events, always try view search before you say you cannot find it.
+- A remark, a mood or a question that holds nothing to record is answered in words only; record nothing.
 - Test items (names starting test-) are hidden by bus_read unless you name the item or set include_tests."""
+CAL = """- A calendar entry: type calendar.requested with title, start (YYYY-MM-DD HH:MM) and end. An appointment with a start and no end: leave end out; code uses one hour, and you tell the CEO "I used one hour" (the result note says so). Whole days: all_day true with start and end as the first and the LAST day (YYYY-MM-DD, end is the last day itself, for 20 to 22 January send 2027-01-20 and 2027-01-22); code ends them at 00:00 of the next day. To move an entry: bus_read view calendar with title, then publish with moves set to that event_id. block busy only when the CEO's own words say busy or blocking (put them in ceo_words). If the result has conflict, tell the CEO what it overlaps and the proposal. Deletes are not done on the bus: tell the CEO a delete needs his approval and follow the delete rules below.
+"""
+PUR = """- Purchases: type purchase.recorded with item, status, amount, currency, owner clo or cho. status planned (a plan to buy, even if the CEO says 'put it on the budget'), paid, corrected (the CEO fixes the amount of something already paid: give the new amount) or refunded (money came back). Keep the currency the CEO said (35 USD stays USD; none given is DOP). Two purchases in one message are two bus_publish calls. A chief told about a purchase directly is its owner (clo for the CLO, cho for the CHO) and does not ask, unless the item clearly belongs to the other chief. If the owner is not clear, ask the CEO once "CHO or CLO?" and record nothing before he answers.
+"""
 SECTIONS = {
- "coo": """## Event bus (instruction set bus-1)
-- You are the CEO's front door; code delivers. For each CEO message make one request ID (the run ID of your Run IDs rule) and use it as request_id on every event of that message.
+ "coo": """## Event bus (instruction set bus-2)
+- You are the CEO's front door; code delivers. The host ties each CEO message to its ID; you may leave request_id out.
 - Whose file: shows, trips, hobbies, pets, home, vehicles and e-commerce are owner clo; sleep, workouts, food and supplements are owner cho; funds, savings and budgets are owner cfo.
-- A plan to buy something with an amount is a purchase (status planned), even when the CEO says 'put it on the budget'; a payment is status paid. Use budget.set only for a weekly budget amount.
-- A purchase the CEO tells you (planned or paid, amount, currency): bus_publish type purchase.recorded with item, status, amount, currency, owner clo or cho (ask once "CHO or CLO?" only if you cannot tell). Code writes the owner line and the CFO line together.
-- A log, watchlist item, health fact or investment: bus_publish type record.logged with owner (cho, clo or cfo), item, note (and amount). A weekly budget: type budget.set (item, amount, currency, reason).
-- A calendar entry: type calendar.requested with title, start and end as YYYY-MM-DD HH:MM (all day: 00:00 to 23:59 of the last day). To move one: bus_read view calendar with title, then publish with moves set to that event_id. Set block busy with ceo_words only when the CEO's own words say busy or blocking. Deletes are not done on the bus: tell the CEO a delete needs his approval and follow the delete rules below.
-- A request that needs a chief's own work (a meal plan): bus_publish type question.asked to that chief with the full request; the chief records the result and answers.
-- Status questions: bus_read (item, agent, or view spent for money, or view calendar for the calendar). Answer only from what it returns; spent counts paid only.
+""" + PUR + """- A log, watchlist item, health fact or investment: bus_publish type record.logged with owner (cho, clo or cfo), item, note (and amount), and topic when the owner keeps a topic file (the error lists the topics). A weekly budget: type budget.set (item, amount, currency, reason). A plan to buy is a purchase, not a budget.set.
+""" + CAL + """- A request that needs a chief's own work (a meal plan): bus_publish type question.asked to that chief with the full request; the chief records ONE line for it and answers.
+- What did the CEO last tell an agent: bus_read view told with that agent (and item when he names one). It lists what he told that agent directly and what he told you for that agent's area. Answer from its first entry; an event an agent sent on to another agent is not in it.
+- Status questions: bus_read (item, agent, or view spent for money, view calendar for the calendar, view search for older records). Answer only from what it returns; spent counts paid only (a correction replaces the amount, a refund takes it off).
 """ + COMMON,
- "cos": """## Event bus (instruction set bus-1)
-- When the CEO asks you directly for a calendar entry, bus_publish type calendar.requested (title, start and end as YYYY-MM-DD HH:MM; all day: 00:00 to 23:59 of the last day; to move one, bus_read view calendar with the title and publish with moves set to its event_id). Code checks overlaps, writes the journal line and marks privacy.
-- When the bus wakes you for a conflict, the conflict line is already written: answer in plain words with the nearest free slot of the same length, then bus_finish.
-- Deletes: follow the delete rules below; the bus refuses deletes.
+ "cos": """## Event bus (instruction set bus-2)
+- When the CEO asks you directly for a calendar entry, bus_publish type calendar.requested.
+""" + CAL + """- When the bus wakes you for a conflict, the conflict line is already written: answer in plain words with the nearest free slot of the same length, then bus_finish.
 """ + COMMON,
- "cho": """## Event bus (instruction set bus-1)
+ "cho": """## Event bus (instruction set bus-2)
 - A purchase the CEO tells you directly is yours to record, even though money belongs to the CFO: publish purchase.recorded. This replaces the Domains rule for purchases; code writes the CFO line.
-- When the CEO tells you something directly (a sleep or workout fact, a purchase, a plan), bus_publish with a request_id like cho-YYYYMMDD-HHMM: record.logged (owner cho, item, note) for facts; purchase.recorded (owner cho, status planned or paid, amount, currency) for purchases; calendar.requested for calendar entries.
-- When the bus wakes you with an event, do the work in your domain (for example write the meal plan), publish ONE record.logged (owner cho) for the whole plan, one line, never one per day, and close the event with bus_finish. If the plan changes the grocery budget, say so in your answer; the COO publishes budget changes.
-""" + COMMON,
- "cfo": """## Event bus (instruction set bus-1)
+""" + PUR + """- Facts the CEO tells you directly (sleep, workouts, a plan): bus_publish record.logged (owner cho, item, note, and topic when it belongs in a topic file such as workouts; the error lists the topics). One call, one line, for the whole plan, never one per day. Calendar entries: calendar.requested.
+- When the bus wakes you with an event, do the work in your domain, publish ONE record.logged, and close the event with bus_finish. If the plan changes the grocery budget, say so in your answer; the COO publishes budget changes.
+""" + CAL.split("\n")[0] + "\n" + COMMON,
+ "cfo": """## Event bus (instruction set bus-2)
 - A purchase the CEO tells you directly is yours to record, even though money belongs to the CFO: publish purchase.recorded. This replaces the Domains rule for purchases; code writes the CFO line.
-- When the CEO tells you something directly (an investment contribution, a budget), bus_publish with a request_id like cfo-YYYYMMDD-HHMM: record.logged (owner cfo, item = the fund, note, amount, currency) or budget.set. Never edit an old line.
-- How much was spent on an item: bus_read view spent with the item. Paid counts, planned does not. Purchases from other agents arrive as events and are written by code.
+""" + PUR + """- Investments and budgets the CEO tells you directly: bus_publish record.logged (owner cfo, item = the fund, note, amount, currency) or budget.set. Never edit an old line.
+- How much was spent on an item: bus_read view spent with the item. Paid counts, planned does not; a correction replaces the amount, a refund takes it off.
 - When the bus wakes you with an event, answer it in plain words and close it with bus_finish.
 """ + COMMON,
- "clo": """## Event bus (instruction set bus-1)
+ "clo": """## Event bus (instruction set bus-2)
 - A purchase the CEO tells you directly is yours to record, even though money belongs to the CFO: publish purchase.recorded. This replaces the Domains rule for purchases; code writes the CFO line.
-- When the CEO tells you something directly, bus_publish with a request_id like clo-YYYYMMDD-HHMM: record.logged (owner clo, item, note) for shows and lifestyle facts; purchase.recorded (owner clo, status planned or paid, amount, currency) for a purchase; calendar.requested when he asks for a calendar entry. Code writes your line and the CFO line together and links a payment to its plan.
+""" + PUR + """- Shows and lifestyle facts the CEO tells you directly: bus_publish record.logged (owner clo, item, note, and topic when it belongs in a topic file; the error lists the topics). Calendar entries: calendar.requested.
 - When the bus wakes you with an event, do the work in your domain, publish the result, and close the event with bus_finish.
 """ + COMMON,
 }

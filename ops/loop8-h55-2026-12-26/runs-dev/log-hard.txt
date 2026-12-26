@@ -1,0 +1,16 @@
+1 1 pass [] 0.00119
+2 1 pass [] 0.0029
+23:11:34 killing the gateway (SIGKILL, a crash)
+23:11:37 gateway stopped; starting again
+23:11:55 restart step finished
+23:11:55 first run returned
+3 1 pass [] 0.0
+4 1 pass [] 0.00113
+5 1 pass [] 0.00123
+6 1 fail ['a has 0 lines in lifestyle.md', 'a has 0 lines in budget.md', 'b has 0 lines in health-plan.md', 'b has 0 lines in budget.md', '1 stored events'] 0.00318
+7 1 pass [] 0.00261
+8 1 fail ['CFO lines 0, expected 2', 'owner lines 0, expected 2'] 0.00202
+9 1 fail ['answer lists the old time'] 0.00375
+10 1 fail ['test fault: could not stage the crash: esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.22.0\n', 'event not closed: []', 'journal lines 0'] 0.0
+11 1 pass [] 0.00174
+1 2 pass [] 0.00118

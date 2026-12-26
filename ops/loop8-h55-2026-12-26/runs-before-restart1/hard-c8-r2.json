@@ -1,0 +1,21 @@
+{
+ "case": 8,
+ "run": 2,
+ "verdict": "fail",
+ "why": [
+  "CFO lines 0, expected 2",
+  "owner lines 0, expected 2"
+ ],
+ "cost": 0.00196,
+ "info": {
+  "first": "Was the green jar for CHO or CLO?",
+  "second": "CHO or CLO? I\u2019ll record it once you confirm who owns it.",
+  "tools": [
+   [],
+   []
+  ]
+ },
+ "events": [],
+ "calls": [],
+ "notices": 0
+}

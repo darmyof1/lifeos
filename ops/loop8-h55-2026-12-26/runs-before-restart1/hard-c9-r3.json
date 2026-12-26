@@ -1,0 +1,29 @@
+{
+ "case": 9,
+ "run": 3,
+ "verdict": "fail",
+ "why": [
+  "answer lists the old time"
+ ],
+ "cost": 0.00371,
+ "info": {
+  "reply": "You have **Red Clock** on February 2, 2027, from **2:00 to 3:00 PM**. I don\u2019t see other entries for February 1\u20133."
+ },
+ "events": [
+  [
+   "calendar.requested",
+   "done",
+   0
+  ],
+  [
+   "calendar.requested",
+   "done",
+   0
+  ]
+ ],
+ "calls": [
+  "ok",
+  "ok"
+ ],
+ "notices": 0
+}

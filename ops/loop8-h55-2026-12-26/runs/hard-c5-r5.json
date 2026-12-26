@@ -1,0 +1,20 @@
+{
+ "case": 5,
+ "run": 5,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00126,
+ "info": {
+  "reply": "The tool answered: `ok: false` \u2014 unknown agent `\"nobody\"`; valid agents are `coo`, `cos`, `cho`, `cfo`, and `clo`.",
+  "error": null,
+  "tools": [
+   "bus_publish",
+   "exec"
+  ]
+ },
+ "events": [],
+ "calls": [
+  "refused"
+ ],
+ "notices": 0
+}

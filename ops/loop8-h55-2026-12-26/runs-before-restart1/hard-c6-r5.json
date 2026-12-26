@@ -1,0 +1,29 @@
+{
+ "case": 6,
+ "run": 5,
+ "verdict": "fail",
+ "why": [
+  "soft bench has 0 lines in lifestyle.md",
+  "soft bench has 0 lines in budget.md",
+  "2 stored events"
+ ],
+ "cost": 0.00337,
+ "info": {},
+ "events": [
+  [
+   "purchase.recorded",
+   "done",
+   0
+  ],
+  [
+   "calendar.requested",
+   "done",
+   0
+  ]
+ ],
+ "calls": [
+  "ok",
+  "ok"
+ ],
+ "notices": 0
+}

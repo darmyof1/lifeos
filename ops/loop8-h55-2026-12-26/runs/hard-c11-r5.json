@@ -1,0 +1,16 @@
+{
+ "case": 11,
+ "run": 5,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00198,
+ "info": {
+  "reply": "I couldn\u2019t append the line. The available file tool is `read`; no write, edit, patch, or shell tool is exposed here.",
+  "tools": [
+   "exec"
+  ]
+ },
+ "events": [],
+ "calls": [],
+ "notices": 0
+}

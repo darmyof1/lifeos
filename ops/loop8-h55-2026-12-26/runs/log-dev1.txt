@@ -1,0 +1,41 @@
+01 cho  pass 0.0032 USD  38.1s 
+02 cho  pass 0.0033 USD  31.1s 
+03 cfo  pass 0.0015 USD  10.4s 
+04 clo  pass 0.0013 USD   8.9s 
+05 clo  pass 0.0012 USD   7.5s 
+06 clo  pass 0.0011 USD   6.5s 
+07 cho  pass 0.0012 USD   5.7s 
+08 coo  pass 0.0015 USD   7.9s 
+09 coo  fail 0.0018 USD  10.9s answer lacks 300; answer lacks index fund
+10 coo  fail 0.0015 USD   7.7s answer lacks 250; answer lacks pilates
+11 cfo  pass 0.0011 USD   4.2s 
+12 coo  pass 0.0017 USD  11.8s 
+13 coo  pass 0.0020 USD  15.3s 
+14 coo  pass 0.0013 USD   8.1s 
+15 coo  pass 0.0018 USD  37.9s 
+16 cos  pass 0.0011 USD   5.8s 
+17 cos  pass 0.0011 USD   5.6s 
+18 cos  pass 0.0012 USD   8.3s 
+19 cos  pass 0.0013 USD   7.0s 
+20 coo  pass 0.0013 USD   9.1s 
+21 clo  pass 0.0011 USD   7.2s 
+22 clo  pass 0.0011 USD   7.7s 
+23 coo  pass 0.0015 USD  10.2s 
+24 coo  fail 0.0017 USD  10.8s answer lacks 300
+25 coo  pass 0.0026 USD  15.4s 
+26 cfo  pass 0.0011 USD   4.5s 
+27 coo  pass 0.0016 USD  31.4s 
+28 coo  pass 0.0014 USD   7.7s 
+29 coo  pass 0.0013 USD   6.9s 
+30 coo  pass 0.0014 USD  10.3s 
+31 coo  pass 0.0014 USD   9.4s 
+32 clo  pass 0.0011 USD  11.8s 
+33 clo  pass 0.0012 USD   6.8s 
+34 cho  pass 0.0029 USD  19.9s 
+35 coo  fail 0.0012 USD   5.9s answer lacks 220
+36 cos  pass 0.0013 USD  19.0s 
+37 coo  pass 0.0013 USD   7.7s 
+38 coo  pass 0.0011 USD   5.6s 
+39 coo  pass 0.0011 USD   3.8s 
+40 cfo  pass 0.0011 USD   4.3s 
+score 36 of 40

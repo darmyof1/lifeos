@@ -1,0 +1,7 @@
+agent | rules before | rules after | words before | words after
+coo | 34 | 30 | 2334 | 1775
+cos | 31 | 23 | 1741 | 1033
+cho | 28 | 24 | 1402 | 1292
+cfo | 27 | 24 | 1577 | 1247
+clo | 20 | 21 | 1070 | 1067
+total | 140 | 122 | 8124 | 6414

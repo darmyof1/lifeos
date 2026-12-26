@@ -1,4 +1,4 @@
 {"id":"event-bus","name":"General event bus","description":"Scratch-only event bus (APR-0158): bus_publish, bus_read, bus_finish. Code stores each event once, writes the lines, wakes agents and reports whether it landed.",
  "categories":["other"],"activation":{"onStartup":true},
  "contracts":{"tools":["bus_publish","bus_read","bus_finish"]},
- "configSchema":{"type":"object","additionalProperties":false}}
+ "configSchema":{"type":"object","additionalProperties":false,"properties":{"dbPath":{"type":"string"},"workspaces":{"type":"string"},"types":{"type":"array","items":{"type":"string"}},"notifyFile":{"type":"string"},"wakeMs":{"type":"number"}}}}

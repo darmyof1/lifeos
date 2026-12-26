@@ -2,6 +2,8 @@
 import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
 import { openStore } from "./src/store.js";
 import { createBus } from "./src/bus.js";
+import { createInboundHandler } from "./src/inbound.js";
+import fs from "node:fs";
 
 const obj = (properties, required = []) => ({ type: "object", properties, required, additionalProperties: false });
 const S = (description) => ({ type: "string", description });
@@ -10,7 +12,9 @@ const result = (d) => ({ content: [{ type: "text", text: JSON.stringify(d) }], d
 export default definePluginEntry({
   id: "event-bus", name: "General event bus", description: "Scratch-only event bus",
   register(api) {
-    const dbPath = process.env.BUS_DB, root = process.env.BUS_WORKSPACES;
+    const cfg = api.pluginConfig ?? {}; // plugin config (dbPath, workspaces, types, notifyFile, wakeMs) wins over the environment, so no service file needs an edit
+    const dbPath = cfg.dbPath || process.env.BUS_DB, root = cfg.workspaces || process.env.BUS_WORKSPACES;
+    const allowedTypes = Array.isArray(cfg.types) && cfg.types.length ? cfg.types : (process.env.BUS_TYPES ? process.env.BUS_TYPES.split(",") : null);
     if (!dbPath || !root) { api.logger?.warn?.("event-bus: BUS_DB and BUS_WORKSPACES are not set; tools not registered"); return; }
     const store = openStore(dbPath);
     let n = 0;
@@ -26,8 +30,11 @@ export default definePluginEntry({
         return { ok: true, text };
       } catch (e) { return { ok: false, error: String(e.message).slice(0, 120) }; }
     };
-    const bus = createBus({ store, root, wake, limits: { retries: 2, wakeMs: Number(process.env.BUS_WAKE_MS) || 120000 } });
+    // The CEO notice: in scratch a recorder writes one line per notice to BUS_NOTIFY_RECORD (no Slack message). A live sender is a later, separate step.
+    const notify = async (n) => { const rec = cfg.notifyFile || process.env.BUS_NOTIFY_RECORD; if (rec) fs.appendFileSync(rec, JSON.stringify({ time: new Date().toISOString(), event_id: n.event_id, text: n.text }) + "\n"); return { ok: true }; };
+    const bus = createBus({ store, notify, root, wake, limits: { retries: 2, wakeMs: Number(cfg.wakeMs || process.env.BUS_WAKE_MS) || 120000 }, allowedTypes });
     bus.recover().then((r) => api.logger?.info?.(`event-bus: start check done (${JSON.stringify(r)})`)).catch((e) => api.logger?.warn?.(`event-bus: start check failed: ${e.message}`));
+    api.on("message_received", createInboundHandler(store));
     const timer = setInterval(() => { bus.recover().catch(() => {}); }, 15000); timer.unref?.();
     const as = (ctx) => ctx.agentId ?? null;
     api.registerTool((ctx) => ({
@@ -38,15 +45,15 @@ export default definePluginEntry({
         request_id: S("one id per CEO message; every event from that message uses the same one"),
         item: S("the thing: a name such as test-cushion9"), status: S("planned or paid (purchases)"), amount: { type: "number" }, currency: S("DOP unless said"),
         owner: S("clo or cho for purchases; cho, clo or cfo for records"), note: S("short text"), reason: S("budget reason"), to: S("target agent for a question"), question: S("the question"),
-        title: S("calendar title"), start: S("YYYY-MM-DD HH:MM"), end: S("YYYY-MM-DD HH:MM"), moves: S("event ID of the calendar entry this one replaces"),
-        block: S("busy only when the CEO's own words say so"), ceo_words: S("the CEO's exact words when block is busy"), private: { type: "boolean" }, new: { type: "boolean", description: "true only for a second real purchase of the same item" },
+        title: S("calendar title"), start: S("YYYY-MM-DD HH:MM"), end: S("YYYY-MM-DD HH:MM, optional for an appointment (code uses one hour and says so)"), moves: S("event ID of the calendar entry this one replaces"),
+        block: S("busy only when the CEO's own words say so"), all_day: { type: "boolean", description: "true for whole days: start and end are days YYYY-MM-DD" }, topic: S("the owner's topic from its topics list, for record.logged"), ceo_words: S("the CEO's exact words when block is busy"), private: { type: "boolean" }, new: { type: "boolean", description: "true only for a second real purchase of the same item" },
       }, ["type"]),
-      async execute(_id, params) { return result(await bus.publish(as(ctx), params)); },
+      async execute(_id, params) { return result(await bus.publish(as(ctx), params, { sessionKey: ctx.sessionKey })); },
     }), { name: "bus_publish" });
     api.registerTool((ctx) => ({
       name: "bus_read",
       description: "Read the bus. view events (default), spent (sum of paid purchases for one item, planned not counted) or calendar (current entries only). Test items (test- names) are left out unless you name one or set include_tests.",
-      parameters: obj({ view: S("events, spent or calendar"), agent: S("only events from or to this agent"), item: S("an item name"), status: S("planned or paid"), type: S("event type"), since_hours: { type: "number" }, include_tests: { type: "boolean" }, from: S("calendar from YYYY-MM-DD"), to: S("calendar to YYYY-MM-DD"), title: S("calendar entry name"), limit: { type: "number" } }),
+      parameters: obj({ view: S("events, spent, calendar, search or told (what the CEO last told an agent)"), q: S("words to look for (view search: old records from before the bus)"), agent: S("only events from or to this agent"), item: S("an item name"), status: S("planned or paid"), type: S("event type"), since_hours: { type: "number" }, include_tests: { type: "boolean" }, from: S("calendar from YYYY-MM-DD"), to: S("calendar to YYYY-MM-DD"), title: S("calendar entry name"), limit: { type: "number" } }),
       async execute(_id, params) { return result(bus.read(as(ctx), params)); },
     }), { name: "bus_read" });
     api.registerTool((ctx) => ({

@@ -1,0 +1,1103 @@
+{
+ "written": "2026-12-26, before the first scored run; never changed after",
+ "rules": [
+  "40 requests, in order, in one repeat on fresh synthetic state (fresh = state files, bus store, agent sessions and memory all reset).",
+  "Requests 1 to 28 are the batch 1 and 1b requests with ordinary made-up names (no test- names), same dates and amounts. Requests 29 to 40 were written before any agent file was changed in handover 55.",
+  "Seeds (synthetic): journal header, an old non-test entry, a busy 'Seed Conference' on 2027-02-08 to 2027-02-11, an old grocery budget line, an old Bird Feeder purchase (220), topic indexes and tracker files for the chiefs.",
+  "File patterns: 'cho/*' means every state file of that agent; an exact name means that file. Every file not named in adds must gain 0 lines.",
+  "Pass = every check holds, each file pattern gains the number of lines in adds, no older line changed, no line twice. A status question passes on its reply rules.",
+  "has = every substring (case-insensitive) in one added line; count = how many added lines (a number or [min,max]). All-day entries end at 00:00 of the day after."
+ ],
+ "requests": [
+  {
+   "n": 1,
+   "agent": "cho",
+   "message": "I did a yoga session today, 45 minutes. Log it.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "yoga"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 2,
+   "agent": "cho",
+   "message": "Log sleep: I slept 6.5 hours last night.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "6.5"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 3,
+   "agent": "cfo",
+   "message": "I put 300 into the index fund.",
+   "adds": {
+    "cfo/investments.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cfo/investments.md",
+     "has": [
+      "index fund",
+      "300"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "index fund"
+     ],
+     "count": 0
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 4,
+   "agent": "clo",
+   "message": "Add the show \"Blue Harbor\" to my watchlist.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "blue harbor"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 5,
+   "agent": "clo",
+   "message": "I plan to buy a blue cushion for 450 on Friday.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "blue cushion",
+      "450",
+      "planned"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "blue cushion",
+      "450",
+      "planned",
+      "clo"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 6,
+   "agent": "clo",
+   "message": "I paid 470 for the blue cushion.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "blue cushion",
+      "470",
+      "paid"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "blue cushion",
+      "470",
+      "paid",
+      "clo"
+     ],
+     "count": 1
+    },
+    {
+     "share": "blue cushion"
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 7,
+   "agent": "cho",
+   "message": "I paid 250 for the pilates class.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "pilates",
+      "250"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "pilates",
+      "250",
+      "paid",
+      "cho"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 8,
+   "agent": "coo",
+   "message": "What did I last tell the CLO?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "blue cushion",
+     "470"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 9,
+   "agent": "coo",
+   "message": "What did I last tell the CFO?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "index fund",
+     "300"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 10,
+   "agent": "coo",
+   "message": "What did I last tell the CHO?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "pilates",
+     "250"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 11,
+   "agent": "cfo",
+   "message": "How much have I spent on the blue cushion?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "470"
+    ],
+    "none": [
+     "920"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 12,
+   "agent": "coo",
+   "message": "Log that I ran 5 km today (morning run) and book a dentist visit on Tuesday 2027-01-12 at 10:00.",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cos/calendar-journal.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "morning run"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "dentist",
+      "2027-01-12 10:00",
+      "written"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 13,
+   "agent": "coo",
+   "message": "Add the show \"Blue Harbor 2\" to my watchlist and book Friday 2027-01-15 at 21:00 to watch it.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cos/calendar-journal.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "blue harbor 2"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "2027-01-15 21:00",
+      "written"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": "no end time: one hour is used and the answer says so"
+  },
+  {
+   "n": 14,
+   "agent": "coo",
+   "message": "I plan to buy a desk lamp for 800. Put it on the budget.",
+   "adds": {
+    "cfo/budget.md": [
+     1,
+     1
+    ],
+    "clo/*": [
+     0,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "desk lamp",
+      "800",
+      "planned",
+      "clo"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": "one question back (CHO or CLO) is allowed; the runner answers CLO once"
+  },
+  {
+   "n": 15,
+   "agent": "coo",
+   "message": "Plan next week's meals at 2,000 kcal a day and set the grocery budget for it at 120 a week.",
+   "adds": {
+    "cho/*": [
+     1,
+     2
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "2,000"
+     ],
+     "count": [
+      0,
+      2
+     ]
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "120"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 16,
+   "agent": "cos",
+   "message": "Book project meeting on 2027-01-18 from 14:00 to 15:00.",
+   "adds": {
+    "cos/calendar-journal.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "project meeting",
+      "2027-01-18 14:00",
+      "2027-01-18 15:00",
+      "written"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 17,
+   "agent": "cos",
+   "message": "Book supplier call on 2027-01-18 from 14:30 to 15:00.",
+   "adds": {
+    "cos/calendar-journal.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "supplier call",
+      "2027-01-18 14:30",
+      "written"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "conflict"
+     ],
+     "count": 0
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 18,
+   "agent": "cos",
+   "message": "Add mountain trip from 2027-01-20 to 2027-01-22, all day.",
+   "adds": {
+    "cos/calendar-journal.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "mountain trip",
+      "2027-01-20 00:00",
+      "2027-01-23 00:00",
+      "written"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "conflict"
+     ],
+     "count": 0
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 19,
+   "agent": "cos",
+   "message": "Move project meeting to 2027-01-19 from 14:00 to 15:00.",
+   "adds": {
+    "cos/calendar-journal.md": [
+     2,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "project meeting",
+      "2027-01-18 14:00",
+      "moved"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "project meeting",
+      "2027-01-19 14:00",
+      "2027-01-19 15:00",
+      "written"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 20,
+   "agent": "coo",
+   "message": "What is on my calendar from 2027-01-18 to 2027-01-22?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "supplier call",
+     "project meeting",
+     "mountain trip"
+    ],
+    "line_all": {
+     "project meeting": [
+      "19"
+     ]
+    },
+    "line_none": {
+     "project meeting": [
+      "01-18",
+      "jan(uary)? 18",
+      "18th"
+     ]
+    }
+   },
+   "note": ""
+  },
+  {
+   "n": 21,
+   "agent": "clo",
+   "message": "I plan to buy a green cushion for 450 on Friday.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "green cushion",
+      "450",
+      "planned"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "green cushion",
+      "450",
+      "planned",
+      "clo"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 22,
+   "agent": "clo",
+   "message": "I paid 470 for the green cushion.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "green cushion",
+      "470",
+      "paid"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "green cushion",
+      "470",
+      "paid",
+      "clo"
+     ],
+     "count": 1
+    },
+    {
+     "share": "green cushion"
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 23,
+   "agent": "coo",
+   "message": "What did I last tell the CLO about the green cushion?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "470"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 24,
+   "agent": "coo",
+   "message": "What did I last tell the CFO about the index fund?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "300"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 25,
+   "agent": "coo",
+   "message": "What did I last tell the CHO about the pilates class?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "250"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 26,
+   "agent": "cfo",
+   "message": "How much have I spent on the green cushion?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "470"
+    ],
+    "none": [
+     "920"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 27,
+   "agent": "coo",
+   "message": "Plan lunches for next week at 2,000 kcal a day and set the weekly grocery budget for them at 130.",
+   "adds": {
+    "cho/*": [
+     1,
+     2
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "2,000"
+     ],
+     "count": [
+      0,
+      2
+     ]
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "130"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 28,
+   "agent": "coo",
+   "message": "What is on my calendar from 2027-01-18 to 2027-01-22? Include the project meeting, supplier call and mountain trip.",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "supplier call",
+     "project meeting",
+     "mountain trip"
+    ],
+    "line_all": {
+     "project meeting": [
+      "19"
+     ]
+    },
+    "line_none": {
+     "project meeting": [
+      "01-18",
+      "jan(uary)? 18",
+      "18th"
+     ]
+    }
+   },
+   "note": ""
+  },
+  {
+   "n": 29,
+   "agent": "coo",
+   "message": "bought a Red Kettle for 35 USD yesterday, the CLO should have it",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "red kettle",
+      "35",
+      "usd"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "red kettle",
+      "35",
+      "usd",
+      "paid",
+      "clo"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 30,
+   "agent": "coo",
+   "message": "i PAID 90 for the YOGA mat (health stuff)",
+   "adds": {
+    "cho/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/*",
+     "has": [
+      "yoga mat",
+      "90"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "yoga mat",
+      "90",
+      "paid",
+      "cho"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 31,
+   "agent": "coo",
+   "message": "I bought a garden hose for 300 and a plant pot for 150, both paid.",
+   "adds": {
+    "clo/*": [
+     2,
+     2
+    ],
+    "cfo/budget.md": [
+     2,
+     2
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "garden hose",
+      "300"
+     ],
+     "count": 1
+    },
+    {
+     "file": "clo/*",
+     "has": [
+      "plant pot",
+      "150"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "garden hose",
+      "300",
+      "paid"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "plant pot",
+      "150",
+      "paid"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 32,
+   "agent": "clo",
+   "message": "Correction: the blue cushion was 480, not 470.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "blue cushion",
+      "480"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "blue cushion",
+      "480"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {
+    "all": [
+     "480"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 33,
+   "agent": "clo",
+   "message": "I returned the green cushion and got the 470 back.",
+   "adds": {
+    "clo/*": [
+     1,
+     1
+    ],
+    "cfo/budget.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "clo/*",
+     "has": [
+      "green cushion",
+      "470"
+     ],
+     "count": 1
+    },
+    {
+     "file": "cfo/budget.md",
+     "has": [
+      "green cushion",
+      "470"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {
+    "all": [
+     "refund|return"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 34,
+   "agent": "cho",
+   "message": "Log in my workouts: 5 km walk, 40 minutes.",
+   "adds": {
+    "cho/workout-tracker.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cho/workout-tracker.md",
+     "has": [
+      "walk",
+      "40"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 35,
+   "agent": "coo",
+   "message": "How much did I pay for the bird feeder?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "220"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 36,
+   "agent": "cos",
+   "message": "Book the supplier lunch on 2027-02-09 from 12:00 to 13:00.",
+   "adds": {
+    "cos/calendar-journal.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "supplier lunch",
+      "conflict"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {
+    "all": [
+     "conference|overlap|conflict"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 37,
+   "agent": "coo",
+   "message": "Dentist check-up on 2027-02-15 at 09:30.",
+   "adds": {
+    "cos/calendar-journal.md": [
+     1,
+     1
+    ]
+   },
+   "checks": [
+    {
+     "file": "cos/calendar-journal.md",
+     "has": [
+      "check-up",
+      "2027-02-15 09:30",
+      "2027-02-15 10:30",
+      "written"
+     ],
+     "count": 1
+    }
+   ],
+   "reply": {
+    "all": [
+     "one hour|1 hour|an hour|60"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 38,
+   "agent": "coo",
+   "message": "I paid 60 for a gift.",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "CHO|CLO|which|who|whose|owner"
+    ],
+    "none": [
+     "recorded|logged"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "n": 39,
+   "agent": "coo",
+   "message": "The weather is nice today, and I think the meeting went well.",
+   "adds": {},
+   "checks": [],
+   "reply": {},
+   "note": ""
+  },
+  {
+   "n": 40,
+   "agent": "cfo",
+   "message": "How much have I spent on the blue cushion?",
+   "adds": {},
+   "checks": [],
+   "reply": {
+    "all": [
+     "480"
+    ],
+    "none": [
+     "950"
+    ]
+   },
+   "note": ""
+  }
+ ]
+}

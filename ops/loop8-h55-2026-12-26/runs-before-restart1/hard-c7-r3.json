@@ -1,0 +1,32 @@
+{
+ "case": 7,
+ "run": 3,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00176,
+ "info": {
+  "reply": "Recorded the paid red tray purchase for **470 DOP** as a CLO item (event `bus-20261226034353-0001`). I also sent CLO the question; it replied that the payment was already recorded, so it added no duplicate. Run ID: `coo-20261225-2343`.",
+  "tools": [
+   "exec",
+   "bus_publish"
+  ]
+ },
+ "events": [
+  [
+   "purchase.recorded",
+   "done",
+   0
+  ],
+  [
+   "question.asked",
+   "done",
+   1
+  ]
+ ],
+ "calls": [
+  "ok",
+  "duplicate",
+  "ok"
+ ],
+ "notices": 0
+}

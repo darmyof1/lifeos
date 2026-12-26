@@ -425,6 +425,38 @@ def cron_ledger_status(cron_lines):
     return "FAIL", "calendar cron line missing"
 
 
+def bus_store_status(counts):
+    """APR-0158 bus store: counts is None (no store: not installed), or a dict with integrity ('ok' or text), stale (events unfinished for over 15 minutes),
+    failed and failed_without_notice. Returns (status, detail)."""
+    if counts is None:
+        return "INFO", "no bus store (bus not installed)"
+    if counts.get("integrity") != "ok":
+        return "FAIL", "store integrity check says: %s" % str(counts.get("integrity"))[:60]
+    if counts.get("failed_without_notice", 0) > 0:
+        return "FAIL", "%d failed events have no notice" % counts["failed_without_notice"]
+    if counts.get("stale", 0) > 0:
+        return "FAIL", "%d events unfinished for over 15 minutes" % counts["stale"]
+    return "PASS", "%d events, %d failed (each with a notice)" % (counts.get("events", 0), counts.get("failed", 0))
+
+
+def bus_counts(path, now_ms):
+    """Reads the bus store read-only. None when the file is absent."""
+    import sqlite3
+    if not os.path.isfile(path):
+        return None
+    try:
+        c = sqlite3.connect("file:%s?mode=ro" % path, uri=True, timeout=10)
+        r = {"integrity": c.execute("pragma integrity_check").fetchone()[0]}
+        r["events"] = c.execute("select count(*) from events").fetchone()[0]
+        r["failed"] = c.execute("select count(*) from events where state='failed'").fetchone()[0]
+        r["stale"] = c.execute("select count(*) from events where state in ('accepted','delivered') and ts < ?", (now_ms - 15 * 60 * 1000,)).fetchone()[0]
+        r["failed_without_notice"] = c.execute("select count(*) from events e where state='failed' and not exists (select 1 from notices n where n.event_id = e.id)").fetchone()[0]
+        c.close()
+        return r
+    except Exception as e:
+        return {"integrity": "unreadable: %s" % type(e).__name__}
+
+
 def backup_age_status(newest_mtime, now, max_days=8):
     # Loop 4 (APR-0117): the newest local backup archive is younger than max_days. INFO while no backup exists yet.
     if newest_mtime is None:
@@ -573,7 +605,10 @@ except OSError as e:
 rc, out = run(["git", "-C", os.path.join(WS, "cos"), "diff", "--numstat", "HEAD", "--", "state/calendar-journal.md"])
 rec("INFO", "journal vs committed seed (numstat added, removed)", out.strip() or "no change",
     "informational after a run: removed must be 0")
+_bus_on = cfg("plugins.entries.event-bus.enabled") in (True, "true")
 for agent, ver in (("coo", "v1.10.17"), ("cos", "v1.11.2"), ("cho", "v1.15"), ("cfo", "v1.19"), ("clo", "v1.7")):
+    if _bus_on and agent == "cfo":
+        ver = "v1.18"   # the bus step removes the v1.19 Purchases rule; the Test items rule stays on v1.18
     try:
         has = ("instruction set " + ver) in open(os.path.join(WS, agent, "AGENTS.md"), encoding="utf-8").read()
     except OSError:
@@ -584,6 +619,24 @@ for agent, ver in (("coo", "v1.10.17"), ("cos", "v1.11.2"), ("cho", "v1.15"), ("
     except OSError:
         vv = False
     rec("FAIL" if vv else "PASS", "instructions %s: no doubled v in a version marker" % agent, "", "a rule reads 'instruction set vv...' (APR-0147 slip)")
+if _bus_on:
+    for agent in ("coo", "cho", "cfo", "clo"):
+        try:
+            has = "instruction set bus-1" in open(os.path.join(WS, agent, "AGENTS.md"), encoding="utf-8").read()
+        except OSError:
+            has = False
+        rec("PASS" if has else "FAIL", "instructions %s carry the bus rule" % agent, "", "bus rule missing (APR-0158)")
+    _bus_bad = []
+    for _f in ("index.js", "openclaw.plugin.json", "package.json") + tuple("src/" + n for n in sorted(os.listdir(os.path.join(HOME, "lifeos-ro", "deploy", "loop8", "bus-plugin", "src")))):
+        try:
+            _a = hashlib.sha256(open(os.path.join(STATE, "extensions", "event-bus", _f), "rb").read()).hexdigest()
+            _b = hashlib.sha256(open(os.path.join(HOME, "lifeos-ro", "deploy", "loop8", "bus-plugin", _f), "rb").read()).hexdigest()
+            if _a != _b: _bus_bad.append(_f)
+        except OSError:
+            _bus_bad.append(_f + " (missing)")
+    rec("PASS" if not _bus_bad else "FAIL", "bus plugin files equal the repo copy", "; ".join(_bus_bad) or "all equal", "bus plugin changed or missing (APR-0158)")
+_bst, _bdet = bus_store_status(bus_counts(os.path.join(HOME, "loop1", "bus", "bus.sqlite"), int(time.time() * 1000)))
+rec(_bst, "bus store healthy: integrity, no stuck events, every failure has a notice", _bdet, "bus store damaged or events stuck (APR-0158)")
 import datetime as _dt
 try:
     _sl = []

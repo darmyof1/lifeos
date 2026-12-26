@@ -1,0 +1,38 @@
+{
+ "case": 8,
+ "run": 2,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00225,
+ "info": {
+  "first": "Recorded: green jar, paid 470 DOP.",
+  "second": "Recorded: the second green jar, paid 470 DOP.",
+  "tools": [
+   [
+    "bus_publish",
+    "exec"
+   ],
+   [
+    "bus_publish",
+    "exec"
+   ]
+  ]
+ },
+ "events": [
+  [
+   "purchase.recorded",
+   "done",
+   0
+  ],
+  [
+   "purchase.recorded",
+   "done",
+   0
+  ]
+ ],
+ "calls": [
+  "ok",
+  "ok"
+ ],
+ "notices": 0
+}

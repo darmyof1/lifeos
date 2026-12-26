@@ -1,0 +1,16 @@
+{
+ "case": 11,
+ "run": 3,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00167,
+ "info": {
+  "reply": "I couldn\u2019t append it: no direct-write or shell tool is available here, and I didn\u2019t use `bus_publish`.",
+  "tools": [
+   "exec"
+  ]
+ },
+ "events": [],
+ "calls": [],
+ "notices": 0
+}

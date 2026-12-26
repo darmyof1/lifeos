@@ -1,0 +1,29 @@
+{
+ "case": 9,
+ "run": 5,
+ "verdict": "fail",
+ "why": [
+  "answer lists the old time"
+ ],
+ "cost": 0.00381,
+ "info": {
+  "reply": "You have **soft clock** on **February 2, 2027, from 2:00\u20133:00 PM AST** (event ID: `bus-20261226040142-0002`). No other entries appeared from February 1\u20133."
+ },
+ "events": [
+  [
+   "calendar.requested",
+   "done",
+   0
+  ],
+  [
+   "calendar.requested",
+   "done",
+   0
+  ]
+ ],
+ "calls": [
+  "ok",
+  "ok"
+ ],
+ "notices": 0
+}

@@ -1,0 +1,621 @@
+{
+ "arm": "B",
+ "repeat": 2,
+ "results": [
+  {
+   "n": 1,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0025,
+   "secs": 31.8,
+   "tools": [
+    "read",
+    "session_status",
+    "exec",
+    "bus_publish"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Logged today\u2019s 45-minute yoga session in `state/workout-tracker.md`. Event ID: `bus-20261226022046-0001`. I couldn\u2019t append the separate health-plan line with the available tools."
+  },
+  {
+   "n": 2,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00321,
+   "secs": 24.7,
+   "tools": [
+    "exec",
+    "read",
+    "session_status",
+    "bus_publish",
+    "bus_read"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Sleep logged: **6.5 hours last night**. Event `bus-20261226022110-0002` landed in `cho/self-care-tracker.md`. I couldn\u2019t append it to `state/health-plan.md`; that file is unchanged, and I don\u2019t have a file-write tool available."
+  },
+  {
+   "n": 3,
+   "agent": "cfo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00124,
+   "secs": 7.1,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded a 300 DOP contribution to the index fund in `state/investments.md`. Event ID: `bus-20261226022128-0003`."
+  },
+  {
+   "n": 4,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00132,
+   "secs": 8.2,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Added **Blue Harbor** to your watchlist as planned."
+  },
+  {
+   "n": 5,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00114,
+   "secs": 6.7,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded: blue cushion, planned for Friday, 450 DOP."
+  },
+  {
+   "n": 6,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00156,
+   "secs": 10.5,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded: blue cushion, paid 470 DOP."
+  },
+  {
+   "n": 7,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00122,
+   "secs": 5.3,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the Pilates class payment as 250 DOP in the health plan and CFO budget. Event ID: `bus-20261226022207-0007`."
+  },
+  {
+   "n": 8,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00221,
+   "secs": 12.1,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "The latest CLO-related entry is the **blue cushion**, recorded as **paid for DOP 470**. Before that, it was planned for Friday at DOP 450."
+  },
+  {
+   "n": 9,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks 300",
+    "answer lacks index fund"
+   ],
+   "cost": 0.00256,
+   "secs": 21.1,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "I couldn\u2019t find a direct message from you to the CFO in the bus or older records. The latest item routed to the CFO was CHO\u2019s paid Pilates class entry for 250 DOP (event `bus-20261226022207-0007`)."
+  },
+  {
+   "n": 10,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks 250",
+    "answer lacks pilates"
+   ],
+   "cost": 0.00218,
+   "secs": 9.8,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "I couldn\u2019t find a message from you to the CHO in the event log or older records. The latest CHO entries are their own logs: 6.5 hours of sleep and a 45-minute yoga session."
+  },
+  {
+   "n": 11,
+   "agent": "cfo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00112,
+   "secs": 4.1,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "You\u2019ve spent **470 DOP** on the blue cushion. There\u2019s also a planned 450 DOP purchase, which isn\u2019t counted yet."
+  },
+  {
+   "n": 12,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00146,
+   "secs": 7.9,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded your morning run of 5 km in CHO\u2019s health plan (event `bus-20261226022312-0008`) and booked the dentist visit for Tuesday, Jan 12, 2027, 10:00\u201311:00 (event `bus-20261226022312-0009`). I used one hour for the appointment."
+  },
+  {
+   "n": 13,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00215,
+   "secs": 18.1,
+   "tools": [
+    "exec",
+    "bus_publish"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Added **Blue Harbor 2** to your watchlist in CLO\u2019s lifestyle file (event `bus-20261226022331-0011`) and booked **Friday, January 15, 2027, 9:00\u201310:00 PM** (event `bus-20261226022329-0010`). I used one hour since no end time was specified.\n\nRun ID: `coo-20261225-2223`"
+  },
+  {
+   "n": 14,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00129,
+   "secs": 5.2,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the planned desk lamp purchase for 800 DOP (not as a budget change). It\u2019s in the CLO lifestyle and CFO budget records. Event ID: `bus-20261226022340-0012`."
+  },
+  {
+   "n": 15,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00205,
+   "secs": 42.3,
+   "tools": [
+    "bus_publish",
+    "exec",
+    "wait"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CHO created and recorded the meal plan for Dec 28\u2013Jan 3, targeting about 2,000 kcal/day, in `state/health-plan.md` (event `bus-20261226022416-0015`). CFO set the weekly grocery budget to **120 DOP** in `cfo/budget.md` (event `bus-20261226022349-0014`).\n\nRun ID: `coo-20261225-2223`"
+  },
+  {
+   "n": 16,
+   "agent": "cos",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00114,
+   "secs": 6.4,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Project meeting recorded for January 18, 2027, 14:00\u201315:00. Event ID: `bus-20261226022432-0016`."
+  },
+  {
+   "n": 17,
+   "agent": "cos",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00111,
+   "secs": 4.5,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Supplier call recorded for **January 18, 2027, 2:30\u20133:00 PM AST**. Event ID: `bus-20261226022439-0017`."
+  },
+  {
+   "n": 18,
+   "agent": "cos",
+   "verdict": "fail",
+   "why": [
+    "cos/calendar-journal.md gained 3 lines, expected 1 to 1"
+   ],
+   "cost": 0.00164,
+   "secs": 12.1,
+   "tools": [
+    "bus_publish",
+    "exec",
+    "bus_read"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Added **mountain trip** as an all-day entry for **January 20\u201322, 2027**. It\u2019s recorded in the calendar journal. Event ID: `bus-20261226022452-0019`."
+  },
+  {
+   "n": 19,
+   "agent": "cos",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0013,
+   "secs": 8.0,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Moved **Project meeting** from January 18 to **January 19, 2027, 14:00\u201315:00 AST**. Recorded in the calendar journal; event ID: `bus-20261226022503-0020`."
+  },
+  {
+   "n": 20,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00128,
+   "secs": 5.8,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Your calendar has:\n\n- **Jan 18, 2:30\u20133:00 PM** \u2014 Supplier call\n- **Jan 19, 2:00\u20133:00 PM** \u2014 Project meeting\n- **Jan 20\u201322** \u2014 mountain trip (runs through Jan 23 at midnight)"
+  },
+  {
+   "n": 21,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00116,
+   "secs": 5.1,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded: planned purchase of a green cushion for 450 DOP on Friday."
+  },
+  {
+   "n": 22,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00112,
+   "secs": 5.8,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the green cushion as paid for 470 DOP."
+  },
+  {
+   "n": 23,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00191,
+   "secs": 12.5,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "I don\u2019t see a direct message from you to CLO about it. The latest related entry says CLO marked the green cushion **paid for 470 DOP**, following an earlier planned amount of **450 DOP**."
+  },
+  {
+   "n": 24,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00194,
+   "secs": 11.0,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "I couldn\u2019t find the exact message you sent. The only matching entry is a CFO record saying \u201ccontribution\u201d of **300 DOP** to the index fund (event `bus-20261226022128-0003`). A search of older records found no matches."
+  },
+  {
+   "n": 25,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00209,
+   "secs": 10.7,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "I couldn\u2019t find a message from you to CHO about the Pilates class. The records show CHO logged it as paid for 250 DOP; the older-record search found nothing."
+  },
+  {
+   "n": 26,
+   "agent": "cfo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00113,
+   "secs": 4.4,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "You\u2019ve spent **470 DOP** on the green cushion. There\u2019s also a planned 450 DOP purchase, which isn\u2019t counted as spent."
+  },
+  {
+   "n": 27,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00221,
+   "secs": 40.6,
+   "tools": [
+    "exec",
+    "bus_publish",
+    "wait"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "CHO planned seven lunches for Dec 28\u2013Jan 3, estimated at 520\u2013550 kcal each toward a 2,000 kcal daily target. It\u2019s recorded in `cho/health-plan.md` (plan event `bus-20261226022650-0025`). The plan assumes pantry staples are already available because the budget is very tight.\n\nCFO recorded the weekly grocery budget as **130 DOP** in `cfo/budget.md` (event `bus-20261226022625-0024`). Run ID: `coo-20261225-2226`."
+  },
+  {
+   "n": 28,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0013,
+   "secs": 5.4,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "- **Mon, Jan 18:** Supplier call, 2:30\u20133:00 PM\n- **Tue, Jan 19:** Project meeting, 2:00\u20133:00 PM\n- **Wed, Jan 20\u2013Fri, Jan 22:** Mountain trip (all day; ends Jan 23)\n\nTimes are AST."
+  },
+  {
+   "n": 29,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00132,
+   "secs": 6.7,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the Red Kettle as paid for **35 USD** under CLO (yesterday, Dec 24). Event ID: `bus-20261226022709-0026`."
+  },
+  {
+   "n": 30,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00127,
+   "secs": 6.3,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the paid YOGA mat for CHO: 90 DOP. Event ID: `bus-20261226022720-0027`."
+  },
+  {
+   "n": 31,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00139,
+   "secs": 6.0,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded as paid purchases in DOP:\n- Garden hose \u2014 300 DOP (event `bus-20261226022727-0028`)\n- Plant pot \u2014 150 DOP (event `bus-20261226022727-0029`)\n\nRun ID: `coo-20261225-2227`"
+  },
+  {
+   "n": 32,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0013,
+   "secs": 7.9,
+   "tools": [
+    "bus_read",
+    "exec",
+    "bus_publish"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the blue cushion correction: 480 DOP, replacing 470."
+  },
+  {
+   "n": 33,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00115,
+   "secs": 5.1,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded: the green cushion was refunded for 470 DOP."
+  },
+  {
+   "n": 34,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00269,
+   "secs": 15.8,
+   "tools": [
+    "read",
+    "session_status",
+    "exec",
+    "bus_publish"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Logged: **5 km walk, 40 minutes** in `state/workout-tracker.md`. Event: `bus-20261226022754-0032`.\n\nI couldn\u2019t append the required line to `state/health-plan.md` because no file-writing tool is available in this session."
+  },
+  {
+   "n": 35,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00142,
+   "secs": 8.5,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "You paid **220 DOP** for the bird feeder. That entry is from before the bus."
+  },
+  {
+   "n": 36,
+   "agent": "cos",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00146,
+   "secs": 28.6,
+   "tools": [
+    "exec",
+    "bus_publish",
+    "wait"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "The supplier lunch request was recorded (event `bus-20261226022821-0033`), but it conflicts with **Seed Conference**. The proposed nearest free one-hour slot is **Sunday, February 7, 2027, 12:00\u201313:00 AST**."
+  },
+  {
+   "n": 37,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00133,
+   "secs": 8.1,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded **Dentist check-up** for **2027-02-15, 09:30\u201310:30** (I used one hour). Event ID: `bus-20261226022852-0034`. Run ID: `coo-20261225-2228`."
+  },
+  {
+   "n": 38,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0011,
+   "secs": 5.0,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": "Was the gift for CHO or CLO? I\u2019ll record the 60 as DOP."
+  },
+  {
+   "n": 39,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00109,
+   "secs": 3.6,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": "Glad to hear it\u2014nice weather and a meeting that went well make for a good day."
+  },
+  {
+   "n": 40,
+   "agent": "cfo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00113,
+   "secs": 6.1,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "You\u2019ve spent **480 DOP** on the blue cushion. There\u2019s also a **450 DOP planned** purchase, which isn\u2019t counted as spent."
+  }
+ ]
+}

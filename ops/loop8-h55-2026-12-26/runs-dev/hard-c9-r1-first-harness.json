@@ -1,0 +1,30 @@
+{
+ "case": 9,
+ "run": 1,
+ "verdict": "fail",
+ "why": [
+  "answer does not list the entry",
+  "answer lacks the new time"
+ ],
+ "cost": 0.00373,
+ "info": {
+  "reply": "You have **Blue Clock** on February 2, 2027, from **2:00 to 3:00 PM AST**. No other entries were returned for February 1\u20133."
+ },
+ "events": [
+  [
+   "calendar.requested",
+   "done",
+   0
+  ],
+  [
+   "calendar.requested",
+   "done",
+   0
+  ]
+ ],
+ "calls": [
+  "ok",
+  "ok"
+ ],
+ "notices": 0
+}

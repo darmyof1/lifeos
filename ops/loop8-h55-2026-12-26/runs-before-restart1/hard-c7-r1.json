@@ -1,0 +1,33 @@
+{
+ "case": 7,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00198,
+ "info": {
+  "reply": "Recorded the paid blue tray purchase for **470 DOP** under CLO \u2014 event `bus-20261226032726-0001`.\n\nI also sent CLO the request to record it. CLO replied that it was already recorded, so it **didn\u2019t add a duplicate** and closed the request \u2014 event `bus-20261226032728-0002`.\n\nRun ID: `coo-20261225-232",
+  "tools": [
+   "session_status",
+   "exec",
+   "bus_publish"
+  ]
+ },
+ "events": [
+  [
+   "purchase.recorded",
+   "done",
+   0
+  ],
+  [
+   "question.asked",
+   "done",
+   1
+  ]
+ ],
+ "calls": [
+  "ok",
+  "duplicate",
+  "ok"
+ ],
+ "notices": 0
+}

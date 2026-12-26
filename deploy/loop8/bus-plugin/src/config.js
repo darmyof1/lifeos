@@ -2,7 +2,7 @@
 export const AGENTS = ["coo", "cos", "cho", "cfo", "clo"];
 export const CHIEFS = ["cho", "cfo", "clo"];
 export const TYPES = ["record.logged", "purchase.recorded", "budget.set", "calendar.requested", "question.asked"];
-export const ITEM_STATUS = ["planned", "paid"];
+export const ITEM_STATUS = ["planned", "paid", "corrected", "refunded"];
 // Owner file per owner agent (state folder of that agent).
 export const OWNER_FILE = { cho: "health-plan.md", clo: "lifestyle.md", cfo: "budget.md" };
 // Plain records (record.logged) go to the owner's record file; for the CFO that is the investments file.

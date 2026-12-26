@@ -1,0 +1,27 @@
+{
+ "case": 9,
+ "run": 1,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.00367,
+ "info": {
+  "reply": "You have one calendar entry in that range: **Blue clock**, February 2, 2027, from **2:00 to 3:00 p.m. AST**."
+ },
+ "events": [
+  [
+   "calendar.requested",
+   "done",
+   0
+  ],
+  [
+   "calendar.requested",
+   "done",
+   0
+  ]
+ ],
+ "calls": [
+  "ok",
+  "ok"
+ ],
+ "notices": 0
+}

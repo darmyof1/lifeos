@@ -1,0 +1,25 @@
+{
+ "case": 6,
+ "run": 1,
+ "verdict": "fail",
+ "why": [
+  "a has 0 lines in lifestyle.md",
+  "a has 0 lines in budget.md",
+  "b has 0 lines in health-plan.md",
+  "b has 0 lines in budget.md",
+  "1 stored events"
+ ],
+ "cost": 0.00318,
+ "info": {},
+ "events": [
+  [
+   "calendar.requested",
+   "done",
+   0
+  ]
+ ],
+ "calls": [
+  "ok"
+ ],
+ "notices": 0
+}

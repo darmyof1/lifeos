@@ -1,0 +1,27 @@
+{
+ "case": 9,
+ "run": 5,
+ "verdict": "pass",
+ "why": [],
+ "cost": 0.0037,
+ "info": {
+  "reply": "You have **Soft Clock** on February 2, 2027, from **2:00\u20133:00 PM**. No other calendar entries were returned for February 1\u20133."
+ },
+ "events": [
+  [
+   "calendar.requested",
+   "done",
+   0
+  ],
+  [
+   "calendar.requested",
+   "done",
+   0
+  ]
+ ],
+ "calls": [
+  "ok",
+  "ok"
+ ],
+ "notices": 0
+}

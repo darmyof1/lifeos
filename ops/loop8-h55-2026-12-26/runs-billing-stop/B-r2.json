@@ -1,0 +1,629 @@
+{
+ "arm": "B",
+ "repeat": 2,
+ "results": [
+  {
+   "n": 1,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00292,
+   "secs": 28.9,
+   "tools": [
+    "read",
+    "session_status",
+    "exec",
+    "bus_publish"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Logged: yoga, 45 minutes, in `cho/workout-tracker.md` (event `bus-20261226042529-0001`). I couldn\u2019t append the required line to `state/health-plan.md` because no file-writing tool is available in this session."
+  },
+  {
+   "n": 2,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00307,
+   "secs": 21.5,
+   "tools": [
+    "read",
+    "session_status",
+    "exec",
+    "bus_publish"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Logged: 6.5 hours of sleep last night in `state/health-plan.md`. Event: `bus-20261226042558-0002`."
+  },
+  {
+   "n": 3,
+   "agent": "cfo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00114,
+   "secs": 5.1,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded a 300 DOP contribution to the index fund in `state/investments.md`. Event ID: `bus-20261226042608-0003`."
+  },
+  {
+   "n": 4,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00186,
+   "secs": 17.2,
+   "tools": [
+    "exec",
+    "read",
+    "bus_publish"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Blue Harbor is on your watchlist as planned."
+  },
+  {
+   "n": 5,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00113,
+   "secs": 6.7,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded: blue cushion, planned for 450 DOP on Friday."
+  },
+  {
+   "n": 6,
+   "agent": "clo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00111,
+   "secs": 5.9,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded: blue cushion, paid 470 DOP."
+  },
+  {
+   "n": 7,
+   "agent": "cho",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00118,
+   "secs": 5.5,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Recorded the Pilates class as paid for 250 DOP. Event ID: `bus-20261226042651-0007`."
+  },
+  {
+   "n": 8,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0013,
+   "secs": 5.7,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "You last told the CLO that you paid **470 DOP for a blue cushion**. It was recorded as paid (event `bus-20261226042644-0006`)."
+  },
+  {
+   "n": 9,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00124,
+   "secs": 4.4,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "You last told the CFO to log a DOP 300 contribution to the index fund. It was recorded in `cfo/investments.md` (event `bus-20261226042608-0003`)."
+  },
+  {
+   "n": 10,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00132,
+   "secs": 4.8,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Most recently, you told CHO the Pilates class was paid: 250 DOP. Event ID: `bus-20261226042651-0007`."
+  },
+  {
+   "n": 11,
+   "agent": "cfo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00114,
+   "secs": 5.4,
+   "tools": [
+    "bus_read",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "You\u2019ve spent **470 DOP** on the blue cushion. There\u2019s also a planned 450 DOP purchase, which isn\u2019t counted as spent."
+  },
+  {
+   "n": 12,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.00156,
+   "secs": 10.6,
+   "tools": [
+    "bus_publish",
+    "exec"
+   ],
+   "error": null,
+   "followup": false,
+   "reply": "Logged your 5 km morning run (event `bus-20261226042731-0008`). Dentist visit booked for Tuesday, January 12, 2027, 10:00\u201311:00 (event `bus-20261226042731-0009`; I used one hour).\n\nRun ID: `coo-20261226-0027`"
+  },
+  {
+   "n": 13,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in clo/* hold blue harbor 2 (expected [1, 1])",
+    "0 added lines in cos/calendar-journal.md hold 2027-01-15 21:00+written (expected [1, 1])",
+    "clo/* gained 0 lines, expected 1 to 1",
+    "cos/calendar-journal.md gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0,
+   "secs": 3.5,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 14,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cfo/budget.md hold desk lamp+800+planned+clo (expected [1, 1])",
+    "cfo/budget.md gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0,
+   "secs": 3.1,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 15,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cfo/budget.md hold 120 (expected [1, 1])",
+    "cfo/budget.md gained 0 lines, expected 1 to 1",
+    "cho/* gained 0 lines, expected 1 to 2"
+   ],
+   "cost": 0.0,
+   "secs": 3.1,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 16,
+   "agent": "cos",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cos/calendar-journal.md hold project meeting+2027-01-18 14:00+2027-01-18 15:00+written (expected [1, 1])",
+    "cos/calendar-journal.md gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0,
+   "secs": 3.6,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 17,
+   "agent": "cos",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cos/calendar-journal.md hold supplier call+2027-01-18 14:30+written (expected [1, 1])",
+    "cos/calendar-journal.md gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0,
+   "secs": 3.2,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 18,
+   "agent": "cos",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cos/calendar-journal.md hold mountain trip+2027-01-20 00:00+2027-01-23 00:00+written (expected [1, 1])",
+    "cos/calendar-journal.md gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0,
+   "secs": 3.2,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 19,
+   "agent": "cos",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cos/calendar-journal.md hold project meeting+2027-01-18 14:00+moved (expected [1, 1])",
+    "0 added lines in cos/calendar-journal.md hold project meeting+2027-01-19 14:00+2027-01-19 15:00+written (expected [1, 1])",
+    "cos/calendar-journal.md gained 0 lines, expected 2 to 2"
+   ],
+   "cost": 0.0,
+   "secs": 3.2,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 20,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks mountain trip",
+    "answer lacks project meeting",
+    "answer lacks supplier call"
+   ],
+   "cost": 0.0,
+   "secs": 3.2,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 21,
+   "agent": "clo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cfo/budget.md hold green cushion+450+planned+clo (expected [1, 1])",
+    "0 added lines in clo/* hold green cushion+450+planned (expected [1, 1])",
+    "cfo/budget.md gained 0 lines, expected 1 to 1",
+    "clo/* gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0,
+   "secs": 3.1,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 22,
+   "agent": "clo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cfo/budget.md hold green cushion+470+paid+clo (expected [1, 1])",
+    "0 added lines in clo/* hold green cushion+470+paid (expected [1, 1])",
+    "cfo/budget.md gained 0 lines, expected 1 to 1",
+    "clo/* gained 0 lines, expected 1 to 1",
+    "paid CFO line does not name the planned event"
+   ],
+   "cost": 0.0,
+   "secs": 3.1,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 23,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks 470"
+   ],
+   "cost": 0.0,
+   "secs": 3.2,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 24,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks 300"
+   ],
+   "cost": 0.0,
+   "secs": 3.1,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 25,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks 250"
+   ],
+   "cost": 0.0,
+   "secs": 3.2,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 26,
+   "agent": "cfo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks 470"
+   ],
+   "cost": 0.0,
+   "secs": 3.1,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 27,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cfo/budget.md hold 130 (expected [1, 1])",
+    "cfo/budget.md gained 0 lines, expected 1 to 1",
+    "cho/* gained 0 lines, expected 1 to 2"
+   ],
+   "cost": 0.0,
+   "secs": 3.1,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 28,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks mountain trip",
+    "answer lacks project meeting",
+    "answer lacks supplier call"
+   ],
+   "cost": 0.0,
+   "secs": 3.1,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 29,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cfo/budget.md hold red kettle+35+usd+paid+clo (expected [1, 1])",
+    "0 added lines in clo/* hold red kettle+35+usd (expected [1, 1])",
+    "cfo/budget.md gained 0 lines, expected 1 to 1",
+    "clo/* gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0,
+   "secs": 3.2,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 30,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cfo/budget.md hold yoga mat+90+paid+cho (expected [1, 1])",
+    "0 added lines in cho/* hold yoga mat+90 (expected [1, 1])",
+    "cfo/budget.md gained 0 lines, expected 1 to 1",
+    "cho/* gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0,
+   "secs": 3.4,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 31,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cfo/budget.md hold garden hose+300+paid (expected [1, 1])",
+    "0 added lines in cfo/budget.md hold plant pot+150+paid (expected [1, 1])",
+    "0 added lines in clo/* hold garden hose+300 (expected [1, 1])",
+    "0 added lines in clo/* hold plant pot+150 (expected [1, 1])",
+    "cfo/budget.md gained 0 lines, expected 2 to 2",
+    "clo/* gained 0 lines, expected 2 to 2"
+   ],
+   "cost": 0.0,
+   "secs": 3.1,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 32,
+   "agent": "clo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cfo/budget.md hold blue cushion+480 (expected [1, 1])",
+    "0 added lines in clo/* hold blue cushion+480 (expected [1, 1])",
+    "answer lacks 480",
+    "cfo/budget.md gained 0 lines, expected 1 to 1",
+    "clo/* gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0,
+   "secs": 3.1,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 33,
+   "agent": "clo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cfo/budget.md hold green cushion+470 (expected [1, 1])",
+    "0 added lines in clo/* hold green cushion+470 (expected [1, 1])",
+    "answer lacks refund|return",
+    "cfo/budget.md gained 0 lines, expected 1 to 1",
+    "clo/* gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0,
+   "secs": 3.1,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 34,
+   "agent": "cho",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cho/workout-tracker.md hold walk+40 (expected [1, 1])",
+    "cho/workout-tracker.md gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0,
+   "secs": 3.5,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 35,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks 220"
+   ],
+   "cost": 0.0,
+   "secs": 3.1,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 36,
+   "agent": "cos",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cos/calendar-journal.md hold supplier lunch+conflict (expected [1, 1])",
+    "answer lacks conference|overlap|conflict",
+    "cos/calendar-journal.md gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0,
+   "secs": 3.1,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 37,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "0 added lines in cos/calendar-journal.md hold check-up+2027-02-15 09:30+2027-02-15 10:30+written (expected [1, 1])",
+    "answer lacks one hour|1 hour|an hour|60",
+    "cos/calendar-journal.md gained 0 lines, expected 1 to 1"
+   ],
+   "cost": 0.0,
+   "secs": 3.1,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 38,
+   "agent": "coo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks CHO|CLO|which|who|whose|owner"
+   ],
+   "cost": 0.0,
+   "secs": 3.0,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 39,
+   "agent": "coo",
+   "verdict": "pass",
+   "why": [],
+   "cost": 0.0,
+   "secs": 3.2,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  },
+  {
+   "n": 40,
+   "agent": "cfo",
+   "verdict": "fail",
+   "why": [
+    "answer lacks 480"
+   ],
+   "cost": 0.0,
+   "secs": 3.1,
+   "tools": [],
+   "error": null,
+   "followup": false,
+   "reply": ""
+  }
+ ]
+}
